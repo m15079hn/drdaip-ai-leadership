@@ -1,0 +1,33 @@
+# Instruction template: a filled-in example ／ 指示の雛形：記入例
+
+All eleven items of item 24, filled in for one fictional task. If any item is empty, the instruction is not dispatched.
+
+24 の11項目を、架空の仕事1件について全て埋めた例である。1項目でも空なら投入しない。
+
+## English
+
+1. **Purpose and context.** Tomorrow's daily meeting needs a one-page list of open carry-overs from routine checks, so each one can be concluded there (items 6, 8). This list is the meeting's first agenda input.
+2. **The actual material.** The carry-over register at `<location>`, and the routine-check reports since the last meeting at `<location>`. Entries before `<YYYY-MM-DD>` use an older format without a "why unsettled" field; treat that field as missing, not empty.
+3. **Settled decisions and the requester's intent.** Every carry-over must be concluded at the nearest meeting. One that has gone two meetings without a conclusion is a violation unless it was deferred for a positive reason with a due point. The principal wants to see at a glance which items are at risk of that.
+4. **Scope.** List and classify only. Do not decide any item, edit the register, or contact anyone.
+5. **Constraints.** Finish by `<YYYY-MM-DD hh:mm TZ>`. One page. Use the meeting's established wording for statuses; do not invent new labels.
+6. **Output format.** A table with columns: id, raised by, what is undecided, meetings so far without a conclusion, deferral reason (if any), at risk (yes/no). Return it on standard output under the heading "Open carry-overs".
+7. **Verification criteria and completion condition.** Every open entry in the register appears exactly once; every count of meetings matches the meeting records; the output ends with a completion marker.
+8. **What to do when unsure.** If an entry's status cannot be determined from the material, list it with status "unknown" and say which record was missing. Do not guess. You may decide the order of rows yourself.
+9. **Re-read before sending.** Check the table against the register once more before returning it.
+10. **Execution environment.** You can read files at the locations above. You cannot write files or reach the meeting channel.
+11. **Expiry of premises.** If the register's last update is older than the latest routine-check report, the register may be stale; stop and report that instead of producing the list.
+
+## 日本語
+
+1. **目的と文脈**：明日の毎日の会議で、定例点検からの未決の持ち越しを全て結論づけるため、その一覧を1枚で用意する（6・8）。この一覧は会議の最初の議題の材料になる。
+2. **材料の実物**：持ち越しの台帳（`<所在>`）と、前回の会議以降の定例点検の報告（`<所在>`）。`<YYYY-MM-DD>` より前の行は旧い形式で「決めきれなかった理由」の欄が無い。その欄は空ではなく「欠落」として扱う。
+3. **確定済みの決定と依頼者の意図**：持ち越しは直近の会議で結論をつける。2回の会議を経て結論の無いものは、積極的な理由と決める回を伴う持ち越しでない限り違反である。責任者は、違反になりかけている件を一目で見たい。
+4. **作業の範囲**：一覧化と仕分けだけを行う。どの件も決めない。台帳を編集しない。誰にも連絡しない。
+5. **制約**：`<YYYY-MM-DD hh:mm TZ>` までに仕上げる。1枚に収める。状態の語は会議で定まった言い方を使い、新しい札を作らない。
+6. **出力の形式**：列は、識別子・生じた点検・決まっていない点・結論の無いまま経た会議の数・持ち越しの理由（あれば）・違反の恐れ（有/無）。見出し「未決の持ち越し」の下に、標準出力で返す。
+7. **検証の基準と完了条件**：台帳の未決の行が全て、ちょうど1回ずつ載っている。経た会議の数が会議の記録と一致する。末尾に完了の印がある。
+8. **迷った時の扱い**：材料から状態を決められない行は、状態を「不明」として載せ、欠けていた記録を書く。推測で埋めない。行の並び順は自分で決めてよい。
+9. **送る前の読み直し**：返す前に、表を台帳ともう一度突き合わせる。
+10. **実行環境の制約**：上の所在のファイルは読める。ファイルの書き込みと、会議の場への到達はできない。
+11. **前提の失効への備え**：台帳の最終更新が最新の定例点検の報告より古ければ、台帳が古い可能性がある。一覧を作らずに止まり、その旨を報告する。
