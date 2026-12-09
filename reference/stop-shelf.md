@@ -8,7 +8,7 @@ A stop is real only once it is on the shelf (item 14). The waiting queue is a di
 - id: S-0001
   what: "Scheduled job: weekly digest generation"
   kind: job                  # dispatch | job | mechanism
-- 差し替え後：`  stopped_by: "Front desk"           # role or member that stopped it
+  stopped_by: "Front desk"           # role or member that stopped it
   stopped_at: "<YYYY-MM-DD hh:mm TZ>"
   reason: "Upstream source returns errors; the digest would be empty"
   resume_condition: "Health check of the upstream source succeeds <N> times in a row"
@@ -24,7 +24,7 @@ A stop is real only once it is on the shelf (item 14). The waiting queue is a di
 - id: S-0001
   what: "定期ジョブ：週次ダイジェストの生成"
   kind: job                  # dispatch（投入） | job（ジョブ） | mechanism（仕組み）
-- 差し替え後：`  stopped_by: "窓口"                 # 止めた役割または職員
+  stopped_by: "窓口"                 # 止めた役割または職員
   stopped_at: "<YYYY-MM-DD hh:mm TZ>"
   reason: "上流の資料元がエラーを返し、ダイジェストが空になる"
   resume_condition: "上流の資料元の死活確認が <N> 回続けて成功する"

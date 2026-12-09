@@ -21,7 +21,7 @@ stages:
     output: "drafts/<period>/newsletter.txt"
     landing_check: "completion marker present; no known error text; opens with the greeting line"
   - name: verify
-- 差し替え後：`    owner: "Front desk"            # not the drafting member (items 1, 2)
+    owner: "Front desk"            # not the drafting member (items 1, 2)
     output: "drafts/<period>/verification.txt"
     landing_check: "two consecutive passes with zero findings recorded"
   - name: hand-over
@@ -58,7 +58,7 @@ stages:
     output: "drafts/<期>/newsletter.txt"
     landing_check: "完了の印がある。既知のエラー文が無い。冒頭が挨拶の行である"
   - name: verify                   # 検証
-- 差し替え後：`    owner: "窓口"                   # 起案担当とは別の職員（1・2）
+    owner: "窓口"                   # 起案担当とは別の職員（1・2）
     output: "drafts/<期>/verification.txt"
     landing_check: "2周続けて指摘ゼロの記録がある"
   - name: hand-over                # 引き渡し
