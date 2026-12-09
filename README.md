@@ -1,12 +1,12 @@
 # The Dr.daiP Method for AI Leadership
 
-**A Muse skill for running multiple AI agents as an organization, not as a pile of prompts.**
+**An agent skill for running multiple AI agents as an organization, not as a pile of prompts.**
 
-**複数のAIを、指示文の寄せ集めではなく組織として率いるための Muse スキル。**
+**複数のAIを、指示文の寄せ集めではなく組織として率いるためのエージェント向けスキル。**
 
-The SKILL.md format is shared with Claude Code and other agent runtimes, so this skill can be used there as well. Nothing in it depends on a specific model, vendor, or tool.
+Written in the portable SKILL.md format, so any agent runtime that reads that format can load it (it is run daily under Muse and Claude Code). Nothing in it depends on a specific model, vendor, or tool.
 
-SKILL.md形式は Claude Code や他のエージェント基盤とも共通であり、本スキルはそちらでも使える。特定のモデル・提供元・道具には依存しない。
+持ち運びのできる SKILL.md 形式で書いてあり、この形式を読めるエージェント基盤ならどれでも読み込める（日々の運用では Muse と Claude Code で使っている）。特定のモデル・提供元・道具には依存しない。
 
 **About the name.** "Dr.daiP" is the author's public name, used on X as [@drdaip](https://x.com/drdaip).
 
@@ -110,9 +110,9 @@ Five threads run through all of it. Judge by the artifact, not the report. A rul
   - [compression-quiz.md](reference/compression-quiz.md) — 圧縮のクイズの採点・合格ライン・問いの例3問（17）。
   - [gate-minimum.md](reference/gate-minimum.md) — 本スキルがゲートに求める最小限（第4部）。
 
-## Using it as a Muse skill
+## Using it
 
-Copy `SKILL.md` (and `reference/` alongside it) into your skills directory. Muse and Claude Code both load skills in this format. Rename the roles to fit your own lineup. The rules themselves are meant to be kept as they are.
+Copy `SKILL.md` (and `reference/` alongside it) into your agent runtime's skills directory. Rename the roles to fit your own lineup. The rules themselves are meant to be kept as they are.
 
 Adoption order, in outline:
 
