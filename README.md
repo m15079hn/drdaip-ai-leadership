@@ -53,7 +53,7 @@ The failures this method is built against are organizational, not technical:
 The skill is written as numbered items. Each item has a principle and an "in practice" section, given in both English and Japanese. The items are grouped into nine parts:
 
 - **Part I. Roles and supervision (items 1–4).** Separate drafting, verification, information gathering, supervision, and the principal-facing desk. Give each line of work its own supervision channel. Draw the line between what goes to the human principal and what the team decides itself.
-- **Part II. Meeting discipline (items 5–10).** Decide in the meeting where an item comes up, and allow deferral only for a positive reason. Review the decisions against past failures before closing. A meeting is complete only when its decisions have been applied and confirmed in the real thing. The next meeting does not open on top of unapplied decisions.
+- **Part II. Meeting discipline (items 5–10).** Decide in the meeting where an item comes up, and allow deferral only for a positive reason. Put every failure since the last meeting on the agenda, resolved ones included, so recurrences are counted. Review the decisions against past failures before closing. A meeting is complete only when its decisions have been applied and confirmed in the real thing. The next meeting does not open on top of unapplied decisions.
 - **Part III. Delegation and stalls (items 11–14).** Every delegation is paired with a pickup. A silent stall between stages counts as a violation. Stalls are measured against what the requester intended. Anything stopped is watched until it restarts.
 - **Part IV. Priority and allocation (items 15–16).** Sort work into priority tiers, and keep the waiting queue separate from the shelf of deliberately stopped work.
 - **Part V. Maintaining memory (items 17–20).** Compress resident knowledge in four stages: freeze a quiz, build in the pull design, pass the quiz, then move the material out. Consult moved material through an index and triggers. Keep resident entries to the rule and a pointer. Approve rewrites through a ledger.
@@ -64,12 +64,14 @@ The skill is written as numbered items. Each item has a principle and an "in pra
 
 Five threads run through all of it. Judge by the artifact, not the report. A rule is kept only once it is wired into the point of action. Every stop comes with a resume. Deferral needs a positive reason. Say what you checked.
 
+One loop holds the method together. Failures from practice are collected and brought to the meeting, the meeting turns them into rules, and the rules are carried into the skill, its checkers, and each agent's standing knowledge. The method itself is a product of that loop.
+
 ## 構成
 
 本スキルは番号付きの項目で書かれている。各項目は「原則」と「運用」からなり、英語と日本語を併記する。項目は次の9部に分かれる。
 
 - **第1部 役割と監督（1〜4）**：起案・検証・情報収集・監督・責任者への窓口を分ける。業務系統ごとに監督の場を分ける。人間の責任者へ回す判断と、チームで決める判断の境界を決める。
-- **第2部 会議の作法（5〜10）**：議題はそれが出た回で決め、持ち越しには積極的な理由を要する。閉会の前に、決定を過去の失敗に照らす。会議の完了は、決定を実物へ適用して確かめた時点とする。適用していない決定の上に、次の会議を重ねない。
+- **第2部 会議の作法（5〜10）**：議題はそれが出た回で決め、持ち越しには積極的な理由を要する。前回以降の失敗は、解消済みも含めて全件を議題に載せ、再発を数える。閉会の前に、決定を過去の失敗に照らす。会議の完了は、決定を実物へ適用して確かめた時点とする。適用していない決定の上に、次の会議を重ねない。
 - **第3部 委嘱と停滞（11〜14）**：委嘱には完了を拾う仕組みを対に置く。工程間の無言の停滞は違反として扱う。停滞かどうかは依頼者の意図で判定する。止めたものは再開まで見守る。
 - **第4部 優先順位と配分（15〜16）**：仕事を優先順位の区分に分ける。ゲートが開けば流れる待ち列と、意図的に止めた停止の棚を区別する。
 - **第5部 記憶の維持（17〜20）**：常駐知識の圧縮は4段（クイズの凍結→引く設計→クイズの合格→移設）で行う。移設分は索引と引き金で引く。常駐の項は「決めと参照だけ」にする。書き換えは台帳で承認する。
@@ -80,9 +82,11 @@ Five threads run through all of it. Judge by the artifact, not the report. A rul
 
 全体を5つの筋が貫く。報告より実物。決めは接続して初めて守られる。止めたら再開を対に。持ち越しには積極的な理由が要る。確かめた範囲を言う。
 
+全体を1つの循環がまとめている。実戦の失敗を集めて会議へ持ち込み、会議がそれを決めにし、決めをスキル・検査器・各AIの常駐知識へ運ぶ。本手法そのものが、この循環の産物である。
+
 ## Contents
 
-- [SKILL.md](SKILL.md) — the full method: purpose and position, terms, the nine parts (items 1–29), adoption order, out-of-scope items, and how to review the method itself.
+- [SKILL.md](SKILL.md) — the full method: purpose and position, terms, the threads and the loop that grows the method, the nine parts (items 1–29), adoption order, out-of-scope items, and how to review the method itself.
 - [reference/](reference/) — filled-in templates, each referenced from the item it supports. All times and values in them are placeholders.
   - [`decision-ledger.md`](reference/decision-ledger.md) — the decision ledger: header row and one example line (item 25).
   - [`stop-shelf.md`](reference/stop-shelf.md) — the stop shelf: one example entry (item 14).
@@ -97,7 +101,7 @@ Five threads run through all of it. Judge by the artifact, not the report. A rul
 
 ## 収録物
 
-- SKILL.md — 手法の正本文書。目的と位置づけ、用語、9部（1〜29）、導入の順序、扱わないもの、手法自体の見直し。
+- SKILL.md — 手法の正本文書。目的と位置づけ、用語、全体を貫く筋と手法を育てる循環、9部（1〜29）、導入の順序、扱わないもの、手法自体の見直し。
 - [reference/](reference/) — 記入例つきの雛形。本文の該当項目から参照している。時刻と数値は全て差し込み口にしてある。
   - [decision-ledger.md](reference/decision-ledger.md) — 決定台帳の見出し行と記入例1行（25）。
   - [stop-shelf.md](reference/stop-shelf.md) — 停止の棚の記入例1件（14）。

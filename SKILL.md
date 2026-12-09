@@ -67,6 +67,30 @@ Five ideas recur throughout. Each is developed in the items cited.
 4. **持ち越しには積極的な理由が要る**（5・6・10）。
 5. **確かめた範囲を言う**（22）。
 
+## The loop that grows the method ／ 手法を育てる循環
+
+**Principle.** The method is never finished. It grows through a fixed loop. Work in practice produces failures. Every failure is collected and brought to the meeting (the failure list under item 9). The meeting turns it into a rule, together with the place where the rule is applied (items 5, 8). The rule is carried into the skill, its checkers, and each member's resident knowledge (items 19, 20, 23). The next round of work runs on the updated skill, and the recurrence count shows whether the loop has closed. A failure that leaves no trace in the skill will happen again.
+
+**In practice.**
+- The meeting is the hub of the loop. The failures since the last meeting come in, and decided rules go out. Run the loop at the meeting's own cadence.
+- Carry decisions into resident knowledge through a regular sync (item 19): decided rules only, each line with its source. Advance the sync's marker only after the absorbed content has been confirmed in the files themselves. A sync that ran but did not land does not count.
+- Carry rules into the skill and its checkers as well, not only into resident knowledge. The drafting and verification loop (item 2) applies only the rules written in the skill and the mistake ledger. A correction missing from them cannot be caught by that loop, however many times it runs.
+- Measure where the loop breaks. At each meeting, count the decided rules and mistake-ledger entries not yet reflected in the skill or its checkers, with the age of each. A skill whose last update is much older than the latest correction is the clearest sign that the path from the meeting to the skill has been cut.
+- A change to a skill follows the same discipline as any other rewrite. The candidate is drafted, checked against primary material, and reviewed by an independent reviewer before it is applied (items 2, 20), and protected by regression cases where a checker is involved (item 23).
+- Where a lesson is general enough to share, generalize it, remove anything that identifies people, organizations, or the environment, and feed it into the published form of the skill as well. This document is itself a product of that loop.
+- This loop adds and sharpens rules one failure at a time. The periodic review of the whole method ("Reviewing the method itself") retires rules that are no longer consulted. Run both.
+
+**原則**：手法は完成しない。決まった循環で育つ。実戦で失敗が生じる。失敗は全件集めて会議へ持ち込む（9 の下の失敗の一覧）。会議はそれを、適用先とあわせて決めにする（5・8）。決めは、スキル、その検査器、各職員の常駐知識へ運ばれる（19・20・23）。次の仕事は育ったスキルの上で回り、再発の数が、循環が閉じたかどうかを示す。スキルに跡を残さない失敗は、また起きる。
+
+**運用**：
+- 循環の要は会議である。前回以降の失敗が入り、決まった決めが出ていく。循環は会議の周期で回す。
+- 決定は定期の同期で常駐知識へ運ぶ（19）。運ぶのは決まった決めだけで、各行に出典を付ける。同期の印は、吸収した中身をファイルの実物で確かめた後にだけ進める。走ったが着地しなかった同期は、同期に数えない。
+- 決めは常駐知識だけでなく、スキルと検査器にも運ぶ。起案と検証の周回（2）が当てるのは、スキルと指摘ミス台帳に書かれた決めだけである。そこに無い訂正は、周回を何度回しても拾えない。
+- 循環の切れ目を測る。会議ごとに、スキルや検査器へまだ反映していない決定と指摘ミス台帳の項目を数え、それぞれの経過日数を添える。スキルの最終更新が直近の訂正よりずっと古ければ、会議からスキルへの経路が切れている最も明らかな徴候である。
+- スキルの改修も、他の書き換えと同じ作法に従う。候補を起案し、一次資料と照合し、適用の前に独立した点検者の点検を通す（2・20）。検査器が絡む時は回帰のケースで守る（23）。
+- 一般に通じる教訓は、人・組織・環境を特定できるものを除いて一般化し、公開する形のスキルへも運ぶ。この文書自体が、この循環の産物である。
+- この循環は、失敗1件ごとに決めを足し、研ぐ。手法全体の定期の見直し（「手法自体の見直し」）は、参照されなくなった決めを退役させる。両方を回す。
+
 ---
 
 ## Part I. Roles and supervision ／ 第1部 役割と監督
@@ -275,6 +299,30 @@ Five ideas recur throughout. Each is developed in the items cited.
 
 **実例**：自己点検の初版が、その日に責任者から最も強く叱責された失敗2件を落としていた。窓口から責任者への応答そのものが途切れた基盤の逼迫と、リセット時刻の誤報である。2件は、別の職員の異議を受けて初めて加えられた。
 
+
+#### Collect every failure, every time ／ 失敗の全件を毎回集める
+
+**Principle.** Every failure since the last regular meeting, in every line of work, goes on that meeting's agenda as a standing item, at every regular meeting. Failures that have already been resolved are included. The purpose is to count recurrences of the same cause, and a countermeasure that was decided but never wired in shows up only as a recurrence.
+
+**In practice.**
+- Scope: failed runs of scheduled jobs, stalls between stages (item 12), and every error, incident, or mistake reported in any supervision channel, whether serious or minor. "It has been fixed" is not a reason to leave a failure off the list.
+- Compile the list from the records, not from memory: the failure entries in the backlog or the decision ledger, the stall watcher's records, and the reports in each supervision channel. Where the records can be read by machine, collect them by machine.
+- Fix who compiles the list and the time by which it must be on the agenda, before the meeting opens. A list that arrives after the meeting has started counts as missing.
+- Check the collector itself. A deduplication rule that folds a new failure into an earlier entry for the same job, especially one already closed, hides the new failure. Deduplicate by occurrence, not by job name alone.
+- For each failure, record its cause and whether it is a recurrence. Treat a recurrence as evidence that the earlier countermeasure was decided but not wired into the point of action (item 8), not as a new, unrelated event.
+- Each failure is settled under the closing gate (item 8): its countermeasure is applied and confirmed in the real thing, or registered with an owner, a deadline, and a watcher. A failure whose countermeasure is not yet confirmed stays on the next meeting's list.
+- This list complements the section above. Item 9 asks what should have been raised but was not; this list asks what went wrong. Both appear at every meeting, and when one has nothing in it, it says so explicitly.
+
+**原則**：前回の定例の会議以降に、どの業務系統で起きた失敗も、全件をその回の議題に恒常の議題として載せる。定例の会議の毎回である。解消済みの失敗も含める。同じ原因の再発を数えるためであり、決めたのに接続されなかった対策は、再発としてしか表に出てこない。
+
+**運用**：
+- 範囲：定期ジョブの失敗した回、工程間の停滞（12）、どの監督の場で報告された誤り・事故・失敗も、重いか軽いかを問わず全て含める。「もう直った」は一覧から外す理由にならない。
+- 一覧は記憶からではなく記録から作る。材料は、積み残しの台帳や決定台帳の失敗の行、停滞の見張りの記録、各監督の場の報告である。記録を機械で読める環境では機械で集める。
+- 一覧を作る担い手と、議題に載っているべき締め時刻（会議の開始前）を固定する。会議が始まってから届いた一覧は、届かなかったものとして扱う。
+- 集める仕組み自体を点検する。同じジョブの以前の行（特に閉じ済みの行）へ新しい失敗を吸収する重複判定は、新しい失敗を隠す。重複の判定はジョブの名前だけでなく、発生の回ごとに行う。
+- 失敗ごとに、原因と再発かどうかを記録する。再発は無関係な新しい出来事として扱わず、前の対策が決まっただけで行動の時点に接続されていなかった証拠として扱う（8）。
+- 失敗は閉会ゲート（8）で処分する。対策を実物へ適用して確かめるか、担い手・期限・見張りつきで登録する。対策が実物でまだ確かめられていない失敗は、次の会議の一覧にも載せる。
+- この一覧は上の見逃しの拾いを補う。見逃しの拾い（9）は「挙がるべきだったのに挙がらなかったもの」を問い、この一覧は「何が失敗したか」を問う。どちらも毎回の会議に置き、該当が無い回はその旨を明記する。
 ### 10. Do not stack meetings ／ 会議を重ねない
 
 **Principle.** The next meeting does not open until the previous one has passed its closing gate (item 8): every item applied and confirmed or, for items awaiting a future occurrence or deadline, applied or registered with an owner, a deadline, and a watcher. If it has not, the next meeting is postponed.
@@ -789,7 +837,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 
 1. **Roles and the principal boundary (items 1–4).** Write down roles, supervision channels, and what goes to the principal.
 2. **Delegation pickup and the decision ledger (items 11, 25).** From the first day, nothing is dispatched without a pickup and nothing is decided without a ledger line.
-3. **The meeting with a closing gate (items 5–10).** Start a recurring meeting (daily, or once per work cycle) whose completion condition is applied-and-confirmed.
+3. **The meeting with a closing gate (items 5–10).** Start a recurring meeting (daily, or once per work cycle) whose completion condition is applied-and-confirmed. From its first session, give it the standing list of every failure since the last meeting (under item 9).
 4. **Stall watchers, priority tiers, and the stop shelf (items 12–16).** Add stall watchers once chains exist, and priority tiers once several lines compete for capacity. Test each watcher on a stalled state and a progressing state before trusting it.
 5. **The instruction template and verification (items 21–24).** Make the template a gate, not a recommendation.
 6. **Cost and asset ledgers, and usage management (items 26–29).** Add the ledgers once there is enough activity for measurement to beat impression, and set pace and limit-recovery rules to match your billing model.
@@ -797,7 +845,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 
 1. **役割と責任者への区分（1〜4）**：役割・監督の場・責任者へ回すものを文書にする。
 2. **委嘱の拾いと決定台帳（11・25）**：初日から、拾いの無い投入をせず、台帳の行の無い決定をしない。
-3. **閉会ゲートつきの会議（5〜10）**：完了条件を「適用して確かめた」とする定期の会議（毎日、または作業の周期ごと）を始める。
+3. **閉会ゲートつきの会議（5〜10）**：完了条件を「適用して確かめた」とする定期の会議（毎日、または作業の周期ごと）を始める。初回から、前回以降の失敗の全件の一覧（9 の下）を恒常の議題として置く。
 4. **停滞の見張り・優先順位の区分・停止の棚（12〜16）**：チェーンができたら停滞の見張りを置き、複数の系統が資源を取り合うようになったら優先順位の区分を入れる。見張りは、止めた状態と進んでいる状態で試してから信じる。
 5. **指示の雛形と検証（21〜24）**：雛形は推奨ではなく関門にする。
 6. **コスト・資産の台帳と使用量の管理（26〜29）**：実測が印象に勝つだけの稼働量が出たら台帳を置き、課金形態に合わせてペースと上限からの再開の段取りを決める。
@@ -808,6 +856,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 With only a few members, the containers can be lighter. The rules stay the same.
 - Roles may be combined, except that drafting and verification stay apart. With two members, or with a single model family, keep the drafter and the verifier in separate sessions; the principal may act as the verifier or as the independent approver (items 1, 2, 20).
 - The routine check may be folded into the meeting. Run the pace, stall, and carry-over review as the meeting's first agenda item instead of as a separate cycle. Carry-overs from routine checks (item 6) then fall under the meeting's own deferral rule (item 5).
+- Where the records cannot be read by machine, compile the failure list (under item 9) by hand at the start of each meeting, from the same records. Keep resolved failures on it.
 - The ledgers and registers (decisions, carry-overs, mistakes, channels, stop shelf, waiting queue, chains, cost, assets, rewrite candidates, closure index) may live in a single file, with a type column on each record. A worked single-file example with status values per type: `reference/single-file-ledger.md`.
 - Supervision channels may be merged, provided that each report still names the line of work it belongs to.
 - Where nothing runs unattended, replace automated watchers with a fixed checklist run at the start of every working session and every meeting: stalled handoffs (item 12), the stop shelf (item 14), and pickups still waiting (item 11). Work the requester wants at a set frequency still needs an external scheduler (item 13).
@@ -816,6 +865,7 @@ With only a few members, the containers can be lighter. The rules stay the same.
 職員が少ない組織では、入れ物を軽くしてよい。決めそのものは変えない。
 - 役割は束ねてよいが、起案と検証は分けたままにする。職員が2つだけ、または1つの系統しか使えない時は、起案者と検証者を別のセッションに分ける。責任者が検証者や独立の承認者を担ってもよい（1・2・20）。
 - 定例点検は会議へ統合してよい。ペース・停滞・持ち越しの点検を、別の周期にせず会議の最初の議題として行う。その場合、定例点検からの持ち越し（6）は、会議の持ち越しの決め（5）に一本化される。
+- 記録を機械で読めない環境では、失敗の一覧（9 の下）を、毎回の会議の冒頭に同じ記録から手で作る。解消済みの失敗も外さない。
 - 台帳と記録の類（決定・持ち越し・指摘ミス・監督の場・停止の棚・待ち列・チェーン・コスト・資産・書き換え候補・閉じ印の索引）は1ファイルに寄せてよい。各記録に種別の欄を持たせる。 種別ごとの状態の値つきの記入例は `reference/single-file-ledger.md`。
 - 監督の場はまとめてよい。ただし、各報告にどの業務系統の件かを必ず書く。
 - 無人で動く仕組みが無い環境では、自動の見張りの代わりに、毎回の作業の開始時と会議の冒頭に、決まった点検表を回す。点検するのは、停滞した受け渡し（12）、停止の棚（14）、拾われていない委嘱（11）である。依頼者が頻度を指定した仕事には、それでも外部のスケジューラが要る（13）。
@@ -833,6 +883,6 @@ With only a few members, the containers can be lighter. The rules stay the same.
 
 ## Reviewing the method itself ／ 手法自体の見直し
 
-Apply the closing review (item 7) to this method as a whole every so often. Ask whether each rule is still wired into a checker or a procedure, whether the principal is still correcting the same things, and whether any watcher or ledger has gone unread. Rules that are no longer consulted should be either re-wired or retired. Retire them with a recorded reason; do not let them linger as text nobody acts on.
+Apply the closing review (item 7) to this method as a whole every so often. Ask whether each rule is still wired into a checker or a procedure, whether the principal is still correcting the same things, and whether any watcher or ledger has gone unread. Rules that are no longer consulted should be either re-wired or retired. Retire them with a recorded reason; do not let them linger as text nobody acts on. Run this review alongside the loop that grows the method (see "The loop that grows the method"); one prunes, the other adds.
 
-時々、本手法の全体に閉会前の検討（7）を当てる。各決めがまだ検査器や手順に接続されているか、責任者が同じ訂正を繰り返していないか、読まれなくなった見張りや台帳が無いかを問う。参照されなくなった決めは、接続し直すか、理由を記録して退役させる。誰も従わない文として残さない。
+時々、本手法の全体に閉会前の検討（7）を当てる。各決めがまだ検査器や手順に接続されているか、責任者が同じ訂正を繰り返していないか、読まれなくなった見張りや台帳が無いかを問う。参照されなくなった決めは、接続し直すか、理由を記録して退役させる。誰も従わない文として残さない。この見直しは、手法を育てる循環（「手法を育てる循環」の節）と並べて回す。一方は刈り込み、他方は足す。
