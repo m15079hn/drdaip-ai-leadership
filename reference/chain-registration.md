@@ -1,8 +1,8 @@
 # Chain registration: one example ／ チェーン登録：記入例1件
 
-Stalls happen at the seams (item 12). The watcher's criteria are derived from the requester's intent (item 13). Test the watcher on a stalled copy and on a progressing copy before trusting it.
+Stalls happen at the seams (item 12). The watcher's criteria are derived from the requester's intent (item 13). Test the watcher on a stalled copy and on a progressing copy before trusting it. File paths and channels below are illustrative; replace them with the locations your environment uses for its outputs.
 
-停滞は継ぎ目で起きる（12）。見張りの判定基準は依頼者の意図から導く（13）。見張りは、止めた写しと進んでいる写しで試してから信じる。
+停滞は継ぎ目で起きる（12）。見張りの判定基準は依頼者の意図から導く（13）。見張りは、止めた写しと進んでいる写しで試してから信じる。下のファイルのパスや場の表記は例であり、利用環境で成果を置く所在の形に置き換えて使う。
 
 ```yaml
 chain: monthly-client-newsletter
@@ -21,23 +21,23 @@ stages:
     output: "drafts/<period>/newsletter.txt"
     landing_check: "completion marker present; no known error text; opens with the greeting line"
   - name: verify
-    owner: "Front desk"
+- 差し替え後：`    owner: "Front desk"            # not the drafting member (items 1, 2)
     output: "drafts/<period>/verification.txt"
     landing_check: "two consecutive passes with zero findings recorded"
   - name: hand-over
     owner: "Front desk"
     output: "message to the principal with the draft's location (sending stays with the principal)"
     landing_check: "message present in the principal's channel"
-handoffs:
-  - {from: gather, to: draft, owner: "Drafting member", start_deadline: "<N> hours after gather lands"}
-  - {from: draft, to: verify, owner: "Front desk", start_deadline: "<N> hours after draft lands"}
-  - {from: verify, to: hand-over, owner: "Front desk", start_deadline: "<N> hours after verification lands"}
+handoffs:                          # the receiving stage leaves a start_artifact when it begins
+  - {from: gather, to: draft, owner: "Drafting member", start_deadline: "<N> hours after gather lands", start_artifact: "drafts/<period>/draft.started, or newsletter.txt itself"}
+  - {from: draft, to: verify, owner: "Front desk", start_deadline: "<N> hours after draft lands", start_artifact: "drafts/<period>/verify.started, or verification.txt itself"}
+  - {from: verify, to: hand-over, owner: "Front desk", start_deadline: "<N> hours after verification lands", start_artifact: "the message in the principal's channel"}
 watcher:
   name: "chain-stall watcher"
   interval: "<interval>"
-  judges_by: "existence and modification time of each stage's output"
-  fires_when: "a handoff's start deadline passes with no output from the next stage"
-  silent_when: "the next stage's output exists and is newer than the previous stage's output"
+  judges_by: "existence and timestamp of each handoff's start_artifact (modification time for files; posting time for messages)"
+  fires_when: "a handoff's start_deadline passes with no start_artifact newer than the previous stage's output"
+  silent_when: "the handoff's start_artifact exists and is newer than the previous stage's output"
   tested: "fired on a deliberately stalled copy; silent on a progressing copy"
 ```
 
@@ -58,22 +58,22 @@ stages:
     output: "drafts/<期>/newsletter.txt"
     landing_check: "完了の印がある。既知のエラー文が無い。冒頭が挨拶の行である"
   - name: verify                   # 検証
-    owner: "窓口"
+- 差し替え後：`    owner: "窓口"                   # 起案担当とは別の職員（1・2）
     output: "drafts/<期>/verification.txt"
     landing_check: "2周続けて指摘ゼロの記録がある"
   - name: hand-over                # 引き渡し
     owner: "窓口"
     output: "責任者への連絡（下書きの所在付き。送信は責任者が行う）"
     landing_check: "責任者の場に連絡がある"
-handoffs:
-  - {from: gather, to: draft, owner: "起案担当の職員", start_deadline: "材料の着地から <N> 時間以内"}
-  - {from: draft, to: verify, owner: "窓口", start_deadline: "起案の着地から <N> 時間以内"}
-  - {from: verify, to: hand-over, owner: "窓口", start_deadline: "検証の着地から <N> 時間以内"}
+handoffs:                          # 受け取る工程は、始めた時に開始の証跡（start_artifact）を残す
+  - {from: gather, to: draft, owner: "起案担当の職員", start_deadline: "材料の着地から <N> 時間以内", start_artifact: "drafts/<期>/draft.started、または newsletter.txt そのもの"}
+  - {from: draft, to: verify, owner: "窓口", start_deadline: "起案の着地から <N> 時間以内", start_artifact: "drafts/<期>/verify.started、または verification.txt そのもの"}
+  - {from: verify, to: hand-over, owner: "窓口", start_deadline: "検証の着地から <N> 時間以内", start_artifact: "責任者の場への連絡"}
 watcher:
   name: "チェーン停滞の見張り"
   interval: "<間隔>"
-  judges_by: "各工程の出力の有無と更新時刻"
-  fires_when: "受け渡しの開始期限を過ぎても次工程の出力が無い"
-  silent_when: "次工程の出力があり、前工程の出力より新しい"
+  judges_by: "各受け渡しの開始の証跡の有無と時刻（ファイルは更新時刻、連絡は投稿時刻）"
+  fires_when: "受け渡しの開始期限を過ぎても、前工程の出力より新しい開始の証跡が無い"
+  silent_when: "開始の証跡があり、前工程の出力より新しい"
   tested: "わざと止めた写しで発火し、進んでいる写しで無音だった"
 ```
