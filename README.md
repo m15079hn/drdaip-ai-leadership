@@ -8,17 +8,21 @@ The SKILL.md format is shared with Claude Code and other agent runtimes, so this
 
 SKILL.md形式は Claude Code や他のエージェント基盤とも共通であり、本スキルはそちらでも使える。特定のモデル・提供元・道具には依存しない。
 
+**About the name.** "Dr.daiP" is the author's public name, used on X as [@drdaip](https://x.com/drdaip).
+
+**名前の由来**：「Dr.daiP」は作者の対外の名であり、X の [@drdaip](https://x.com/drdaip) として発信している。
+
 ## What this is
 
 Once several AI agents do real work for you every day, the bottleneck is no longer what each agent can do. It moves to the organization around them. Who drafts and who checks? How are decisions made, and how are they actually applied? How is delegated work followed through to delivery? How do stalls get noticed? How does each agent's working knowledge stay accurate as it grows? This skill sets out that organizational layer as principles, and pairs each principle with a concrete operating form.
 
-This is not a design drawn up in the abstract. The method comes from an environment that runs this way every day, and each rule in it exists because its absence once caused a real failure.
+This is not a design drawn up in the abstract. The method comes from an environment that runs this way every day, and most of its rules were put in place after their absence caused a real failure. Most items in SKILL.md carry an anonymized account of that failure ("From practice").
 
 ## これは何か
 
 複数のAIが毎日実務を担うようになると、ボトルネックは個々のAIの能力ではなくなり、AIを取り巻く組織の側に移る。起案と確認を誰が担うか。決定はどう下され、実際にどう適用されるか。委嘱した仕事を、届くまでどう追うか。停滞にどう気付くか。各AIの作業知識が膨らんでも、正確さをどう保つか。本スキルは、この組織の層を原則として示し、各原則に具体的な運用の形を対で付けたものである。
 
-机上の設計ではない。毎日この形で運用している環境から取り出したものであり、どの決めも、それが無かったために実際に起きた失敗を受けて置かれている。
+机上の設計ではない。毎日この形で運用している環境から取り出したものであり、多くの決めは、それが無かったために実際に起きた失敗を受けて置かれている。SKILL.md の多くの項には、その失敗を匿名化した実例を添えてある。
 
 ## What it addresses
 
@@ -54,7 +58,7 @@ The skill is written as numbered items. Each item has a principle and an "in pra
 - **Part IV. Priority and allocation (items 15–16).** Sort work into priority tiers, and keep the waiting queue separate from the shelf of deliberately stopped work.
 - **Part V. Maintaining memory (items 17–20).** Compress resident knowledge in four stages: freeze a quiz, build in the pull design, pass the quiz, then move the material out. Consult moved material through an index and triggers. Keep resident entries to the rule and a pointer. Approve rewrites through a ledger.
 - **Part VI. Verification (items 21–23).** Check results against primary material before reporting. State the scope of every claim of completion and every negative conclusion. Protect changes to the machinery with regression tests.
-- **Part VII. Instructions to subordinates (item 24).** Use an eleven-item template that makes an instruction complete on its own, and treat the template as a gate rather than a recommendation.
+- **Part VII. Instructions to staff (item 24).** Use an eleven-item template that makes an instruction complete on its own, and treat the template as a gate rather than a recommendation.
 - **Part VIII. Ledgers (items 25–27).** Keep three ledgers: decisions, cost per delegation, and assets with drift detection.
 - **Part IX. Usage management (items 28–29).** Manage each member's usage as a pace ratio, and arrange the restart at the moment a limit is hit.
 
@@ -70,7 +74,7 @@ Five threads run through all of it. Judge by the artifact, not the report. A rul
 - **第4部 優先順位と配分（15〜16）**：仕事を優先順位の区分に分ける。ゲートが開けば流れる待ち列と、意図的に止めた停止の棚を区別する。
 - **第5部 記憶の維持（17〜20）**：常駐知識の圧縮は4段（クイズの凍結→引く設計→クイズの合格→移設）で行う。移設分は索引と引き金で引く。常駐の項は「決めと参照だけ」にする。書き換えは台帳で承認する。
 - **第6部 検証の作法（21〜23）**：成果は報告の前に一次資料と照合する。完了の宣言にも否定の結論にも範囲を添える。仕組みの変更は回帰で守る。
-- **第7部 部下への指示（24）**：指示文だけで完結させる11項目の雛形を使い、雛形を推奨ではなく関門として扱う。
+- **第7部 職員への指示（24）**：指示文だけで完結させる11項目の雛形を使い、雛形を推奨ではなく関門として扱う。
 - **第8部 記録の台帳類（25〜27）**：決定台帳、委嘱ごとのコストの台帳、資産台帳とずれの検出の3つを持つ。
 - **第9部 使用量の管理（28〜29）**：使用量をペース比で管理し、上限に達したその場で、リセット後の再開を段取りする。
 
@@ -79,20 +83,32 @@ Five threads run through all of it. Judge by the artifact, not the report. A rul
 ## Contents
 
 - [SKILL.md](SKILL.md) — the full method: purpose and position, terms, the nine parts (items 1–29), adoption order, out-of-scope items, and how to review the method itself.
-- [reference/](reference/) — four filled-in templates, each referenced from the item it supports. All times and values in them are placeholders.
-  - `decision-ledger.md` — the decision ledger: header row and one example line (item 25).
-  - `stop-shelf.md` — the stop shelf: one example entry (item 14).
-  - `chain-registration.md` — chain registration: one example (item 12).
-  - `instruction-example.md` — the eleven-item instruction template, filled in (item 24).
+- [reference/](reference/) — filled-in templates, each referenced from the item it supports. All times and values in them are placeholders.
+  - [`decision-ledger.md`](reference/decision-ledger.md) — the decision ledger: header row and one example line (item 25).
+  - [`stop-shelf.md`](reference/stop-shelf.md) — the stop shelf: one example entry (item 14).
+  - [`chain-registration.md`](reference/chain-registration.md) — chain registration: one example (item 12).
+  - [`instruction-example.md`](reference/instruction-example.md) — the eleven-item instruction template, filled in (item 24).
+  - [`cost-ledger.md`](reference/cost-ledger.md) — the cost ledger: one example line (item 26).
+  - [`asset-ledger.md`](reference/asset-ledger.md) — the asset ledger and drift types (item 27).
+  - [`mistake-ledger.md`](reference/mistake-ledger.md) — the mistake ledger: one example entry (items 2, 7, 21).
+  - [`single-file-ledger.md`](reference/single-file-ledger.md) — all ledgers in one file for small teams (Scaling down).
+  - [`compression-quiz.md`](reference/compression-quiz.md) — the compression quiz: scoring, pass line, and three sample questions (item 17).
+  - [`gate-minimum.md`](reference/gate-minimum.md) — the minimum this skill assumes of any gate (Part IV).
 
 ## 収録物
 
 - SKILL.md — 手法の正本文書。目的と位置づけ、用語、9部（1〜29）、導入の順序、扱わないもの、手法自体の見直し。
-- reference/ — 記入例つきの雛形4点。本文の該当項目から参照している。時刻と数値は全て差し込み口にしてある。
-  - decision-ledger.md — 決定台帳の見出し行と記入例1行（25）。
-  - stop-shelf.md — 停止の棚の記入例1件（14）。
-  - chain-registration.md — チェーン登録の記入例1件（12）。
-  - instruction-example.md — 11項目の指示の雛形の記入済み例（24）。
+- [reference/](reference/) — 記入例つきの雛形。本文の該当項目から参照している。時刻と数値は全て差し込み口にしてある。
+  - [decision-ledger.md](reference/decision-ledger.md) — 決定台帳の見出し行と記入例1行（25）。
+  - [stop-shelf.md](reference/stop-shelf.md) — 停止の棚の記入例1件（14）。
+  - [chain-registration.md](reference/chain-registration.md) — チェーン登録の記入例1件（12）。
+  - [instruction-example.md](reference/instruction-example.md) — 11項目の指示の雛形の記入済み例（24）。
+  - [cost-ledger.md](reference/cost-ledger.md) — コストの台帳の記入例1行（26）。
+  - [asset-ledger.md](reference/asset-ledger.md) — 資産台帳の記入例とずれの種別（27）。
+  - [mistake-ledger.md](reference/mistake-ledger.md) — 指摘ミス台帳の記入例1件（2・7・21）。
+  - [single-file-ledger.md](reference/single-file-ledger.md) — 小規模向けの1ファイル統合台帳（小規模での軽量形）。
+  - [compression-quiz.md](reference/compression-quiz.md) — 圧縮のクイズの採点・合格ライン・問いの例3問（17）。
+  - [gate-minimum.md](reference/gate-minimum.md) — 本スキルがゲートに求める最小限（第4部）。
 
 ## Using it as a Muse skill
 
@@ -120,11 +136,11 @@ Adoption order, in outline:
 
 ## Companion skill: congestion-control
 
-This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](../congestion-control/)**, is the *mechanism* layer. It measures host congestion, caps concurrent work by level, and stops and resumes work safely. Gate mechanics (levels, caps, automatic release, drain) belong to congestion-control and are only referenced here. In particular, the priority tiers (item 15) and the instruction to "use everything" (item 28) rely on its caps. The two are designed to be used together, but each stands on its own.
+This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](https://github.com/m15079hn/congestion-control)**, is the *mechanism* layer. It measures host congestion, caps concurrent work by level, and stops and resumes work safely. Gate mechanics (levels, caps, automatic release, drain) belong to congestion-control and are only referenced here; the minimum this skill assumes of any gate is summarized in [reference/gate-minimum.md](reference/gate-minimum.md). In particular, the priority tiers (item 15) and the instruction to "use everything" (item 28) rely on its caps. The two are designed to be used together, but each stands on its own.
 
 ## 姉妹スキル：congestion-control
 
-本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **congestion-control** は「機構」の層であり、基盤の混雑を測り、段階に応じて同時実行を絞り、安全に止めて再開する。ゲートの機構（段階・上限・自動解除・ドレイン）は congestion-control の範囲であり、本スキルでは参照に留める。特に、優先順位の区分（15）と「使い切れ」の指示の扱い（28）は、その上限を前提にしている。両者は併用を想定して作ってあるが、どちらも単独で使える。
+本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **[congestion-control](https://github.com/m15079hn/congestion-control)** は「機構」の層であり、基盤の混雑を測り、段階に応じて同時実行を絞り、安全に止めて再開する。ゲートの機構（段階・上限・自動解除・ドレイン）は congestion-control の範囲であり、本スキルでは参照に留める。本スキルがどのゲートにも求める最小限は [reference/gate-minimum.md](reference/gate-minimum.md) に要約した。特に、優先順位の区分（15）と「使い切れ」の指示の扱い（28）は、その上限を前提にしている。両者は併用を想定して作ってあるが、どちらも単独で使える。
 
 ## Who this is for — and who it is not for
 
