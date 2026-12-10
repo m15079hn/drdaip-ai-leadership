@@ -11,6 +11,7 @@ intent:
   said_at: "<YYYY-MM-DD hh:mm TZ>"
   said_in: "<channel>"
 supervision_channel: "<channel id>"
+profile: "<execution profile: A | B | C (see 'Where the method runs')>"
 stages:
   - name: gather
     owner: "Research member"
@@ -48,6 +49,7 @@ intent:
   said_at: "<YYYY-MM-DD hh:mm TZ>"
   said_in: "<場>"
 supervision_channel: "<監督の場の識別子>"
+profile: "<実行の場所：A | B | C（「実行の場所による読み替え」参照）>"
 stages:
   - name: gather                   # 材料集め
     owner: "調査担当の職員"
