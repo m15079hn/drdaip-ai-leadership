@@ -1,6 +1,6 @@
 ---
 name: drdaip-ai-leadership
-description: "Operating method for leading several AI agents as a staffed organization. Use when one person or a small team runs ongoing work through multiple AI agents and needs to: separate drafting from verification; write a self-contained instruction or delegation for an agent without memory; track delegated work to delivery and catch silent stalls between stages; run or close a meeting so decisions are applied and confirmed (closing gate, decision ledger); register stopped work with a resume condition; sort work into priority tiers; compress or move an agent's always-loaded knowledge safely (quiz, pull index); state completion or a negative conclusion with its scope; or pace usage against a budget, rate limit, or usage allowance. Not for writing a single prompt or for low-level concurrency control."
+description: "Method for leading several AI agents as an organization. Use when a person or small team runs ongoing work through multiple agents and needs to separate drafting from verification, write self-contained delegations, report results with their scope, catch silent stalls, close meetings with decisions applied, shelve stopped work with a resume condition, set priority tiers, maintain resident knowledge, or pace usage against a budget. Not for single prompts or concurrency control."
 license: MIT
 ---
 # The Dr.daiP Method for AI Leadership
@@ -25,15 +25,79 @@ This is not an abstract design. It comes from an environment that runs this way 
 
 机上の設計ではない。毎日この形で運用している環境から取り出したものであり、多くの決めは、それが無かったために実際に起きた失敗を受けて置かれている。記録で裏付けられる項には、その失敗を匿名化して「実例」として添えた。実例の無い項は、もとになった失敗が引用できるほど記録されていないか、設計上の理由で置いたものである。
 
+
+## When to use ／ 使う場面
+
+Use this skill when one person or a small team keeps real work running through several AI agents and needs any of the following. The numbers point to the items that handle each.
+
+- Separate drafting from verification, and count independent opinions by model family (1–3).
+- Decide what goes to the principal and what the team settles (4).
+- Run a meeting whose decisions are applied and confirmed before it closes (the closing gate), with every failure since the last meeting on the agenda and a decision ledger (5–10, 25).
+- Delegate to an agent without memory through a self-contained instruction, and pick up the result (11, 24).
+- Catch silent stalls between stages, measured against the requester's intent (12, 13).
+- Register stopped work with a resume condition, and keep it apart from the waiting queue (14, 16).
+- Sort work into priority tiers (15).
+- Compress or move an agent's always-loaded knowledge safely, with a quiz and a pull index (17–20).
+- Check results against primary material, and state completion or a negative conclusion with the scope checked (21, 22).
+- Keep cost and asset ledgers, and pace usage against a budget, a rate limit, or a usage allowance, including resuming after a limit (26–29).
+
+Not for writing a single prompt, or for low-level concurrency control (for that, see congestion-control).
+
+本スキルは、1人または小規模のチームが複数のAIで実務を回し続けていて、次のどれかが要る時に使う。括弧内は、それを扱う項である。
+
+- 起案と検証を分け、独立した意見をモデルの系統の数で数える（1〜3）。
+- 責任者へ回すものとチームで決めるものを分ける（4）。
+- 決定を適用して確かめてから閉じる会議（閉会ゲート）を開く。前回以降の失敗を全件議題に載せ、決定台帳を付ける（5〜10・25）。
+- 記憶を持たないAIへ、完結した指示で委嘱し、成果を拾う（11・24）。
+- 工程間の無言の停滞を、依頼者の意図を物差しにして拾う（12・13）。
+- 止めた仕事を再開条件つきで登録し、待ち列と分ける（14・16）。
+- 仕事を優先順位の区分に分ける（15）。
+- 常駐知識の圧縮・移設を、クイズと引く索引つきで安全に行う（17〜20）。
+- 成果を一次資料と照合し、完了や否定の結論を、確かめた範囲つきで述べる（21・22）。
+- コストと資産の台帳を持ち、予算・レート制限・使用枠に照らして使用量のペースを管理する。上限からの再開も含む（26〜29）。
+
+単発の指示文の書き方や、低水準の同時実行の制御には使わない（それは congestion-control の範囲である）。
+
 ## Position ／ 位置づけ
 
 - This skill covers the *organization* layer: who does what, how decisions are made, and how results are confirmed. Low-level execution control belongs to a separate *mechanism* layer, such as a congestion-control module or a job queue: concurrency caps, rate limits, the point that lets new work start or holds it back (called "the gate" in this skill), and draining work already in flight. This skill refers to those controls only in general terms and works with whatever queuing, rate limiting, or manual pacing your environment provides.
 - Intended readers are individuals and small organizations that lead AI in production: people who keep work running with several agents and a few humans. It is not a guide to writing a single prompt.
+- Many readers run their agents on the machine they work on, which sleeps. The recurring parts of this method assume something keeps running; see "Where the method runs" before adopting them.
 - Where this differs from organization theory for humans: independent opinions are counted by model family, not by headcount (item 2). A member knows only what is loaded into its context, so knowledge has to be kept resident or made pullable on purpose (items 17–19). Capacity is limited by a budget, a rate limit, or a usage allowance, and its pace has to be managed in a way that suits the billing model (item 28). Discussion between AI members does not deepen with time, so postponing it gains nothing (item 5).
 
 - 本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。低水準の実行制御は、別の「機構」の層（混雑制御の仕組みやジョブキューなど）の範囲である。同時実行の上限、レート制限、新しい仕事を始めさせるか止めておくかを決める関門（本スキルでは「ゲート」と呼ぶ）、実行中の仕事の掃き出し（ドレイン）がこれに当たる。本スキルはそれらを一般的な言葉で参照するに留め、利用環境にあるキュー・レート制御・手動での投入の調整のいずれとも組み合わせて使える。
 - 想定読者は、AIを実務で率いる個人と小規模組織である。複数のAIと少数の人間で仕事を継続的に回す立場の人を想定しており、単発の指示文の書き方の指南ではない。
+- 読み手の多くは、休止する手元の機械でエージェントを動かしている。本手法の繰り返しの部分は、何かが回り続けることを前提にしているので、導入の前に「実行の場所による読み替え」を読む。
 - 人間の組織論と違う点：独立した意見は人数ではなくモデルの系統の数で数える（2）。職員は文脈に読み込まれたものしか知らないので、知識は意図して常駐させるか、引ける形にしておく（17〜19）。働ける量は予算・レート制限・使用枠で限られており、課金形態に合わせてペースを管理する（28）。AI同士の議論は、時間を置いても深まらない。延期しても得るものは無い（5）。
+
+
+## Where the method runs: execution profiles ／ 実行の場所による読み替え
+
+The environment this method comes from runs on an always-on host: watchers, routine checks, and chains of stages keep running whether or not anyone is at the screen. Yours may not. Installing a skill starts nothing; a skill is text that a running agent reads. Every recurring element of this method (watchers, routine checks, scheduled pickups, one-time wake-ups, chains) runs only where something starts it. Before adopting Parts III, IV, and IX, decide which profile below each recurring element runs on, and write the profile into that element's registration (for a chain or a watcher, its chain registration: item 12 and `reference/chain-registration.md`; for delegated work, the record kept under item 11).
+
+| Profile | What keeps running | What to change |
+|---|---|---|
+| A. Awake local machine: an agent in a CLI, IDE, or desktop app on the machine you work on | Only while the machine is awake and the agent or its scheduler is running. Sleep, shutdown, or quitting the app stops watchers without a word, and scheduled runs that fall in the gap may not happen. | Treat time asleep as unobserved, not as "nothing happened." At the start of every working session, before any new work, run the fixed checklist from "Scaling down" and catch up on every recurring element whose time passed during the gap. A stall that began while the machine slept is still a stall (items 12, 13). Work the requester wants at a set frequency while the machine is off belongs on profile B or C. |
+| B. Always-on separate host: a machine or server kept awake and reached remotely | Everything that runs on that host, as long as it stays awake and connected. | Keep the ledgers, the stop shelf, and the logs on that host, not on the device you view it from. Viewing or steering a session from another screen does not move where it runs; check the host, not the screen. Have something other than the watcher itself report when the watcher stops (item 12). This is the profile the method comes from. |
+| C. Provider-hosted runs: scheduled or event-triggered agent runs on the provider's machines | Scheduled runs continue while your own machine is off, within the provider's minimum interval and concurrency. | A run usually starts fresh and sees a copy of the repository, not your local files or uncommitted work. Keep the ledgers and the rules each run needs where every run reads them (the repository or a shared store), and pick up results from there (item 11). Derive watcher and routine-check intervals from the provider's minimum interval, and stall thresholds from those intervals (item 13). Capacity limits are the provider's; take the gate's numbers from them (`reference/gate-minimum.md`). Host-level congestion control has nothing to protect here. |
+
+Across all profiles:
+- One chain may cross profiles, for example planned on a local machine and run in the cloud. Each crossing is a handoff between stages and needs an owner, a start deadline, and a pickup (items 11, 12).
+- Depending on the runtime, a delegated agent (a subagent, or a member started in another session) may start without this skill or the principal's resident instructions. Do not rely on inheritance. Put the rules the member needs into the instruction itself (item 24).
+- If a profile cannot run an element as often as a rule assumes, record the shortfall in the element's registration and say so in the routine check. Do not report a watcher as running on a profile that cannot run it.
+
+本手法のもとになった環境は、常時起動のホストで動いている。見張り・定例点検・工程の連なりは、画面の前に人がいてもいなくても回り続ける。利用者の環境がそうとは限らない。スキルは入れただけでは何も始めない。スキルは、動いているエージェントが読む文章である。本手法の繰り返しの要素（見張り・定例点検・定期の拾い・単発の起こし直し・工程の連なり）は、何かがそれを起動する場所でしか回らない。第3部・第4部・第9部を導入する前に、繰り返しの要素ごとに、下のどの実行の場所で回すかを決め、その要素の登録（工程の連なりや見張りは12と `reference/chain-registration.md` のチェーン登録、委嘱の仕事は11の記録）に書く。
+
+| 実行の場所 | 何が回り続けるか | 何を変えるか |
+|---|---|---|
+| A. 起きている手元の機械：手元の機械の CLI・IDE・デスクトップアプリで動くエージェント | 機械が起きていて、エージェントかそのスケジューラが動いている間だけ。休止・電源断・アプリの終了で、見張りは無言で止まり、その間に当たる予定の回は実行されないことがある | 休止の間は「何も無かった」ではなく「見ていなかった」として扱う。毎回の作業の開始時に、新しい仕事より先に、「小規模での軽量形」の点検表を回し、休止の間に時刻が来た繰り返しの要素を全て追いつかせる。休止中に始まった停滞も停滞である（12・13）。機械を切っている間にも決まった頻度で要る仕事は、B か C に置く |
+| B. 常時起動の別のホスト：起こしたままにして、離れた所から使う機械・サーバ | そのホストで動くもの全て。ホストが起きていて、つながっている間 | 台帳・停止の棚・記録は、そのホストに置く。見るための端末には置かない。別の画面から閲覧・操作しても、実行の場所は移らない。画面ではなくホストを確かめる。見張りが止まったことは、見張り以外のものが知らせる形にする（12）。本手法のもとになった環境はこの形である |
+| C. 提供元のマシンで走る回：提供元の機械で、予定やイベントで起動されるエージェントの回 | 手元の機械を切っていても、提供元の最小間隔と同時実行数の範囲で、予定の回は続く | 回は多くの場合、記憶の無い状態で始まり、手元のファイルや未コミットの作業ではなく、リポジトリの写しを見る。台帳と各回に要る決めは、どの回も読む場所（リポジトリか共有の保管先）に置き、成果もそこから拾う（11）。見張りと定例点検の間隔は提供元の最小間隔から、停滞の閾値はその間隔から導く（13）。資源の上限は提供元のものであり、ゲートの数値はそこから取る（`reference/gate-minimum.md`）。ホストの混雑制御には、ここで守る対象が無い |
+
+どの実行の場所でも：
+- 1本の工程の連なりが、実行の場所をまたぐことがある（例：手元で計画し、クラウドで実行する）。またぎは工程の受け渡しであり、担い手・開始の期限・拾いを要する（11・12）。
+- 基盤によっては、委嘱した先（サブエージェントや別のセッションで起こした職員）が、本スキルも責任者の常駐指示も持たずに始まる。引き継がれることを当てにしない。職員に要る決めは、指示の本文に入れる（24）。
+- 実行の場所の都合で、決めが前提とする頻度で回せない要素は、その要素の登録に不足として記録し、定例点検でもそう述べる。回せない場所で、見張りが動いていると報告しない。
 
 ## Terms ／ 用語
 
@@ -379,6 +443,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - Before adopting a watcher's rule, test it on its own: it must fire on a deliberately stalled state and stay silent on a state that is progressing.
 - On detection, follow up until the next stage's start is confirmed in the artifact. Sending a notification does not resolve the stall.
 - Silence known, harmless drift in the watcher itself (for example, a "valid from" field on the evidence it checks). Do not rely on people learning to ignore the noise.
+- Where the watcher runs only while a machine is awake (profile A in "Where the method runs"), also check for stalls at the start of every working session, so that a stall that began during the gap is caught.
 
 **From practice.** The material for the next items in a production series was ready one evening, but the drafting stage was never dispatched. It sat in no queue, and nothing tracked it; the drafter's capacity had gone to other work that night. The stall surfaced only when the principal asked why reports had stopped. A watcher on that seam was installed the same night, and the principal asked for the same protection on every chain.
 
@@ -390,6 +455,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - 見張りの判定式は、採用の前に単体で試す。わざと止めた状態で発火し、進んでいる状態で無音であること。
 - 検出したら、次工程の開始を実物で確かめるまで追う。通知を出しただけでは解消ではない。
 - 既知の無害なずれは、見張りの側で機械的に黙らせる（例：判定する証跡に「有効開始」の欄を持たせる）。人が雑音を無視することに頼らない。
+- 見張りが機械の起きている間しか動かない場所（「実行の場所による読み替え」の A）では、毎回の作業の開始時にも停滞を点検し、休止の間に始まった停滞を拾う。
 
 **実例**：連続して作る成果物の次の番号の材料が、ある晩に揃っていた。しかし起案の工程は投入されず、どの列にも載らず、追う仕組みも無かった。その夜、起案担当の枠は別の仕事に使われていた。停滞が表に出たのは、責任者が「報告が途絶えたのはなぜか」と尋ねた時である。その夜のうちにこの継ぎ目へ見張りを置いた。責任者は、全てのチェーンに同じ備えを求めた。
 
@@ -401,6 +467,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - Record the intent for each chain in the requester's own words, with when and where they said it, and derive the watcher's criteria from that.
 - If the requester specified a frequency (daily, twice a day, continuously), run it on an explicit schedule (an unattended job, or an external scheduler or CI trigger) with a watcher on the time of the last success. Do not depend on a manual session or on someone's turn coming around; on a day the turn never comes, the work happens zero times.
 - When the requester changes priorities or order, replace the watcher's inputs at once. A watcher running on the old yardstick will drive production against the new decision.
+- Check the frequency the requester asked for against what the element's execution profile can deliver. If it cannot run that often there, record the shortfall and move the element to a profile that can ("Where the method runs"); where no other profile is available, record the shortfall and renegotiate the frequency with the requester.
 
 **From practice.** The principal wanted a message channel read at least daily. Reading was assigned to a member's ordinary turns, at most once a day, rather than to a scheduled job. On days the turn never came, nothing was read, and when the principal asked, the last read was three days old. Two scheduled runs a day replaced it, each reporting failure as well as success.
 
@@ -410,6 +477,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - チェーンごとの意図を、依頼者の言葉と、発言の時刻と場を付けて記録し、見張りの判定基準をそこから導く。
 - 依頼者が頻度（毎日、1日2回、常時）を指定したら、明示した予定（無人のジョブ、または外部のスケジューラやCIの起動）で動かし、最終成功の時刻を見る見張りを付ける。手動の実行や、誰かの手番が回ってくることに頼らない。手番が来ない日、仕事は0回になる。
 - 依頼者が優先や順序を改めたら、見張りの入力をすぐ差し替える。古い物差しで走る見張りは、新しい決定に反する生産を起こす。
+- 依頼者が指定した頻度を、その要素の実行の場所が実際に出せる頻度と照らす。そこで出せないなら、不足を記録し、出せる実行の場所へ移す（「実行の場所による読み替え」）。移せる場所が無い場合は、不足を記録したうえで、依頼者と頻度を相談し直す。
 
 **実例**：責任者は、あるメッセージの経路を最低1日1回読むことを望んでいた。読み取りは定期のジョブにせず、職員の通常の手番で1日1回までとしていた。手番が来ない日は1回も読まれず、責任者が尋ねた時には最終取得が3日前だった。これを1日2回の定期実行に替え、成功した回だけでなく失敗した回も必ず報告させる。
 
@@ -818,6 +886,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 - If the limit clears within the work's deadline or cycle (for example, a short rolling window against a daily meeting), arrange a one-time wake-up right after it clears and complete the work within that cycle. If it clears only after the deadline (for example, a weekly or monthly allowance), reallocate or escalate according to the role and principal boundaries (items 1, 4).
 - Put the stop on the stop shelf (item 14). The one-time wake-up is itself a delegation, so it is paired with a pickup (item 11): confirm that the restarted work actually landed.
 - The typical failure: work stopped by a limit is not put on the shelf and nothing watches for the reset, so it stays stopped long after capacity has returned.
+- A one-time wake-up happens only if something is running at that time. On a machine that may be asleep, register it with a scheduler that runs while you are away, or record it as a check to run at the start of the next session ("Where the method runs").
 
 **From practice.** The daily meeting's written procedure said that if the drafting member's short usage window was exhausted, the meeting would move to the next day's run. The principal rejected this: the meeting is held every day, and when the window is exhausted it waits for the reset and finishes the same morning. A short window clears within the meeting's cycle, so a one-time wake-up after the reset is the right handling.
 
@@ -828,6 +897,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 - 上限が仕事の期限や周期の内側で解けるなら（例：毎日の会議に対して数時間で戻る枠）、解けた直後の単発の起こし直しを組み、その周期のうちに仕上げる。期限より後にしか解けないなら（例：週次・月次の枠）、役割と責任者への区分（1・4）に従って振り分け直すか、上げる。
 - 止めたことは停止の棚に載せる（14）。単発の起こし直しも委嘱の一つであり、完了を拾う仕組みと対にする（11）。再開した仕事が実際に着地したことを確かめる。
 - 典型的な失敗：上限で止まった仕事を棚に載せず、リセットを見る見張りも置かないため、枠が戻った後も長く止まったままになる。
+- 単発の起こし直しは、その時刻に何かが動いている時にしか起きない。休止しうる機械では、留守の間も動くスケジューラに登録するか、次の作業の開始時に回す点検として記録する（「実行の場所による読み替え」）。
 
 **実例**：毎日の会議の手順書には、起案担当の短い使用枠が尽きていたら翌日の回へ回す、と書いてあった。責任者はこれを退けた。会議は毎日開き、枠が尽きている時はリセットを待って、その朝のうちに仕上げる。短い枠は会議の周期の内側で戻るので、リセット直後に単発で起こし直すのが正しい扱いである。
 
@@ -859,7 +929,7 @@ With only a few members, the containers can be lighter. The rules stay the same.
 - Where the records cannot be read by machine, compile the failure list (under item 9) by hand at the start of each meeting, from the same records. Keep resolved failures on it.
 - The ledgers and registers (decisions, carry-overs, mistakes, channels, stop shelf, waiting queue, chains, cost, assets, rewrite candidates, closure index) may live in a single file, with a type column on each record. A worked single-file example with status values per type: `reference/single-file-ledger.md`.
 - Supervision channels may be merged, provided that each report still names the line of work it belongs to.
-- Where nothing runs unattended, replace automated watchers with a fixed checklist run at the start of every working session and every meeting: stalled handoffs (item 12), the stop shelf (item 14), and pickups still waiting (item 11). Work the requester wants at a set frequency still needs an external scheduler (item 13).
+- Where nothing runs unattended, replace automated watchers with a fixed checklist run at the start of every working session and every meeting: stalled handoffs (item 12), the stop shelf (item 14), and pickups still waiting (item 11). On a machine that sleeps, the same checklist also catches up on everything whose time passed during the gap ("Where the method runs"). Work the requester wants at a set frequency still needs a scheduler that runs while you are away (item 13).
 - Two things are never dropped, at any scale: pairing every delegation with a pickup and a landing check (item 11), and checking results against primary material before reporting (item 21).
 
 職員が少ない組織では、入れ物を軽くしてよい。決めそのものは変えない。
@@ -868,7 +938,7 @@ With only a few members, the containers can be lighter. The rules stay the same.
 - 記録を機械で読めない環境では、失敗の一覧（9 の下）を、毎回の会議の冒頭に同じ記録から手で作る。解消済みの失敗も外さない。
 - 台帳と記録の類（決定・持ち越し・指摘ミス・監督の場・停止の棚・待ち列・チェーン・コスト・資産・書き換え候補・閉じ印の索引）は1ファイルに寄せてよい。各記録に種別の欄を持たせる。 種別ごとの状態の値つきの記入例は `reference/single-file-ledger.md`。
 - 監督の場はまとめてよい。ただし、各報告にどの業務系統の件かを必ず書く。
-- 無人で動く仕組みが無い環境では、自動の見張りの代わりに、毎回の作業の開始時と会議の冒頭に、決まった点検表を回す。点検するのは、停滞した受け渡し（12）、停止の棚（14）、拾われていない委嘱（11）である。依頼者が頻度を指定した仕事には、それでも外部のスケジューラが要る（13）。
+- 無人で動く仕組みが無い環境では、自動の見張りの代わりに、毎回の作業の開始時と会議の冒頭に、決まった点検表を回す。点検するのは、停滞した受け渡し（12）、停止の棚（14）、拾われていない委嘱（11）である。休止する機械では、同じ点検表で、休止の間に時刻が来たものも全て追いつかせる（「実行の場所による読み替え」）。依頼者が頻度を指定した仕事には、それでも留守の間に動くスケジューラが要る（13）。
 - どの規模でも落とせない核は2つある。委嘱には完了の拾いと着地の確認を対に置くこと（11）と、成果を報告の前に一次資料と照合すること（21）である。
 
 ## Out of scope ／ 扱わないもの

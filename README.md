@@ -86,7 +86,7 @@ One loop holds the method together. Failures from practice are collected and bro
 
 ## Contents
 
-- [SKILL.md](SKILL.md) — the full method: purpose and position, terms, the threads and the loop that grows the method, the nine parts (items 1–29), adoption order, out-of-scope items, and how to review the method itself.
+- [SKILL.md](SKILL.md) — the full method: when to use it, purpose and position, where the method runs, terms, the threads and the loop that grows the method, the nine parts (items 1–29), adoption order, out-of-scope items, and how to review the method itself.
 - [reference/](reference/) — filled-in templates, each referenced from the item it supports. All times and values in them are placeholders.
   - [`decision-ledger.md`](reference/decision-ledger.md) — the decision ledger: header row and one example line (item 25).
   - [`stop-shelf.md`](reference/stop-shelf.md) — the stop shelf: one example entry (item 14).
@@ -101,7 +101,7 @@ One loop holds the method together. Failures from practice are collected and bro
 
 ## 収録物
 
-- SKILL.md — 手法の正本文書。目的と位置づけ、用語、全体を貫く筋と手法を育てる循環、9部（1〜29）、導入の順序、扱わないもの、手法自体の見直し。
+- SKILL.md — 手法の正本文書。使う場面、目的と位置づけ、実行の場所による読み替え、用語、全体を貫く筋と手法を育てる循環、9部（1〜29）、導入の順序、扱わないもの、手法自体の見直し。
 - [reference/](reference/) — 記入例つきの雛形。本文の該当項目から参照している。時刻と数値は全て差し込み口にしてある。
   - [decision-ledger.md](reference/decision-ledger.md) — 決定台帳の見出し行と記入例1行（25）。
   - [stop-shelf.md](reference/stop-shelf.md) — 停止の棚の記入例1件（14）。
@@ -113,6 +113,21 @@ One loop holds the method together. Failures from practice are collected and bro
   - [single-file-ledger.md](reference/single-file-ledger.md) — 小規模向けの1ファイル統合台帳（小規模での軽量形）。
   - [compression-quiz.md](reference/compression-quiz.md) — 圧縮のクイズの採点・合格ライン・問いの例3問（17）。
   - [gate-minimum.md](reference/gate-minimum.md) — 本スキルがゲートに求める最小限（第4部）。
+
+## Where to put the skill folder ／ スキルのフォルダの置き場
+
+Put this folder, named exactly `<name>` (the `name` field; `drdaip-ai-leadership` for this skill), where your agent runtime looks for skills. Several runtimes read `.agents/skills/`; others use their own folder. Check your runtime's documentation; the list below was compiled from vendor documentation as of December 2026 and may change.
+
+| Runtime | Project folder | Personal folder |
+|---|---|---|
+| Claude Code | `.claude/skills/<name>/` | `~/.claude/skills/<name>/` |
+| GitHub Copilot | `.github/skills/<name>/` (`.agents/skills/` and `.claude/skills/` are also read) | `~/.copilot/skills/<name>/` |
+| OpenAI Codex | `.agents/skills/<name>/` | `~/.agents/skills/<name>/` |
+| Cursor | `.agents/skills/<name>/` or `.cursor/skills/<name>/` | `~/.cursor/skills/<name>/` |
+
+Keep the folder name equal to `<name>`; some runtimes do not load a skill whose folder name differs. A subagent or custom agent may not load the skill unless its own definition names it.
+
+本フォルダは、名前を `<name>`（frontmatter の `name`。本スキルでは `drdaip-ai-leadership`）のままにして、利用するエージェント基盤がスキルを探す場所に置く。`.agents/skills/` を読む基盤が多いが、独自のフォルダを使うものもある。上の表は2026年12月時点の各提供元の文書からまとめたもので、変わりうる。利用する基盤の文書で確かめること。フォルダ名は `<name>` と同じにする（違うと読み込まない基盤がある）。サブエージェントやカスタムエージェントは、その定義でスキルを名指ししないと読み込まないことがある。
 
 ## Using it
 
@@ -127,6 +142,7 @@ Adoption order, in outline:
 5. **The instruction template and verification (items 21–24).** Make the template a gate, not a recommendation.
 6. **Ledgers for cost, assets, and pace (items 26–28).** Add them once there is enough activity for measurement to beat impression.
 7. **Memory maintenance (items 17–20).** Apply it when resident knowledge starts to crowd out working context. Never compress without the quiz and a rollback path.
+
 
 ## 導入の順序（概要）
 
