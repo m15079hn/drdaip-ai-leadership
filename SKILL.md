@@ -166,9 +166,11 @@ Five ideas recur throughout. Each is developed in the items cited.
 **In practice.**
 - Define each role in writing: what it produces, what it checks, which tools and permissions it has, and which operations it must never perform. A role that exists only in conversation drifts.
 - Assign roles by strength (long-form drafting, wide search, screen-heavy browser work, cheap bulk first passes) and by budget. Move heavy work off the member whose budget is scarcest. With fewer members, combine roles that do not conflict (such as gathering and drafting), but keep production and verification apart.
+- Route each kind of work to the member that does it best, by default and at any hour. A member that keeps such work for itself records one line saying why (for example, the work needs material that may not leave the organization).
 - Keep the front desk fast. It answers the principal and verifies, and does not take on long drafting. Its speed of response to the principal is a requirement of the role, not a side effect.
 - Irreversible or outward-facing acts (sending, filing, publishing, signing, paying) stay with the principal unless delegated explicitly for that one occasion. Staff prepare the work and wait. A permission granted once does not carry over to the next occasion.
 - When the lineup changes, update the written roles the same day. That includes channels that will no longer be read, so nobody keeps writing into a dead address.
+- Name one actor for each shared object (a file, a record, a setting, a queue item). Where several members may act on the same object and none is named, they make opposite changes to it, each correct by its own reading.
 
 **From practice.** An unattended job that sent approved messages was meant to use one fixed browser connection, but that rule existed only as prose in the job's instructions, and the job handed the step to a general browser agent in natural language. On one run it tried to open the mail service in a browser it was not permitted to use, and a sign-in approval request appeared on the principal's device. The principal declined it, and nothing was sent. The job was then bound to named scripts (the sending script refuses anything that is not a draft), natural-language browser delegation was forbidden for it, and the general rule became: no unattended job may reach a sensitive domain through natural-language browser delegation.
 
@@ -177,9 +179,11 @@ Five ideas recur throughout. Each is developed in the items cited.
 **運用**：
 - 役割は文書で定める。何を作り、何を確かめ、どの道具と権限を持ち、どの操作を決してしないか。会話の中にしか無い役割はずれていく。
 - 役割は得意（長文の起案、広域の調査、画面操作の多い作業、安価な大量の一次作業）と予算で割り当てる。重い作業は、予算の最も乏しい職員から外す。職員が少ない時は、ぶつからない役割（情報収集と起案など）を束ねてよいが、作成と検証は分けたままにする。
+- 仕事の種類ごとに、最も得意な職員へ回すことを既定とし、時と場を問わない。自分で抱える職員は、その理由（例：外へ出せない材料が要る）を1行残す。
 - 窓口は速さを保つ。責任者への回答と検証に徹し、長文の起案を抱えない。責任者への応答の速さは、役割の要件であって副産物ではない。
 - 取り返しのつかない行為と外へ出る行為（送信・提出・公開・署名・支払い）は、その回限りの明示の委任が無い限り責任者に残す。職員は準備して待つ。一度の許可は次回へ持ち越さない。
 - 布陣が変わったら、その日のうちに役割の文書を直す。読まれなくなった宛先も明記し、誰も死んだ宛先へ書き続けないようにする。
+- 共有の対象（ファイル・記録・設定・待ち列の項目）ごとに、手を下す者を1人決める。複数の職員が同じ対象に触れうるのに誰も指名されていないと、それぞれが自分の読みでは正しい逆向きの変更を当てる。
 
 **実例**：承認済みのメッセージを送る無人のジョブは、決まった1つのブラウザ接続だけを使う決めだった。しかし、その決めはジョブの本文に文章として書かれているだけで、ジョブは手順を汎用のブラウザ操作役へ自然文で委ねていた。ある回、使ってはならない別のブラウザでメールのサービスを開こうとし、責任者の端末にサインインの承認の要求が出た。責任者が拒否し、送信は起きなかった。以後、このジョブは名指しした台本だけを使う（送信の台本は、下書きでないものの送信を拒否する）。このジョブでは自然文によるブラウザの委嘱を禁じた。一般則として、機微な領域へ自然文のブラウザ委嘱で届く無人のジョブを置かない。
 
@@ -192,7 +196,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - Decide in advance what happens when the drafter is unavailable. Nobody substitutes silently. Where quality or context depends on that particular drafter, restoring it comes first; in practice, unplanned substitute drafting has cost more in corrections than it saved. Where a substitute is allowed, name the fallback drafter in advance and verify its output more strictly.
 - Run verification as a loop. Apply every checklist item and every entry in the mistake ledger (a running list of errors the principal has pointed out). If anything is corrected, restart the count. Deliver only after two consecutive full passes with zero findings. An example entry: `reference/mistake-ledger.md`.
 - Scale the loop to where the work is going. Anything that leaves the organization (sent, filed, published) gets the full loop. An internal draft that will be checked again downstream may stop after one clean pass.
-- Count independent opinions per underlying model family, not per agent. Two agents running on the same engine give one opinion, except on facts specific to their own environment, such as which tools they can see. Where only one model family is available, keep the drafter and the verifier in separate sessions and have the verifier work from primary material; that still catches procedural errors and omissions, though not blind spots the model itself shares.
+- Count independent opinions per underlying model family, not per agent. Two agents running on the same engine give one opinion, except on facts specific to their own environment, such as which tools they can see. Where only one model family is available, keep the drafter and the verifier in separate sessions and have the verifier work from primary material; that still catches procedural errors and omissions, though not blind spots the model itself shares. A second instance of the same model, used as a checker, tends to fail on the same cases as the first and buys little independent evidence; where another model family is available, give it the verification.
 
 **From practice.** While the drafting member was unavailable, the front desk drafted a cover letter itself. The drafter's later check required several corrections, corrections the front desk had made alone to the body had to be corrected again, and a date had been misread from a photo. The principal abolished unplanned substitute drafting. When the drafter is down, restoring it comes first, and the work waits for its result.
 
@@ -203,7 +207,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - 起案者が使えない時の扱いを先に決める。誰も黙って代わりに起案しない。品質や文脈がその起案者に依存する場合は、起案者の復旧を最優先にする。予定に無い代行起案は、実際には省いた手間より多くの直しを生んだ。代行を認める場合は、代わりの起案者を前もって決め、その成果は通常より厳しく検証する。
 - 検証は周回で行う。チェックリストの全項目と、指摘ミス台帳（責任者に指摘された誤りの累積一覧）の全項目を当てる。直しが入れば数え直し、2周続けて指摘ゼロになるまで納品しない。 記入例は `reference/mistake-ledger.md`。
 - 周回は、成果がどこへ出るかで段階を付ける。外へ出る成果物（送信・提出・公開）は全周回で行う。後段で改めて検証される内部の下書きは、指摘ゼロの1周で止めてよい。
-- 独立した意見は、職員の数ではなくモデルの系統の数で数える。同じエンジンで動く2つの職員の意見は1つと数える。例外は、見えている道具の一覧のような、それぞれの環境に固有の事実だけである。1つの系統しか使えない環境でも、起案者と検証者を別のセッションに分け、検証者が一次資料から照合すれば、手順上の誤りと見落としは拾える。ただし、モデル自体が共有する盲点は拾えない。
+- 独立した意見は、職員の数ではなくモデルの系統の数で数える。同じエンジンで動く2つの職員の意見は1つと数える。例外は、見えている道具の一覧のような、それぞれの環境に固有の事実だけである。1つの系統しか使えない環境でも、起案者と検証者を別のセッションに分け、検証者が一次資料から照合すれば、手順上の誤りと見落としは拾える。ただし、モデル自体が共有する盲点は拾えない。同じモデルの2体目を検査役に使っても、1体目と同じ所で失敗しやすく、独立した証拠をほとんど足さない。別の系統を使えるなら、検証はそちらに担わせる。
 
 **実例**：起案担当が使えない間に、窓口が送付書を自分で起案した。後で起案担当が照合すると直しが複数入り、窓口が単独で直した本文もさらに直すことになり、写真から日付を読み違えてもいた。責任者は予定に無い代行起案を廃止した。起案担当が落ちている時は復旧を最優先にし、仕事はその結果を待つ。
 
@@ -261,6 +265,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - Deferral is allowed only for a positive reason to wait: the item is tied to an external date, it is technically impossible before a certain time, it needs a judgment only the principal can give, or the material physically cannot be had yet. Preparation that is the team's own work is never a reason.
 - Every deferral records which reason applies and the meeting (or date) at which the item will be decided.
 - A deferral with no reason or no due point counts as newly created backlog.
+- Before setting any due point, first write when the work would finish if started now at full effort. A due point later than that needs one of the positive reasons above, stated in one line. Where items are registered in a ledger, registration refuses a due point later than the full-effort estimate when no reason is given. An estimate of how long the work takes is never itself permission to defer it, and a list of staged deadlines is no substitute for starting.
 
 **From practice.** Items kept rolling from meeting to meeting with reasons such as "no draft yet," "premise not yet confirmed," or "material not ready," each of them preparation the team itself owed. The principal observed that work which would have moved if the team had simply done it was still undecided after the meetings, and ruled that preparation the team owns is never a reason to defer; any deferral must name its positive reason.
 
@@ -270,6 +275,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - 持ち越してよいのは、待つ積極的な理由がある時だけである。外部の日付に紐付く、技術的に特定の時点より前には無理、責任者にしかできない判断が要る、材料が物理的にまだ得られない、のいずれか。チーム自身の工程である準備は理由にならない。
 - 持ち越しには、どの理由に当たるかと、決める回（または日付）を記録する。
 - 理由か決める回を欠いた持ち越しは、積み残しの新規発生として扱う。
+- 期限を置く前に、今すぐ全力で着手したらいつ終わるかを先に書く。それより後の期限には、上の積極的な理由のどれかを1行で付ける。台帳に登録する環境では、理由の無いまま全力の見込みより後の期限を付けた登録を拒否する。所要の見込みは、それ自体が後ろ倒しの許可にはならない。段階ごとの締切を並べることは、着手の代わりにならない。
 
 **実例**：議題が「文案が無い」「前提の確認がまだ」「材料が揃っていない」といった理由で、会議から会議へ持ち越され続けた。どれもチーム自身が負う準備である。責任者は、言い訳せずにやれば進んだはずのことが会議を越えても決まっていないと述べ、チーム自身の工程である準備は持ち越しの理由にならないと決めた。持ち越す時は、どの積極的な理由に当たるかを明記する。
 
@@ -374,6 +380,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - Fix who compiles the list and the time by which it must be on the agenda, before the meeting opens. A list that arrives after the meeting has started counts as missing.
 - Check the collector itself. A deduplication rule that folds a new failure into an earlier entry for the same job, especially one already closed, hides the new failure. Deduplicate by occurrence, not by job name alone.
 - For each failure, record its cause and whether it is a recurrence. Treat a recurrence as evidence that the earlier countermeasure was decided but not wired into the point of action (item 8), not as a new, unrelated event.
+- Before settling on a countermeasure of your own, look for how others have already met the same type of failure, and record on the failure's line what was found, or that nothing was found together with the range searched. Keep collecting during the meeting as new failures come up. Give an outside researcher only a generalized statement of the problem; material that may not leave the organization stays inside.
 - Each failure is settled under the closing gate (item 8): its countermeasure is applied and confirmed in the real thing, or registered with an owner, a deadline, and a watcher. A failure whose countermeasure is not yet confirmed stays on the next meeting's list.
 - This list complements the section above. Item 9 asks what should have been raised but was not; this list asks what went wrong. Both appear at every meeting, and when one has nothing in it, it says so explicitly.
 
@@ -385,6 +392,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 - 一覧を作る担い手と、議題に載っているべき締め時刻（会議の開始前）を固定する。会議が始まってから届いた一覧は、届かなかったものとして扱う。
 - 集める仕組み自体を点検する。同じジョブの以前の行（特に閉じ済みの行）へ新しい失敗を吸収する重複判定は、新しい失敗を隠す。重複の判定はジョブの名前だけでなく、発生の回ごとに行う。
 - 失敗ごとに、原因と再発かどうかを記録する。再発は無関係な新しい出来事として扱わず、前の対策が決まっただけで行動の時点に接続されていなかった証拠として扱う（8）。
+- 自前の対策を決める前に、同じ型の失敗に他者がどう当たったかを調べ、見つかったもの、または見つからなかったことと当たった範囲を、その失敗の行に書く。会議の途中で新たな失敗が出たら、その場でも調べる。外部の調査役には一般化した問題の形だけを渡し、外へ出せない材料は内に留める。
 - 失敗は閉会ゲート（8）で処分する。対策を実物へ適用して確かめるか、担い手・期限・見張りつきで登録する。対策が実物でまだ確かめられていない失敗は、次の会議の一覧にも載せる。
 - この一覧は上の見逃しの拾いを補う。見逃しの拾い（9）は「挙がるべきだったのに挙がらなかったもの」を問い、この一覧は「何が失敗したか」を問う。どちらも毎回の会議に置き、該当が無い回はその旨を明記する。
 ### 10. Do not stack meetings ／ 会議を重ねない
@@ -417,6 +425,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 
 **In practice.**
 - At dispatch, register: the work key, the owner, the requester, the expected output (where it lands and in what form), a start deadline, and how landing will be checked.
+- Before dispatching a delegation, starting heavy work directly, or starting an outside search, record two fields: the default owner for this kind of work, and the reason for departing from it (or "default"). Where dispatch goes through a launcher, the launcher refuses to start when either field is empty. The record shows how often work stays with a member it does not belong to, such as the front desk.
 - Judge landing by content, not by existence. For text and document outputs, three checks: the completion marker (an agreed closing line or tag showing the output was not cut off) is present, no known error text appears, and the opening is in the expected shape. For structured data or code, check schema validity, the state of the target, or test results instead. A file that exists, or has a plausible size, proves nothing. Empty output and error output are not results.
 - A remedy accepted in a meeting ("adopted in principle," "handed to another line") counts as delegated only once it is registered with an owner, a start deadline, and a means of checking. If it is not registered, it is new backlog.
 - A delegation that has been stopped gets a watcher that checks its resume condition. Automatic resumption, through to delivery of the result, belongs to the same unit of work.
@@ -427,6 +436,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 
 **運用**：
 - 投入の時に、作業キー・担い手・依頼者・期待する成果（着地先と形）・開始の期限・着地の確かめ方を登録する。
+- 委嘱の投入、重い作業の直接の着手、外部調査の着手の前に、2つの欄を記録する。この種の仕事の既定の担当と、そこから外した理由（既定どおりならその旨）である。投入が起動役を通る環境では、どちらかが空なら起動役が開始を拒否する。この記録で、窓口のように本来の担当でない職員が仕事を抱えた頻度が見える。
 - 着地は存在ではなく中身で判定する。文章や文書の出力では、完了の印（出力が途中で切れていないことを示す、取り決めた末尾の行や印）がある、既知のエラー文が無い、冒頭が期待する形である、の3点で見る。構造化したデータやコードでは、代わりにスキーマの検証、反映先の状態、テストの結果で見る。ファイルがある、それらしい大きさがある、は証拠にならない。無出力もエラー出力も成果ではない。
 - 会議で受け入れた対処（「方向として採用」「別の系統へ回す」）は、担い手・開始の期限・確かめ方を登録して初めて委嘱したことになる。登録が無ければ積み残しの新規発生である。
 - 止めた委嘱には、再開条件を見る見張りを付ける。自動で再開し、結果を届けるまでを一組とする。
@@ -439,6 +449,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 
 **In practice.**
 - Each chain lists its stages, the owner of each handoff, and a start deadline for each handoff. Stalls happen at the seams, not inside the stages. A filled-in registration example: `reference/chain-registration.md`.
+- Give each chain as a whole an owner, in addition to the owner of each handoff. Owners of single stages leave a gap at the chain level: nobody answers for the chain end to end. Close it with the chain registry, a periodic audit across chains, and the meeting as the body with authority to settle conflicts between chains.
 - The watcher judges by artifacts (whether the next stage's input or output exists, and when it was last modified), not by status text or self-report.
 - Before adopting a watcher's rule, test it on its own: it must fire on a deliberately stalled state and stay silent on a state that is progressing.
 - On detection, follow up until the next stage's start is confirmed in the artifact. Sending a notification does not resolve the stall.
@@ -451,6 +462,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 
 **運用**：
 - チェーンごとに、工程、各受け渡しの担い手、各受け渡しの開始期限を書く。停滞は工程の中ではなく継ぎ目で起きる。登録の記入例は `reference/chain-registration.md`。
+- 受け渡しごとの担い手に加えて、チェーン全体にも持ち主を置く。工程ごとの持ち主だけでは、チェーンの端から端までに誰も責任を持たない隙間が残る。隙間は、チェーンの登録、チェーンをまたぐ定期の監査、チェーン同士の衝突を決める権限を持つ会議で埋める。
 - 見張りは文面や申告ではなく実物（次工程の入力・出力の有無と更新時刻）で判定する。
 - 見張りの判定式は、採用の前に単体で試す。わざと止めた状態で発火し、進んでいる状態で無音であること。
 - 検出したら、次工程の開始を実物で確かめるまで追う。通知を出しただけでは解消ではない。
@@ -488,6 +500,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 **In practice.**
 - A stop is real only once it is registered on the stop shelf. Required fields: what was stopped and its kind (a dispatch, a job, or a mechanism), who stopped it and when, why, a resume condition a machine can judge, and the watcher that checks it. Recommended fields: the release mode (automatic, or manual until a stated time), the steps that confirm the restart actually landed, where the work delivers its output, and a status (`stopped` → `resumed-unconfirmed` → `resumed-confirmed`, or `closed` with a note). Watchers cannot see stops that are not on the shelf. This item defines the shelf. How it is kept apart from the waiting queue and shown on status boards is item 16. A filled-in example: `reference/stop-shelf.md`.
 - Prefer automatic release once the condition holds. Release that only a human can perform leaves things stopped long after recovery.
+- For each gate and each mechanism that can stop work, register four things in advance: who approves passage (the owner of the process it protects, not the member that built it), what a machine checks before any human looks, who may stop it, and who may restore it. Stopping and restoring are separate questions; a stop that only its builder knows how to undo stays stopped.
 - A daily sweep closes waits that are obsolete or expired and records that are no longer needed. Two kinds are never closed by the sweep: items where resuming versus closing changes real-world harm, and items whose basis cannot be verified.
 
 **From practice.** During load shedding, the job that refreshes the status board was switched off. The stop was not registered and nothing watched for the condition to resume, so after the load had passed, the board stayed frozen until the next morning, when its staleness was noticed. A second board had the same gap. Both jobs were re-enabled by hand.
@@ -497,6 +510,7 @@ Five ideas recur throughout. Each is developed in the items cited.
 **運用**：
 - 止めたことになるのは、停止の棚に登録した時だけである。必須の欄は、何を止めたかとその種別（投入・ジョブ・仕組み）、止めた者と日時、なぜ、機械で判定できる再開条件、それを見る見張り。推奨の欄は、解除の方式（自動、または時刻を区切った手動）、再開が実際に着地したことを確かめる手順、仕事の届け先、状態（停止中→再開・未確認→再開・確認済み、または理由を付けた閉鎖）。見張りは、棚に無い停止を見られない。棚の定義は本項で行う。待ち列との区別と表示は 16 で扱う。記入例は `reference/stop-shelf.md`。
 - 条件が満たされたら自動で解除する形を優先する。人手でしか解除できない形は、回復の後も止まったままを生む。
+- ゲートと、仕事を止めうる仕組みごとに、次の4点を事前に登録する。通過を承認する者（作った職員ではなく、それが守る工程の責任者）、人が見る前に機械が確かめること、止めてよい者、戻してよい者。止めることと戻すことは別の問いである。作った者しか戻し方を知らない停止は、止まったままになる。
 - 毎日の掃除で、廃止・失効した待ちと不要な記録を閉じる。ただし、再開か閉鎖かで実害が変わるものと、根拠を確かめられないものは閉じない。
 
 **実例**：負荷遮断の際、稼働の表示盤を更新するジョブを切った。止めたことは登録されず、再開の条件を見る見張りも無かった。負荷が去った後も表示盤は止まったままで、翌朝に古さに気付いて初めて分かった。もう1つの表示盤にも同じ漏れがあった。2つのジョブとも手で有効に戻した。
@@ -661,6 +675,8 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 - Catch stalls and failures yourself first and fix them where you have the authority and the means (for example, refreshing a renewable token or retrying a transient failure), then report the recovered state. Where recovery needs the principal (such as interactive re-authentication, item 4), raise it at once with what you have already isolated.
 - Do not hand verification or debugging back to the principal. Deliver only finished work that has been fully checked against the real thing.
 - When a check finds a mistake, also ask why the checker missed it. Add the missed type to the mistake ledger or, better, to a machine check.
+- Confirm identity from the thing itself. Which device, account, or session you are acting on, and whether an output has landed, are confirmed from a live response or from the output itself, not from an application's label, a remembered screen, or a status document. When a display and a measurement disagree, the measurement wins, and the display is recorded as a source of error.
+- When work was split among members, verify the combined result as a step of its own, against the constraints of the whole request. Each part passing its own check does not show that the combination keeps a constraint that spans the parts, such as one that allows only one of two changes.
 
 **From practice.** Over one week, the principal was the first to notice 9 of the 11 recorded failures. That ratio, not the staff's own reports, is the measure of whether the organization catches its own stalls.
 
@@ -670,6 +686,8 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 - 停滞と失敗は先に自分で拾い、権限と手段のある範囲で直してから、復旧後の状態を報告する（自動で更新できる認証の取り直し、一時的な失敗の再試行など）。対話での再認証のように責任者にしかできない復旧（4）は、切り分けた結果を添えて直ちに上げる。
 - 検証やデバッグを責任者へ戻さない。実物で全件確かめた完成品だけを渡す。
 - 照合で誤りが見つかったら、検査がなぜ見落としたかも問う。見落とした型を指摘ミス台帳へ、できれば機械の検査へ足す。
+- 同一性は実物で確かめる。どの端末・アカウント・セッションに対して操作しているか、成果が着地したかは、実際の応答か成果そのもので確かめる。アプリの表示名、記憶にある画面、状態の文書では確かめない。表示と実測が食い違えば実測に従い、その表示を誤りの源として記録する。
+- 仕事を複数の職員に分けた時は、結合した結果を、依頼全体の制約に照らして独立の工程として検証する。部分がそれぞれの検査に通っても、部分をまたぐ制約（例：2つの変更のうち一方だけを許すもの）を結合結果が守っている証拠にはならない。
 
 **実例**：ある1週間に記録した失敗11件のうち、9件は責任者が最初に見つけた。組織が自分の停滞を拾えているかの物差しは、職員の自己申告ではなく、この比率である。
 
@@ -678,6 +696,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 **Principle.** Declare completion only after checking every item against the real thing. If only part was checked, state the scope. A negative conclusion ("none," "not done," "unconfirmed") states, in the same sentence, the range that was searched. If that range is insufficient, the conclusion is "not found within this range."
 
 **In practice.**
+- Take fresh evidence immediately before declaring. Right before writing "done," "fixed," or "passed," run the check that proves it, read its output, and then declare, citing that output. Write down in advance the excuses that tend to replace this step, each with its answer: "it passed earlier" (the state may have changed since); "the tool reported success" (generation is not landing, item 8); "the change was too small to break anything" (then the check costs little).
 - List the routes tried and the routes not yet tried. If untried routes remain, the conclusion stops at "not within the range checked." Ask the principal only for what structurally only they can do.
 - Never close with "unknown" or "can't read it" until every route has been tried, and never fill the gap with a guess.
 - Before stating a period or a number of days, compute the date difference and check it.
@@ -690,6 +709,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 **原則**：完了の宣言は、実物を全件確かめた後にだけ行う。一部しか確かめていなければ範囲を明示する。否定の結論（無い・未実施・未確認）には、当たった範囲を同じ文で書く。範囲が足りなければ「範囲内には無い」に留める。
 
 **運用**：
+- 宣言の直前に新しい証拠を取る。「済み」「直した」「合格」と書く直前に、それを証明する確認をその場で実行し、出力を読んでから、その出力を添えて宣言する。この手順の代わりに使われがちな言い訳を、反論つきで先に書いておく。「さっきは通った」（その後に状態が変わりうる）。「道具が成功と返した」（生成は着地ではない、8）。「小さな変更なので壊れるはずがない」（それなら確認の費用も小さい）。
 - 試した経路と未試行の経路を並べる。未試行が残れば、結論は「確かめた範囲には無い」で止める。責任者に求めてよいのは、構造上本人にしかできない操作だけである。
 - 経路を試し尽くす前に「不明」「読めない」で閉じない。推測で埋めることもしない。
 - 期間・日数を出す前に、日付の差を計算して検算する。
@@ -708,6 +728,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 - When an existing case's expected value changes, record in a comment which decision changed it and when.
 - Failures that already existed before the change are isolated by swapping in the pre-change copy and recorded separately, so they are not blamed on the new change.
 - After a change lands, it stays "unverified" until its first real-world occurrence has been observed to behave as intended. A passing suite does not prove the change works in the field. Such a change can still pass the meeting's closing gate as applied (item 8); it stays open on the decision ledger until the observation is recorded.
+- Treat a new kind of task or a new route as a change to the machinery. Before its first run, check it against the standing principles, kept as a table a checker can read (which routes are allowed for which domains, which operations stay with the principal, which members may act on which objects), and do not start it if the check fails. A route that has worked once tends to become a precedent and drift from the principles unnoticed; the check runs on the route itself, not on its past success.
 
 **From practice.** Four countermeasures against host congestion were implemented, tested, and reported complete one morning. The first real episode that afternoon was not stopped. All four held back new work, but the load came from work already running and from memory growth in a long-lived process. Such changes are now recorded as "unverified" until their first real occurrence behaves as intended.
 
@@ -718,6 +739,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 - 既存のケースの期待値を変える時は、どの決定でいつ変えたかを注記に残す。
 - 変更の前から存在した失敗は、変更前の控えとの差し替えで切り分け、別に記録する。新しい変更のせいにしない。
 - 入れた後、最初の実地の回で意図どおりに動いたことを観測するまでは「未検証」と書く。網の通過は実地で効くことの証明ではない。その変更は適用済みとして会議の閉会ゲートを通れるが（8）、観測を記録するまで決定台帳では未完了のまま追う。
+- 新しいタスクの形や新しい経路は、仕組みの変更として扱う。初回の実行の前に、検査器が読める表にした常設の原則（どの領域にどの経路を許すか、どの操作を責任者に残すか、どの職員がどの対象に触れてよいか）と照合し、通らなければ起動しない。一度うまくいった経路は前例となり、原則から気付かれないままずれていきやすい。照合は経路そのものに当て、過去の成功には当てない。
 
 **実例**：基盤の逼迫への対策4件を、ある朝に実装・試験し、完了と報告した。その日の午後、最初の実地の回は止まらなかった。4件とも新しい仕事を止める対策だったが、負荷は既に走っている仕事と、常駐プロセスのメモリの膨張から来ていた。以後、このような変更は、最初の実地の回で意図どおりに動くまで「未検証」と記録する。
 
@@ -744,6 +766,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 **In practice.**
 - Not dropping premises matters more than keeping it short. When in doubt, include it.
 - Make the template a gate. If any item is missing, do not dispatch; add the missing item to the instruction first. A template that is merely recommended gets skipped exactly when people are busy.
+- Fix the outline of every instruction as five headings, and check the headings by machine at every point where work is dispatched: where the material is (item 2); settled decisions and the requester's intent (items 1, 3); constraints (items 4, 5, 8, 10); output format (item 6); and verification criteria (items 7, 9, 11). The verification heading includes a count check: the receiver states at the end of its output that the items it was given equal the items it processed plus the items it left unprocessed, with the reason for each unprocessed item. An instruction missing a heading is not dispatched. No member is exempt because it is thought to know the premises already; an exemption is exactly where premises go missing.
 - Pair every instruction with a check of the result against primary material (item 21). Quality going out and verification coming back always travel together.
 - Where the receiver can open the material itself, give its location rather than pasting the contents. The receiver should read what it can reach, and report back on anything it could not reach and by which route it tried.
 
@@ -767,6 +790,7 @@ When work competes for limited concurrency, rate limits, or compute, apply this 
 **運用**：
 - 短さより前提を落とさないことを優先する。迷ったら入れる側に倒す。
 - 雛形を関門にする。1項目でも欠けたら投入せず、欠けた項目を指示文へ足してから出す。推奨に留めた雛形は、忙しい時ほど飛ばされる。
+- 指示文の骨組みを5つの見出しに固定し、仕事を投入する全ての入口で見出しを機械で点検する。見出しは、材料の所在（2）、確定した決定と依頼者の意図（1・3）、制約（4・5・8・10）、出力の形式（6）、検証の基準（7・9・11）である。検証の基準には件数の自己照合を含める。受け手は出力の末尾で、渡された件数が、処理した件数と処理しなかった件数（それぞれ理由つき）の和に等しいことを示す。見出しの欠けた指示は投入しない。前提を知っているはずだという理由で、特定の職員を除外しない。例外を置いた所でこそ前提が落ちる。
 - 指示には、戻りを一次資料で照合すること（21）を常に組にする。出す時の質と、戻りの検証は対である。
 - 受け手が自分で開ける材料は、中身を貼らず所在で渡す。受け手は届く範囲を自分で読み、届かなかったものは所在と試した経路を添えて返す。
 
@@ -790,6 +814,7 @@ This part defines three core ledgers: decisions, cost, and assets. The registers
 - When a decision has been checked, fill in its evidence on the spot. Do not leave it for later.
 - The ledger feeds the closing gate (item 8): an item with an empty application target or empty evidence is not yet closed, and its status stays `open`, `delegated`, or `applied` until the evidence is filled in.
 - Make the yardstick for completion match the definition of closing. An item in `delegated` (registered with an owner, a deadline, and a watcher) is not counted as incomplete before its deadline arrives. Once the deadline passes without evidence, it counts as incomplete.
+- The application target must name a point of enforcement: the gate, checker, lint, watcher, or template that acts at the moment the decision matters. A target that is only a document does not fill the field. Count decisions without a point of enforcement as "text-only decisions" and report the count at every meeting. Each one is either wired in or recorded, with a reason, as accepted to remain text-only.
 
 **原則**：会議の決定は、1件1行の台帳へ記入するまで、記録を閉じたものとして扱わない。
 
@@ -798,6 +823,7 @@ This part defines three core ledgers: decisions, cost, and assets. The registers
 - 照合が済んだ決定は、その場で証跡を埋める。後回しにしない。
 - 台帳は閉会ゲート（8）の材料になる。適用先か証跡が空の行は未完了であり、証跡が埋まるまで状態は `open`・`delegated`・`applied` のいずれかに留まる。
 - 完了の判定の物差しと、閉じ方の定義を揃える。`delegated`（担い手・期限・見張りつきで登録した件）は、期限より前に未完了と数えない。証跡の無いまま期限を過ぎたら未完了と数える。
+- 適用先の欄には、効かせる点を書く。決定が効くべき時点で働くゲート・検査器・lint・見張り・雛形である。文書だけを書いた適用先は、欄を満たしたことにならない。効かせる点の無い決定は「文章だけの決め」として数え、会議ごとにその件数を報告する。1件ずつ、接続するか、文章だけで残すことを理由つきで記録するかのどちらかで処分する。
 
 ### 26. The cost ledger ／ コストの台帳
 
@@ -857,6 +883,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 
 **In practice.**
 - Under pace: on a fixed allowance that resets each period, give that member the next piece of useful queued work, so that paid capacity does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
+- On a fixed allowance, make allocation the routine check's default action, not a point for discussion. At every routine check, for each member whose period resets soon and whose pace ratio is below your under-pace line, take real queued work, heaviest first, and carry it through to dispatch within that same check. "Judgment withheld" is not a reason to dispatch nothing. Use real work only; never invent work to spend the allowance, and stay inside the safety and concurrency limits below.
 - Over pace: rebalance before the limit hits, by moving work to another member, adjusting intervals, or narrowing scope.
 - Do not hide early-period slack. Withholding judgment until a large share of the period has passed conceals unused capacity in the first half. Set the threshold for flagging a member as under pace low enough to catch it.
 - Build the pace review into the routine check. When nothing is over or under, say so explicitly; silence is not a report.
@@ -869,6 +896,7 @@ Apply this part according to your billing model. On a **fixed allowance that res
 
 **運用**：
 - 余っている職員には、周期ごとにリセットされる定額の枠なら、待っている有益な仕事を次に投入し、払った枠を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
+- 定額の枠では、配分を定例点検の議論の対象ではなく既定の動作にする。定例点検の各回で、リセットが近く、ペース比が余剰の線を下回る職員がいれば、実在の積み残しから重い順に取り、その回のうちに投入まで済ませる。「判定保留」は、何も投入しない理由にならない。使うのは実在の仕事だけである。枠を使うために仕事を作らず、下に述べる安全の上限と同時実行の上限の内側に留める。
 - 超過している職員は、上限に達する前に、別の職員への振り分け・間隔の調整・範囲の絞り込みで均す。
 - 前半の余りを隠さない。期間の大半が過ぎるまで判定を保留すると、前半の余剰が見えなくなる。余剰候補とする閾値は、それを拾える低さに置く。
 - ペースの評価は定例点検に組み込む。過不足が無い時もその旨を明記する。無言は報告ではない。
@@ -953,6 +981,6 @@ With only a few members, the containers can be lighter. The rules stay the same.
 
 ## Reviewing the method itself ／ 手法自体の見直し
 
-Apply the closing review (item 7) to this method as a whole every so often. Ask whether each rule is still wired into a checker or a procedure, whether the principal is still correcting the same things, and whether any watcher or ledger has gone unread. Rules that are no longer consulted should be either re-wired or retired. Retire them with a recorded reason; do not let them linger as text nobody acts on. Run this review alongside the loop that grows the method (see "The loop that grows the method"); one prunes, the other adds.
+Apply the closing review (item 7) to this method as a whole every so often. Ask whether each rule is still wired into a checker or a procedure, whether the principal is still correcting the same things, and whether any watcher or ledger has gone unread. Rules that are no longer consulted should be either re-wired or retired. Retire them with a recorded reason; do not let them linger as text nobody acts on. Run this review alongside the loop that grows the method (see "The loop that grows the method"); one prunes, the other adds. Adding a rule has a cost: every rule is read, checked, and obeyed on every run. A new rule names the failure it answers and why the existing rules do not already cover it.
 
-時々、本手法の全体に閉会前の検討（7）を当てる。各決めがまだ検査器や手順に接続されているか、責任者が同じ訂正を繰り返していないか、読まれなくなった見張りや台帳が無いかを問う。参照されなくなった決めは、接続し直すか、理由を記録して退役させる。誰も従わない文として残さない。この見直しは、手法を育てる循環（「手法を育てる循環」の節）と並べて回す。一方は刈り込み、他方は足す。
+時々、本手法の全体に閉会前の検討（7）を当てる。各決めがまだ検査器や手順に接続されているか、責任者が同じ訂正を繰り返していないか、読まれなくなった見張りや台帳が無いかを問う。参照されなくなった決めは、接続し直すか、理由を記録して退役させる。誰も従わない文として残さない。この見直しは、手法を育てる循環（「手法を育てる循環」の節）と並べて回す。一方は刈り込み、他方は足す。決めを足すことには費用がある。どの決めも毎回読まれ、当てられ、守られる。新しい決めには、それが答える失敗と、既存の決めで覆えない理由を書く。
