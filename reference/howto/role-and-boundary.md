@@ -70,21 +70,21 @@
 **Principle.** Draw the line in advance between the decisions that go to the human and the decisions the team makes. Do not park team-decidable items as "awaiting the principal."
 
 **In practice.**
-- What goes to the principal: actions that structurally only they can perform (their signature, their device, their identity), commitments of money, reputation, or relationships beyond an agreed envelope, and matters they have explicitly kept for themselves.
-- Everything else, within the envelope the principal has delegated, is decided by the team. The team records its reasons and reports the outcome.
+- What goes to the principal: actions that structurally only they can perform (their signature, their device, their identity), irreversible or outward-facing acts (sending, filing, publishing, signing, paying — which stay with the principal unless explicitly delegated for that single occasion, per item 1), commitments of money, reputation, or relationships beyond an agreed envelope, and matters they have explicitly kept for themselves.
+- Everything else — within the envelope the principal has delegated and outside the principal-reserved items above — is decided by the team. The team records its reasons and reports the outcome.
 - Write the boundary into the meeting procedure so that every agenda item is classified before it is discussed.
 - Humans and agents work at different speeds. Separate the lines that may run fast from the lines that are deliberately slowed until a human has looked. Every line has a way to stop it, a named owner who resolves its exceptions, and enough friction to keep one mistake from spreading before anyone sees it. Where an agent watches other agents, a human checks the watching agent in turn.
-- Set the level of authority process by process, on a scale that runs from "inform" to "act autonomously," with steps in between (for example, propose and wait, or act and report). Raise a process to the next step only on measured rates of errors and exceptions, not on impression or a run of good days. Back the scale with a register of agents and the step each holds, a complete record of what each did, and sampling audits.
+- Set the level of authority process by process, on a scale that runs from "inform" to "act autonomously," with steps in between (for example, propose and wait, or act and report). This autonomy scale applies only to reversible internal work within the delegated envelope and does not include irreversible or outward-facing acts (sending, filing, publishing, signing, paying); those acts cannot be raised to standing autonomous execution and remain at "prepare and wait" unless explicitly delegated for that single occasion (with no carryover, per item 1). Raise an eligible process to the next step only on measured rates of errors and exceptions, not on impression or a run of good days. Back the scale with a register of agents and the step each holds, a complete record of what each did, and sampling audits.
 - When the team does ask, it asks once, in a single table: background, why now, options, and a recommendation. Anything the record already answers (messages, email, files, logs, calendar) is never asked. Give context with each question, not bare dates or file names.
 
 **原則**：人間へ回す判断と、チームで決める判断の境界を先に決める。チームで決められる件を「判断待ち」に置かない。
 
 **運用**：
-- 責任者へ回すのは、構造上本人にしかできない操作（本人の署名・端末・本人確認）、取り決めた範囲を超えて金銭・評判・関係を約する事項、本人が自分に留保すると明示した事項である。
-- それ以外の、責任者が委ねた範囲の内側の事項はチームが決め、理由を記録し、結果を報告する。
+- 責任者へ回すのは、構造上本人にしかできない操作（本人の署名・端末・本人確認）、取り返しのつかない行為・外へ出る行為（送信・提出・公開・署名・支払い。項目1のとおり、その回限りの明示の委任が無い限り責任者に残す）、取り決めた範囲を超えて金銭・評判・関係を約する事項、本人が自分に留保すると明示した事項である。
+- それ以外の、上記の責任者留保事項を除き責任者が委ねた範囲の内側の事項はチームが決め、理由を記録し、結果を報告する。
 - 境界は会議の手順に書き込み、各議題を議論の前に仕分ける。
 - 人とエージェントは速度が違う。速く回してよい系統と、人が見るまで意図して遅くする系統を分ける。どの系統にも、止める仕組み、例外を解く担当（名指し）、間違いが誰かの目に触れる前に広がるのを防ぐ摩擦を置く。エージェントが他のエージェントを見張る所では、その見張り役のエージェントを、さらに人が見る段を置く。
-- 権限の段は、工程ごとに決める。段は「知らせる」から「自律して行う」まであり、その間にも段を置く（例：提案して待つ、行ってから報告する）。工程の段を上げる条件は、印象や好調の続いた日数ではなく、測った誤りと例外の率とする。段の裏付けには、エージェントとその段の登録簿、各エージェントが行ったことの全記録、抜き取りの監査を置く。
+- 権限の段は、工程ごとに決める。段は「知らせる」から「自律して行う」まであり、その間にも段を置く（例：提案して待つ、行ってから報告する）。この自律の段が及ぶのは、委ねた範囲の内側にある可逆な内部工程に限られ、取り返しのつかない行為・外へ出る行為（送信・提出・公開・署名・支払い）は含まない。これらの行為は恒常的な自律実行へ段上げせず、項目1のとおり、その回限りの明示の委任が無い限り「準備して待つ」に留める（一度の許可は次回へ持ち越さない）。段上げの対象となる工程で段を上げる条件は、印象や好調の続いた日数ではなく、測った誤りと例外の率とする。段の裏付けには、エージェントとその段の登録簿、各エージェントが行ったことの全記録、抜き取りの監査を置く。
 - 聞く時は1回で、背景・今聞く理由・選択肢・推奨を1つの表にまとめる。記録（メッセージ・メール・ファイル・ログ・予定表）で分かることは聞かない。日付やファイル名だけを並べず、文脈を添える。
 
 ---
