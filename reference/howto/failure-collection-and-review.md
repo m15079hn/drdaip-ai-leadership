@@ -1,0 +1,104 @@
+# Failure Collection, Missed-Items Sweep, and Pre-Closing Review ／ 失敗の全件収集・見逃しの拾い・閉会前の検討
+
+> **Standalone how-to unit (`drdaip-ai-leadership`, items 7, 9)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *meeting*, and *supervision channel* are defined in [`SKILL.md`](../../SKILL.md).)
+> **独立した how_to 単位（`drdaip-ai-leadership`、項目 7・9）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・会議・監督の場等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
+
+---
+
+## Problem you are facing ／ 直面する課題
+
+- **Self-reviews drop the sharpest failures:** When preparing a review or retrospective, agents omit the exact reprimands or outages that mattered most, or skip already-fixed failures so recurring root causes stay invisible.
+- **Decisions repeat known mistakes:** A newly adopted countermeasure quietly reenacts a failure pattern that already bit the team earlier (for example, automating a stop while leaving release manual), or teams jump to "add more agents" without separating design, misalignment, and verification failures.
+
+- **自己点検が肝心な失敗を落とす**：振り返りの初版から責任者の最も強い叱責や障害が抜け落ちたり、「もう直った」という理由で失敗を外した結果、同じ原因の再発が見えなくなったりする。
+- **新しい決定が既知の失敗を再演する**：閉会前に過去の失敗の型や責任者の実益と照らさないため、直前に起きたのと同じ型の事故（例：自動停止＋手動解除）を再び決めてしまう。また、設計・エージェント間のずれ・検証の失敗を切り分けずに「エージェントを増やす」手当てへ飛びついてしまう。
+
+---
+
+## Solution ／ 解決（どうするか）
+
+### 9. Catch what was missed ／ 見逃しの拾い
+
+**Principle.** Meeting preparation reviews every exchange and operational record since the last meeting: the full diff of conversation history where logs can be read by machine, or otherwise the collected records of every active channel. A designated member lists, in a section of its own, anything that should have been put on the agenda, recorded, or applied but was not.
+
+**In practice.**
+- The section is always included. If nothing was found, it says "nothing missed" explicitly.
+- Each point is checked against the primary material before it goes on the agenda.
+- Look hardest at the principal's corrections and reprimands. They are the strongest evidence of what is actually failing, and a self-review that leaves them out does not measure what matters.
+
+**原則**：会議の準備では、前回以降のやり取りと運用の記録を漏れなく見直す。記録を機械で取れる環境では会話履歴の差分を全て、そうでない環境では稼働中の全ての場の記録一式を材料にする。指名した職員が、議題化・記録・反映されるべきだったのに漏れていた点を、独立の節として挙げる。
+
+**運用**：
+- この節は省かない。該当が無い回も「見逃しなし」と明記する。
+- 挙がった点は、一次資料で照合してから議題にする。
+- 責任者の訂正と叱責を最も念入りに拾う。何が実際に失敗しているかの最も強い証拠であり、これを材料に入れない自己点検は肝心なものを測らない。
+
+### Collect every failure, every time ／ 失敗の全件を毎回集める
+
+**Principle.** Every failure since the last regular meeting, in every line of work, goes on that meeting's agenda as a standing item, at every regular meeting. Failures that have already been resolved are included. The purpose is to count recurrences of the same cause, and a countermeasure that was decided but never wired in shows up only as a recurrence.
+
+**In practice.**
+- Scope: failed runs of scheduled jobs, stalls between stages (item 12, [`stalls-and-chains.md`](stalls-and-chains.md)), and every error, incident, or mistake reported in any supervision channel, whether serious or minor. "It has been fixed" is not a reason to leave a failure off the list.
+- Compile the list from the records, not from memory: the failure entries in the backlog or the decision ledger, the stall watcher's records, and the reports in each supervision channel (where those ledgers and watchers are in use; otherwise gather from the records of every active channel and job log). Where the records can be read by machine, collect them by machine.
+- Fix who compiles the list and the time by which it must be on the agenda, before the meeting opens. A list that arrives after the meeting has started counts as missing.
+- Check the collector itself. A deduplication rule that folds a new failure into an earlier entry for the same job, especially one already closed, hides the new failure. Deduplicate by occurrence, not by job name alone.
+- For each failure, record its cause and whether it is a recurrence. Treat a recurrence as evidence that the earlier countermeasure was decided but not wired into the point of action (item 8, [`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)), not as a new, unrelated event.
+- Before settling on a countermeasure of your own, look for how others have already met the same type of failure, and record on the failure's line what was found, or that nothing was found together with the range searched. Keep collecting during the meeting as new failures come up. Give an outside researcher only a generalized statement of the problem; material that may not leave the organization stays inside.
+- Grade outside sources by strength when collecting them, including in any routine outside research. Strong: peer-reviewed studies, official survey or investigation reports, and classics whose original text can be located. Weak: popular books without sources, self-help writing, and blogs. Keep weak sources in a separate list marked "not a basis for decisions." For a classic, record where the original text can be found, not only a retelling of it. Keep one standing angle in the research: how human meetings slide into deference and going along, set against how AI members slide into agreement and accommodation, with each other or with the principal.
+- Sort each multi-agent failure into one of three groups: **system design** (roles, instructions, the layout of stages), **misalignment between agents** (handoffs, information ignored or withheld, drift from the task), or **task verification** (checks missing, shallow, or wrong, and stopping too early). Published analyses of many multi-agent run traces have used a classification of this shape, with a dozen or so failure modes in three groups. Use the grouping to tell design and verification failures apart before deciding that adding agents is the remedy.
+- Also count as a failure the neglect of a fix that meets three conditions: its cause and remedy are already known; its effect stays inside the working environment and can be reversed there; and it can be put in place in a short time. Leaving such a fix undone is a failure from the moment it could have been made, and it stays open on the list until the fix is in. Judge by these three conditions alone. Holding a meeting first is not a precondition for making such a fix.
+- Each failure is settled under the closing gate (item 8, [`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)): its countermeasure is applied and confirmed in the real thing, or registered with an owner, a deadline, and a watcher. A failure whose countermeasure is not yet confirmed stays on the next meeting's list.
+- This list complements the section above. Item 9 asks what should have been raised but was not; this list asks what went wrong. Both appear at every meeting, and when one has nothing in it, it says so explicitly.
+
+**原則**：前回の定例の会議以降に、どの業務系統で起きた失敗も、全件をその回の議題に恒常の議題として載せる。定例の会議の毎回である。解消済みの失敗も含める。同じ原因の再発を数えるためであり、決めたのに接続されなかった対策は、再発としてしか表に出てこない。
+
+**運用**：
+- 範囲：定期ジョブの失敗した回、工程間の停滞（12、[`stalls-and-chains.md`](stalls-and-chains.md)）、どの監督の場で報告された誤り・事故・失敗も、重いか軽いかを問わず全て含める。「もう直った」は一覧から外す理由にならない。
+- 一覧は記憶からではなく記録から作る。材料は、積み残しの台帳や決定台帳の失敗の行、停滞の見張りの記録、各監督の場の報告である（これらの台帳や見張りを使っていない場合は、稼働中の全ての場とジョブの記録一式を材料にする）。記録を機械で読める環境では機械で集める。
+- 一覧を作る担い手と、議題に載っているべき締め時刻（会議の開始前）を固定する。会議が始まってから届いた一覧は、届かなかったものとして扱う。
+- 集める仕組み自体を点検する。同じジョブの以前の行（特に閉じ済みの行）へ新しい失敗を吸収する重複判定は、新しい失敗を隠す。重複の判定はジョブの名前だけでなく、発生の回ごとに行う。
+- 失敗ごとに、原因と再発かどうかを記録する。再発は無関係な新しい出来事として扱わず、前の対策が決まっただけで行動の時点に接続されていなかった証拠として扱う（8、[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）。
+- 自前の対策を決める前に、同じ型の失敗に他者がどう当たったかを調べ、見つかったもの、または見つからなかったことと当たった範囲を、その失敗の行に書く。会議の途中で新たな失敗が出たら、その場でも調べる。外部の調査役には一般化した問題の形だけを渡し、外へ出せない材料は内に留める。
+- 外部の出典は、集める時に強さで段を付ける。定例の外部調査でも同じである。強い側は、査読のある研究、公的な調査・事故調査の報告、原典の所在が分かる古典である。弱い側は、出典の無い通俗書、自己啓発の文章、ブログの類である。弱い出典は「判断の元にしない」と明記して、別の一覧に分ける。古典は、言い換えだけでなく原典の所在まで書く。調査には常設の観点を1つ置く。人間の会議体が遠慮と迎合に流れる型と、AI の職員が互いに、または責任者に対して同調と迎合に流れる型の対比である。
+- 複数エージェントの失敗は、3つの群のどれかに分ける。**システムの設計**（役割・指示・工程の組み方）、**エージェント間のずれ**（引き渡し、情報の無視や出し惜しみ、仕事からの逸脱）、**タスクの検証**（検査の欠落・浅さ・誤り、早すぎる打ち切り）である。多数の実行の記録を分析した外部の公開研究では、この形の分類（3群・十数の失敗の型）が使われている。エージェントを増やすことが手当てだと決める前に、この分類で、設計の失敗と検証の失敗を切り分ける。
+- 次の3条件を満たす改善を怠ることも、失敗に数える。3条件とは、原因と直し方が既に分かっていること、効果が作業環境の中に収まり、そこで元に戻せること、短い時間で実装できることである。このような改善を放置することは、直せた時点から失敗であり、直るまで一覧で開いたままにする。判定はこの3条件だけで行う。会議を挟むことを、実施の前提にしない。
+- 失敗は閉会ゲート（8、[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）で処分する。対策を実物へ適用して確かめるか、担い手・期限・見張りつきで登録する。対策が実物でまだ確かめられていない失敗は、次の会議の一覧にも載せる。
+- この一覧は上の見逃しの拾いを補う。見逃しの拾い（9）は「挙がるべきだったのに挙がらなかったもの」を問い、この一覧は「何が失敗したか」を問う。どちらも毎回の会議に置き、該当が無い回はその旨を明記する。
+
+### 7. Closing review ／ 閉会前の検討
+
+**Principle.** Before closing, test the set of decisions against past failure patterns and against what the principal actually needs.
+
+**In practice.**
+- Inputs: the retrospective log, the mistake ledger, and recent incident records.
+- Have one member produce, as a separate section, the points where the decided actions could repeat a known failure.
+- A satisfaction check is mandatory as well: what the principal gains, what becomes easier for them, and what they can stop worrying about. A decision that offers none of these should be questioned.
+- Every point raised is dealt with in the same meeting: it becomes an agenda item, the decision is amended, or it is explicitly not adopted with a stated reason. No point is left open.
+
+**原則**：閉会前に、決定の一式を過去の失敗の型と、責任者が実際に必要としていることに照らす。
+
+**運用**：
+- 材料は、反省の記録、指摘ミス台帳、直近の事故記録である。
+- 決めた対応が既知の失敗を再演しうる点を、1人の職員に独立の節として挙げさせる。
+- 満足の観点も必須とする。責任者が何を得て、何が楽になり、何を心配しなくてよくなるか。どれにも当たらない決定は問い直す。
+- 挙がった点は同じ回のうちに処分する。議題にする、決定を直す、理由を付けて見送る、のいずれか。処分の無い点を残さない。
+
+---
+
+## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
+
+- **Item 9 — From practice (self-review omitted the two sharpest reprimands):** The first draft of a self-review omitted the two failures the principal had reprimanded most sharply that day: a host overload that cut off the front desk's own replies to the principal, and a wrongly reported reset time. They were added only after another member objected.
+- **Item 7 — From practice (decision repeated the same morning's stop-without-resume failure):** During a period of host overload, an ad hoc meeting decided that a hold on new work would be set automatically, while its release stayed manual. Earlier that same morning, a refresh job had been found still switched off after load shedding, never resumed: the same stop-without-resume pattern. The decision was not checked against it. By the next night, delegated work sat held at the lowest congestion level because nobody had removed the hold, and the principal called it a serious error. The closing review now reads the mistake ledger and recent incidents before any decision closes.
+- **Collect every failure, every time — Evidence status:** *No separate standalone `From practice` incident is attached to this sub-section (grounded in design principles for recurrence tracking and published multi-agent run-trace classification research cited above).*
+
+- **項目9・実例（自己点検の初版が最も強い叱責2件を落としていた例）**：自己点検の初版が、その日に責任者から最も強く叱責された失敗2件を落としていた。窓口から責任者への応答そのものが途切れた基盤の逼迫と、リセット時刻の誤報である。2件は、別の職員の異議を受けて初めて加えられた。
+- **項目7・実例（同日朝の失敗と同じ型を閉会前の検討なしに再演した例）**：基盤が逼迫した時期に、臨時の会議が「新規の仕事を止める保持は自動で置き、解除は手で行う」と決めた。その日の早朝には、負荷遮断で切った更新ジョブが再開されないまま残っているのが見つかっていた。止めたら再開が漏れるという同じ型である。しかし、決定はそれと照らされなかった。翌晩には、誰も保持を外さなかったため、混雑が最も低い段階でも委嘱した仕事が止まったままになり、責任者はこれを重大なエラーとした。以後、閉会前の検討では、決定を閉じる前に指摘ミス台帳と直近の事故記録を当てる。
+- **失敗の全件を毎回集める・裏付けの扱い**：*本小節には引用できる単独の実例記録は無い（再発計測の設計上の理由および上で触れた複数エージェント実行記録分析の公開研究によるものである）。*
+
+---
+
+## Ready-to-use templates & related pointers (optional) ／ 任意で使える雛形・関連参照
+
+- Mistake ledger template: [`reference/mistake-ledger.md`](../mistake-ledger.md)
+- Closing gate and decision ledger: [`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)
+- Feeding failures back into skills and checkers: [`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)

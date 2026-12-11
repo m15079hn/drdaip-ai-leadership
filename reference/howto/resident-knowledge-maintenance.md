@@ -1,0 +1,147 @@
+# Maintaining and Compressing Resident Knowledge Safely ／ 常駐知識の安全な圧縮・引く設計・書き換え承認
+
+> **Standalone how-to unit (`drdaip-ai-leadership`, items 17, 18, 19, 20)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *front desk* = human-facing verifier, *line* = workstream/drafting team; full glossary in [`SKILL.md`](../../SKILL.md).)
+> **独立した how_to 単位（`drdaip-ai-leadership`、項目 17・18・19・20）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、窓口＝責任者応対・検証役、系統＝業務・起案の系統。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
+
+---
+
+## Problem you are facing ／ 直面する課題
+
+- **Bloated always-loaded instructions:** Standing prompts and memory files grow until they crowd out working context, yet trimming them risks silently losing critical rules or causing agents to guess missing facts.
+- **Stale status statements & unrecorded edits:** Syncs copy undecided discussions or misfile rules under the wrong heading; secondary summaries repeat outdated state lines without checking the source; multiple agents overwrite shared plans or resident text concurrently without approval or audit trail.
+
+- **常駐知識の肥大と圧縮リスク**：常に読み込まれる指示や記憶が膨らんで作業文脈を圧迫するが、削ると肝心な決めを失い、AIが推測で埋める事故につながる。
+- **古い状態文の転記と無記録の書き換え**：未決の議論や取り違えた見出しが同期で紛れ込んだり、正本を引き直さない古い状態文が繰り返し表示されたり、承認や記録の無い書き換え・同時改定で内容が壊れたりする。
+
+---
+
+## Solution ／ 解決（どうするか）
+
+### 17. Compress resident knowledge in four stages ／ 常駐知識の圧縮は4段で行う
+
+**Principle.** When a member's resident knowledge grows too large, compress it in four stages, in this order:
+1. From the full, pre-move knowledge, build a quiz of questions and answers and freeze it.
+2. Build in the pull design (item 18 below): an index of the moved material and the triggers for consulting it.
+3. Run the quiz and confirm a pass: a high rate of correct answers and no guessing mixed in.
+4. Move the material out in stages.
+
+**In practice.**
+- Always keep a rollback path: a copy taken before any change, with a way to confirm it is intact (for example, a content hash or a version number).
+- If the resident text already mixes superseded rules or contradictions, reconcile it against the authoritative sources — after taking the rollback copy, marking superseded lines under item 19 and putting any removal through item 20's candidate ledger and independent approval — *before* freezing the Stage 1 quiz, so stale text is not frozen as the answer key.
+- Set the pass line before the quiz is run. A workable standard: score each question on the fact and on the locator (for example, 8 points for the fact and 2 for a locator someone else can follow); numbers, dates, and names must match the source exactly; an answer showing any sign of guessing scores zero and is recorded as guessing; an honest "could not pull" scores zero on the fact but is not counted as guessing. Pass only at 80% or more with zero guessing.
+- Include questions that give no clue where the answer lives, so the member has to find the location itself. Sample questions and the scoring sheet: [`reference/compression-quiz.md`](../compression-quiz.md).
+- Write the quiz questions so they need the moved material, not just the part that stays resident. A quiz the resident part can answer on its own proves nothing about the pull design.
+- Scheduling: do not put a heavy workload right after a move. Return to normal work only after the quiz has passed against the moved state.
+- The move copies verbatim. Nothing is paraphrased on the way out, so nothing is lost.
+
+**原則**：職員の常駐知識が肥大したら、圧縮は次の4段で、この順に行う。
+1. 移設前の全量から検証用のクイズ（問いと答え）を作って凍結する。
+2. 引く設計（18）を組み込む。移設分の索引と、どの場面で引くかの引き金である。
+3. クイズを実測し、合格（高い正解率と推測の混入なし）を確かめる。
+4. 段階的に移設する。
+
+**運用**：
+- 巻き戻しの経路を必ず残す。適用前の控えと、それが損なわれていないことを確かめる手段（内容のハッシュや版数など）である。
+- すでに新旧の矛盾や置き換わり済みの記述が常駐知識に混在している場合は、上の巻き戻し用の控えを取ったうえで、第1段のクイズ凍結に入る**前に**、下の項目 19 の印付けと項目 20 の候補台帳・独立承認を経て正本と照合・整理し、古い記述を正解として凍結しないようにする。
+- 合格ラインはクイズの前に決める。実用の基準の例：各問を事実と所在で採点する（例：事実8点、他の者がたどれる所在2点）。数値・日付・名前は原本と完全一致を要する。推測の形跡がある答えは0点とし、推測混入として記録する。正直な「引けなかった」は事実点0だが、推測混入には数えない。合格は正解率80%以上かつ推測混入0件に限る。
+- 答えの所在の手掛かりを与えない問いを含め、職員が自分で所在を探すようにする。問いの例と採点表は [`reference/compression-quiz.md`](../compression-quiz.md)。
+- クイズの問いは、常駐に残る部分だけでは答えられず移設分を要する形にする。常駐分だけで答えられるクイズは、引く設計の証明にならない。
+- 移設の直後に山場の作業を置かない。移設後の状態でクイズに合格してから通常の仕事に戻す。
+- 移設は逐語の写しで行う。外へ出す時に言い換えないので、情報は失われない。
+
+### 18. The pull design: how moved knowledge is consulted ／ 引く設計（移設分の参照作法）
+
+**Principle.** Moved knowledge comes with an index, one entry per block, giving the topic, the period covered, the location, and trigger keywords. When a trigger fires, the member does not answer from memory; it pulls the material first and then decides.
+
+**In practice.**
+- Triggers: being asked about a past state; being about to conclude that something is absent, not done, or unconfirmed; using a number from the past; handling the context of a person or organization; answering what state a piece of work is in; preparing meeting material.
+- Consult the current index each time. If you reuse a local or cached copy, first confirm that its version or content hash matches the current index.
+- For large material, search for headings, times, and identifiers first, then read only the relevant range.
+- When citing pulled material, give a locator that someone else can follow (such as a path or URL, the section or item, and a version or short hash) every time.
+- Where the moved copy and the resident text disagree, the more recent one is the authority on current state, and the disagreement is reported. If moved copies are kept unchanged, record closures in a separate, updated closure index rather than writing back into the copies.
+- A negative conclusion states the range it searched. If the material cannot be pulled, do not fill the gap by guessing. Stop at "not checked against the moved material," and report what was needed, which routes were tried, and what each returned.
+
+Example pull index (one row per moved block; all paths, periods, and hashes are placeholders):
+
+| Topic | Period covered | Location | Trigger keywords | Version / short hash |
+|---|---|---|---|---|
+| Past role and channel lineup | `<YYYY-MM>` to `<YYYY-MM>` | `<archive/roles-history.md>` | previous owner, old channel, lineup change | `v1 / <a1b2c3d>` |
+| Historical pacing thresholds | `<YYYY-MM>` to `<YYYY-MM>` | `<archive/pacing-notes.md>` | pace ratio, reset window, past surplus | `v2 / <d4e5f6a>` |
+| Closed incident postmortems | `<YYYY-MM>` to `<YYYY-MM>` | `<archive/incidents.md>` | past outage, recurrence, root cause | `v1 / <7890abc>` |
+
+**原則**：移設した知識には、話題・期間・所在・引き金の語を持つ索引を、1塊1行で用意する。引き金に触れたら、記憶だけで答えず、実際に引いてから判断する。
+
+**運用**：
+- 引き金：過去の状態を問われた時、「無い・未実施・未確認」と結論する前、過去の数値を使う時、人物や組織の文脈を扱う時、用件の状態を答える時、会議の材料を作る時。
+- 索引は毎回その時点のものを引く。手元の写しやキャッシュを使い回す時は、その版数か内容のハッシュが最新の索引と一致することを確かめてからにする。
+- 大きな資料は、見出し・時刻・識別子で先に検索し、該当範囲だけを読む。
+- 引いた内容を使う時は、毎回、他の者がたどれる所在（パスやURL、節または項目、版数かハッシュの先頭など）を添える。
+- 移設した写しと常駐側が食い違えば、日付の新しい方を現在の状態の正とし、食い違いを報告する。写しを更新しない設計にした場合は、閉じた事実を写しへ書き戻さず、別に更新する閉じ印の索引へ記録する。
+- 否定の結論には当たった範囲を書く。引けなかった時は推測で埋めず、「移設分は未照合」で止め、要った所在、試した経路と各応答を返す。
+
+移設分の索引の例（1塊1行。所在・期間・ハッシュは全て差し込み口）：
+
+| 話題 | 期間 | 所在 | 引き金の語 | 版数／ハッシュ先頭 |
+|---|---|---|---|---|
+| 過去の役割と監督の場の変遷 | `<YYYY-MM>`〜`<YYYY-MM>` | `<archive/roles-history.md>` | 旧担当、旧宛先、布陣変更 | `v1 / <a1b2c3d>` |
+| 過去のペース閾値 | `<YYYY-MM>`〜`<YYYY-MM>` | `<archive/pacing-notes.md>` | ペース比、リセット窓、過去余剰 | `v2 / <d4e5f6a>` |
+| 閉じ済みの障害振り返り | `<YYYY-MM>`〜`<YYYY-MM>` | `<archive/incidents.md>` | 過去障害、再発、根本原因 | `v1 / <7890abc>` |
+
+### 19. Resident entries hold only the rule and a pointer ／ 常駐へ書く項は「決めと参照だけ」
+
+**Principle.** A new resident entry is written, from the start, as one or two sentences stating the rule plus a pointer to its authoritative source. Background, numbers, and examples belong in the source (daily logs, case folders, procedures), not in the resident text.
+
+**In practice.**
+- When knowledge is synced into resident text, periodically or on demand, carry decided rules only. Discussions that have not concluded stay out.
+- Every line in a sync must cite where it came from (the heading and time of the log entry). A line with no source cannot be verified and is treated that way.
+- Any statement of state written into a secondary record (a summary, a status board, a sync line, meeting material, a note in a ledger) carries its as-of: the time it was true and the source it was read from. Adding the as-of is the writer's duty; a state line without one is incomplete. Whoever uses the line re-reads the authoritative source at the time of use. A state line that no longer matches the source is not repeated, displayed, or read aloud; it is corrected or dropped. This applies to material prepared for meetings and delegations as much as to reports. Saving or neatly copying a line is not checking it.
+- When a rule is superseded, mark the old entry with what replaced it and when, rather than leaving two live versions side by side.
+- When a sync touches an entry that still points to old locations, update that pointer then and there. Do not wait for a separate bulk rewrite.
+
+**原則**：常駐知識へ新しい項を書く時は、書く時点から「決め1〜2文と正本への参照」の形に限る。経緯・数値・実例は正本（日次の記録・案件のフォルダ・手順書）に置き、常駐には置かない。
+
+**運用**：
+- 常駐へ知識を同期する時は、定期か随時かを問わず、決まった決めだけを運ぶ。結論の出ていない議論は入れない。
+- 同期の各行には出典（記録の見出しと時刻）を必須にする。出典の無い行は照合できない行として扱う。
+- 二次の記録（要約・稼働の表示・同期の行・会議の材料・台帳の注記）に状態を書く時は、その状態が正しかった時点と、読み取った出典（as-of）を付ける。as-of を付けるのは書く側の義務であり、付いていない状態文は未完成である。使う側は、使う時点で正本を引き直す。正本と一致しない状態文は、出さない・表示しない・読み上げない。直すか落とす。報告だけでなく、会議や委嘱のために作る材料にも同じく当てる。保存や清書は検証ではない。
+- 決めが置き換わったら、古い項に「何に、いつ置き換わったか」を記し、生きた版を2つ並べない。
+- 同期で触れた項に古い所在への参照が残っていれば、一括の書き換えを待たず、その場で直す。
+
+### 20. A candidate ledger and approval rules for rewrites ／ 書き換え候補の台帳と承認要件
+
+**Principle.** Proposed rewrites of resident knowledge are managed in a ledger that tracks each candidate through `proposed`, `approved`, `applied`, and `verified`. A detector for unrecorded rewrites is placed alongside it. Approval requirements depend on the kind of rewrite.
+
+**In practice.**
+- Ordinary additions and updates need a check against primary material and approval by a member other than the one who drafted the candidate (for example, the verifier, the front desk, or the owner of the knowledge concerned).
+- Deletions, moves (anything that removes information from the resident text), and structural reordering also require explicit prior approval from an approver independent of the line that drafted the rewrite. In a small team, that can be the principal or an independent verifier.
+- Run the unrecorded-rewrite detector on a schedule. A rewrite with no ledger entry is reported and either recorded after the fact or rolled back.
+- Serialize revisions of any shared ledger or plan: one member revises at a time, and the next revision starts from the result of the previous one.
+
+**原則**：常駐の書き換え候補は、候補・承認・適用・検証の状態を持つ台帳で管理し、無記録の書き換えを検出する仕組みを対に置く。承認要件は書き換えの種類で分ける。
+
+**運用**：
+- 通常の追加・更新の候補は、一次資料との照合に加え、候補を起案した職員以外の承認（検証役・窓口・その知識の持ち主など）を要する。
+- 削除・移設（常駐から情報が消えるもの）と構造の並べ替えは、さらに、当該の起案系統とは独立した承認者による事前の明示の承認を必須とする。小規模な組織では、責任者か独立した検証役がこれを担ってよい。
+- 無記録の書き換えの検出は定期で回す。台帳に無い書き換えは報告し、事後に記録するか巻き戻す。
+- 共有の台帳や計画の改定は、1つずつ順に行う。1回に1者が改定し、次の改定は前の改定の結果から始める。
+
+---
+
+## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
+
+- **Item 17 — From practice (heavy workload before quiz pass could not be trusted):** After a large move of one member's resident knowledge, a batch of thirty professional judgments was drafted in the window after the move but before the pull design was wired in and the quiz had passed. At the principal's request the batch was re-checked against the source records, and three of the thirty conclusions changed. The causes found were an error in the prepared material and a rule clause missing from the instruction, so the move itself was not shown to be the cause; but work done in that window could not be trusted without a re-check. The principal then set the rule: no heavy workload right after a move until the quiz has passed.
+- **Item 18 — From practice (0/10 with zero guessing proved fail-safe pull design):** The first quiz after a move scored zero of ten: the member's session lacked permission to run the fetch for the moved material. All ten answers said "could not pull," and none guessed. Once the permission was wired in, a rerun of the same quiz and a second round both scored 100% with no guessing, every answer citing its location. The zero was the pull design failing safe.
+- **Item 19 — From practice (misfiled sync caught only by checking the log):** A sync carried a decision about unattended login for one job under the heading of a different job. The receiving member caught it only by checking the line against the log. Since then, every sync line must cite the log heading and time it came from.
+- **Item 20 — Evidence status (no internal incident; external experimental evidence):** *No standalone internal `From practice` incident is recorded for item 20 (adopted on design grounds and external experimental evidence).* In outside experiments where every agent revised a shared plan at once while watching it, goal attainment fell well below that of agents working in isolation, and it recovered when agents revised one at a time. Simultaneous revisers each corrected only part of the gap they saw, overshooting remained, and showing the team total did not stop it.
+
+- **項目17・実例（クイズ合格前の窓で行った山場の作業が再点検なしに信用できなかった例）**：ある職員の常駐知識を大きく移設した後、引く設計の組み込みとクイズの合格の前の窓で、専門的な判定30件をまとめて起案した。責任者の求めで原本の記録と照らして再点検すると、30件のうち3件の結論が変わった。見つかった原因は、用意した材料の誤りと、指示に載っていなかった規程の条項であり、移設そのものが原因だとは示されていない。しかし、その窓で作った仕事は、再点検なしには信用できなかった。責任者はここで、移設の直後はクイズに合格するまで山場の作業を置かない、と決めた。
+- **項目18・実例（初回0/10点・推測0件→配線後100%で安全側の倒れ方を実証）**：移設後の最初のクイズは10問中0問の正解だった。職員のセッションに、移設分を取得する権限が無かったためである。10問とも「引けなかった」と答え、推測は1問も無かった。権限を配線した後は、同じクイズの再実施も第2ラウンドも正解率100%・推測0件で、全ての答えに所在が添えられていた。0点は、引く設計が安全側に倒れた結果である。
+- **項目19・実例（同期での見出し取り違えをログ照合で拾った例）**：同期の材料で、ある仕事の無人ログインについての決めが、別の仕事の見出しの下に入っていた。受け取った職員が記録と照らして初めて気付いた。以後、同期の各行には、出典となる記録の見出しと時刻を必須とする。
+- **項目20・裏付けの扱い（内部実例なし・外部実験の根拠）**：*項目20には引用できる単独の内部実例記録は無い（設計上の理由および下の外部実験によるものである）。* 全員が共有の計画を見ながら同時に改定した外部の実験では、隔離した場合より目標の達成が大きく下がり、1つずつ改定させると戻った。同時に改定した側は、見えた差の一部しか直さず、行き過ぎが残った。チーム合計の表示だけでは止まらなかった。
+
+---
+
+## Ready-to-use templates & related pointers (optional) ／ 任意で使える雛形・関連参照
+
+- Compression quiz scoring sheet & sample questions: [`reference/compression-quiz.md`](../compression-quiz.md)
+- Single-file ledger entries for `rewrite` and `closure`: [`reference/single-file-ledger.md`](../single-file-ledger.md)

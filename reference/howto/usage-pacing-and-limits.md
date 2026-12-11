@@ -1,0 +1,91 @@
+# Pacing Usage by Billing Model and Resuming After Limits ／ 課金形態別ペース管理と上限からの再開段取り
+
+> **Standalone how-to unit (`drdaip-ai-leadership`, items 28, 29)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *routine check* = short recurring review of pace/stalls/allocation; full glossary in [`SKILL.md`](../../SKILL.md).)
+> **独立した how_to 単位（`drdaip-ai-leadership`、項目 28・29）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、定例点検＝使用ペース・停滞・配分を短い周期で見る点検。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
+
+---
+
+## Problem you are facing ／ 直面する課題
+
+- **Wasted fixed allowance or runaway metered spend:** Paid periodic allowance expires unused because early-period slack goes unflagged or routine checks defer allocation; conversely, pay-as-you-go budgets overrun or shared rate limits get drained by competing agents.
+- **Limit-stopped work stays stuck after reset:** An agent hits a rolling rate or usage limit, work stops or gets pushed to the next day unnecessarily, and because nothing watches for the actual reset time, capacity returns while the work remains idle.
+
+- **定額枠の失効・従量超過・共有枠の食い潰し**：期間の大半が過ぎるまで判定を保留したため前半の余剰が見過ごされる、定例点検が「判定保留」で何も投入しない、逆に従量課金や上限付き予算で予算を超過したり、複数のAIが共有のレート制限を食い潰したりする。
+- **上限到達後の放置と不要な翌日送り**：数時間で戻る短い枠が尽きただけなのに翌日の回へ回したり、停止の棚へ載せずリセットを見張らないため、枠が戻った後も仕事が止まったままになる。
+
+---
+
+## Solution ／ 解決（どうするか）
+
+Apply these rules according to your billing model:
+- On a **fixed allowance that resets each period**, aim for steady use that neither runs out early nor expires unused.
+- On **pay-as-you-go or a capped budget**, aim to stay within the budget; budget left unspent is savings, not waste.
+
+本単位は利用環境の課金形態に合わせて当てる。
+- **周期ごとにリセットされる定額の枠**：早く尽きることも、使わずに失効することもない安定した使い方を目指す。
+- **従量課金や上限付きの予算**：予算の内側に収めることを目指す。使わずに残った予算は節約であり、無駄ではない。
+
+### 28. Pace management ／ 使用量のペース管理
+
+**Principle.** Look at each member's usage as a pace ratio: the share of the budget used, divided by the share of the budget period elapsed. Use it to decide whether a member is over or under.
+
+**In practice.**
+- **Under pace:** On a fixed allowance that resets each period, give that member the next piece of useful queued work, so that paid capacity does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
+- On a fixed allowance, make allocation the routine check's default action, not a point for discussion. At every routine check, for each member whose period resets soon and whose pace ratio is below your under-pace line, take real queued work, heaviest first, and carry it through to dispatch within that same check. "Judgment withheld" is not a reason to dispatch nothing. Use real work only; never invent work to spend the allowance, and stay inside the safety and concurrency limits below.
+- **Over pace:** Rebalance before the limit hits, by moving work to another member, adjusting intervals, or narrowing scope.
+- Do not hide early-period slack. Withholding judgment until a large share of the period has passed conceals unused capacity in the first half. Set the threshold for flagging a member as under pace low enough to catch it.
+- Build the pace review into the routine check (or your periodic review cycle if you do not run routine checks). When nothing is over or under, say so explicitly; silence is not a report.
+- Find out where the consumption comes from (your own dispatches versus the member's own scheduled activity) before acting on an overage. Until then, treat it as a hypothesis.
+- A push for higher utilization always stays inside safety limits and concurrency caps. Never lift a safety limit to use up the remaining allowance.
+- When many members draw on one shared pool (a common rate limit or allowance), give its use a short, explicit written norm, such as "draw on the shared reserve only in an emergency," and name one member as the duty holder for each shared duty. Prune the pool's rules at the periodic review of the method ([`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)), since outside experiments saw agents add rules faster than they removed them.
+
+**原則**：各職員の使用量を、枠の経過割合に対する使用率の比（ペース比）で見て、過不足を判定する。
+
+**運用**：
+- **余っている職員**：周期ごとにリセットされる定額の枠なら、待っている有益な仕事を次に投入し、払った枠を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
+- 定額の枠では、配分を定例点検の議論の対象ではなく既定の動作にする。定例点検の各回で、リセットが近く、ペース比が余剰の線を下回る職員がいれば、実在の積み残しから重い順に取り、その回のうちに投入まで済ませる。「判定保留」は、何も投入しない理由にならない。使うのは実在の仕事だけである。枠を使うために仕事を作らず、下に述べる安全の上限と同時実行の上限の内側に留める。
+- **超過している職員**：上限に達する前に、別の職員への振り分け・間隔の調整・範囲の絞り込みで均す。
+- 前半の余りを隠さない。期間の大半が過ぎるまで判定を保留すると、前半の余剰が見えなくなる。余剰候補とする閾値は、それを拾える低さに置く。
+- ペースの評価は定例点検（定例点検が無い場合は定期の見直し）に組み込む。過不足が無い時もその旨を明記する。無言は報告ではない。
+- 超過に手を打つ前に、消費の出所（こちらの投入か、その職員自身の定期の動きか）を切り分ける。それまでは見立てとして扱う。
+- 稼働率を上げる方針でも、安全の上限と同時実行の上限の内側で行う。残りの枠を使い切るために、安全の制限を外さない。
+- 多くの職員が1つの共有の枠（共通のレート制限や使用枠）を使う時は、短い明文の規範（例：「共有の予備は緊急時だけ使う」）を置き、共有の役目ごとに当番を1人名指しする。外部の実験ではエージェントは規則を消すより足す方が速かったため、共有の枠の規則は手法の定期の見直し（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)）で刈り込む。
+
+### 29. Resume after a rate or usage limit ／ レート・使用枠の上限からの再開段取り
+
+**Principle.** When a member hits a rate or usage limit, find out from the actual source when the limit clears (and whether a fallback member or budget, approved in advance, may be used). Right then, register the stopped work with a concrete resume trigger, so that it restarts promptly once the limit clears. Do not leave it until the next routine check.
+
+**In practice.**
+- Read the reset or retry-after time from the actual source, with its time zone, and record where it came from (item 22, [`verification-and-reporting.md`](verification-and-reporting.md)).
+- If the limit clears within the work's deadline or cycle (for example, a short rolling window against a daily meeting), arrange a one-time wake-up right after it clears and complete the work within that cycle. If it clears only after the deadline (for example, a weekly or monthly allowance), reallocate or escalate according to the role and principal boundaries (items 1, 4, [`role-and-boundary.md`](role-and-boundary.md)).
+- Put the stop on the stop shelf (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md) — or, if you do not keep a stop shelf, record the stopped job, its resume condition, and who checks it in one dedicated place). The one-time wake-up is itself a delegation, so it is paired with a pickup (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)): confirm that the restarted work actually landed.
+- The typical failure: work stopped by a limit is not put on the shelf and nothing watches for the reset, so it stays stopped long after capacity has returned.
+- A one-time wake-up happens only if something is running at that time. On a machine that may be asleep, register it with a scheduler that runs while you are away, or record it as a check to run at the start of the next session ("Where the method runs" in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)).
+
+**原則**：職員がレート制限や使用枠の上限に達したら、上限が解ける時刻（と、事前に認めた代わりの職員や予算を使えるか）を実物で確かめる。その場で、止まった仕事を具体的な再開の条件つきで登録し、上限が解けたら速やかに再開させる。次の定例点検まで放置しない。
+
+**運用**：
+- リセットまたは再試行できる時刻は、実物からタイムゾーンごと読み、出所を記録する（22、[`verification-and-reporting.md`](verification-and-reporting.md)）。
+- 上限が仕事の期限や周期の内側で解けるなら（例：毎日の会議に対して数時間で戻る枠）、解けた直後の単発の起こし直しを組み、その周期のうちに仕上げる。期限より後にしか解けないなら（例：週次・月次の枠）、役割と責任者への区分（1・4、[`role-and-boundary.md`](role-and-boundary.md)）に従って振り分け直すか、上げる。
+- 止めたことは停止の棚に載せる（14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)。停止の棚を持たない場合は、止めた仕事・再開条件・確認先を記録する場所を1つ決めて載せる）。単発の起こし直しも委嘱の一つであり、完了を拾う仕組みと対にする（11、[`self-contained-delegation.md`](self-contained-delegation.md)）。再開した仕事が実際に着地したことを確かめる。
+- 典型的な失敗：上限で止まった仕事を棚に載せず、リセットを見る見張りも置かないため、枠が戻った後も長く止まったままになる。
+- 単発の起こし直しは、その時刻に何かが動いている時にしか起きない。休止しうる機械では、留守の間も動くスケジューラに登録するか、次の作業の開始時に回す点検として記録する（「実行の場所による読み替え」：[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)）。
+
+---
+
+## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
+
+- **Item 28 — From practice (high withholding threshold hid early slack):** A member had used 8.4% of its budget with 18% of the period elapsed, a pace ratio of 0.47, but the rule withheld any surplus judgment until 30% of the period had passed. The routine check reported no surplus, and the slack went unflagged.
+- **Item 28 — External experimental evidence (shared pool norms & named duty holder):** In outside experiments where many agents exhausted a common pool, non-binding written norms restored results better than splitting the pool into per-agent quotas; only naming a duty holder reliably produced exactly one member taking the duty; and shifting money or mutual penalties between agents worked poorly. The same experiments saw agents add rules faster than they removed them.
+- **Item 29 — From practice (short window cleared within the same morning):** The daily meeting's written procedure said that if the drafting member's short usage window was exhausted, the meeting would move to the next day's run. The principal rejected this: the meeting is held every day, and when the window is exhausted it waits for the reset and finishes the same morning. A short window clears within the meeting's cycle, so a one-time wake-up after the reset is the right handling.
+
+- **項目28・実例（30%経過まで判定を保留したため前半の余剰を見過ごした例）**：ある職員は、期間の経過18%に対して枠の8.4%しか使っておらず、ペース比は0.47だった。しかし、期間の30%が過ぎるまでは余りを判定しない決めだったため、定例点検は「余剰なし」と報告し、余りは見過ごされた。
+- **項目28・外部実験の裏付け（共有枠の明文規範と当番の名指し）**：多数のエージェントが共通の枠を使い切る外部の実験では、強制しない明文の規範は枠を個々の割り当てに分けるより成績を戻した。担当をちょうど1人に揃えたのは当番の名指しだけだった。金銭や相互の制裁の移し替えは効きが弱かった。同じ実験で、エージェントは規則を消すより足す方が速かった。
+- **項目29・実例（短い使用枠の枯渇を翌日送りにする手順が退けられた例）**：毎日の会議の手順書には、起案担当の短い使用枠が尽きていたら翌日の回へ回す、と書いてあった。責任者はこれを退けた。会議は毎日開き、枠が尽きている時はリセットを待って、その朝のうちに仕上げる。短い枠は会議の周期の内側で戻るので、リセット直後に単発で起こし直すのが正しい扱いである。
+
+---
+
+## Ready-to-use templates & related pointers (optional) ／ 任意で使える雛形・関連参照
+
+- Stop shelf entry for limit-stopped work: [`reference/stop-shelf.md`](../stop-shelf.md)
+- Handling external API/deployment rate limits: companion skill `congestion-control` (`external-service-limits`)

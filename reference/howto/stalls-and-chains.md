@@ -1,0 +1,84 @@
+# Catching Silent Stalls in Multi-Stage Chains ／ 工程間の無言の停滞の検知と依頼者の意図基準
+
+> **Standalone how-to unit (`drdaip-ai-leadership`, items 12, 13)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime (see profile adaptation note below for machines that only run while awake). (Terms: *principal* = human owner, *member* = AI staff, *chain* = multi-stage sequence; full glossary in [`SKILL.md`](../../SKILL.md).)
+> **独立した how_to 単位（`drdaip-ai-leadership`、項目 12・13）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（機械の起きている間しか動かない環境での扱いは本文内に含む。責任者・職員・チェーン等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
+
+---
+
+## Problem you are facing ／ 直面する課題
+
+- **Silent stalls at handoff seams:** Stage A finishes and its material is ready, but Stage B never starts because capacity went elsewhere, it sat in no queue, and nothing watched the seam. No error appears until the requester asks why output stopped.
+- **Internal excuses masking missed cadence:** Recurring work the requester asked for daily or continuously gets tied to ad-hoc turns instead of an explicit schedule, or teams declare "not stalled" because material is missing or capacity is busy — even though the requester's intended outcome is not happening.
+
+- **工程の継ぎ目での無言の停滞**：前工程の材料は揃っているのに次工程が投入されず、どの列にも載らず、異常表示も出ないまま時間が過ぎ、依頼者に問われて初めて気付く。
+- **内部事情による停滞の見逃し**：依頼者が毎日・常時と求めた仕事が通常の手番任せで0回の日が出る、あるいは「材料が無い」「担当未定」「枠切れ」を理由に停滞ではないと扱ってしまう。
+
+---
+
+## Solution ／ 解決（どうするか）
+
+### 12. A silent stall between stages is a violation ／ 工程間の無言の停滞は違反
+
+**Principle.** In a chain, letting time pass while nobody picks up the start of the next stage is treated as a serious violation. Every chain has a watcher on the start of its next stage.
+
+**In practice.**
+- Each chain lists its stages, the owner of each handoff, and a start deadline for each handoff. Stalls happen at the seams, not inside the stages. A filled-in registration example: [`reference/chain-registration.md`](../chain-registration.md).
+- Give each chain as a whole an owner, in addition to the owner of each handoff. Owners of single stages leave a gap at the chain level: nobody answers for the chain end to end. Close it with the chain registry, a periodic audit across chains, and the meeting (or the principal / designated arbiter if you do not hold formal meetings) as the body with authority to settle conflicts between chains.
+- The watcher judges by artifacts (whether the next stage's input or output exists, and when it was last modified), not by status text or self-report.
+- Before a watcher declares that its target has stopped or is abnormal, it reads the target once more and measures it once by a different route. If it cannot get both, it reports "unconfirmed (the watcher could not read the target)," not a stop. A failure to read is not a failure of the target. Whoever relays the watcher's report also checks the real thing once before passing it on.
+- Before adopting a watcher's rule, test it on its own: it must fire on a deliberately stalled state and stay silent on a state that is progressing.
+- On detection, follow up until the next stage's start is confirmed in the artifact. Sending a notification does not resolve the stall.
+- Silence known, harmless drift in the watcher itself (for example, a "valid from" field on the evidence it checks). Do not rely on people learning to ignore the noise.
+- Where the watcher runs only while a machine is awake (profile A in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)), also check for stalls at the start of every working session, so that a stall that began during the gap is caught.
+
+**原則**：チェーンの工程の間で、次の工程の開始が拾われないまま時間が過ぎる状態を、重大な違反として扱う。各チェーンには次工程の開始を見る見張りを対で置く。
+
+**運用**：
+- チェーンごとに、工程、各受け渡しの担い手、各受け渡しの開始期限を書く。停滞は工程の中ではなく継ぎ目で起きる。登録の記入例は [`reference/chain-registration.md`](../chain-registration.md)。
+- 受け渡しごとの担い手に加えて、チェーン全体にも持ち主を置く。工程ごとの持ち主だけでは、チェーンの端から端までに誰も責任を持たない隙間が残る。隙間は、チェーンの登録、チェーンをまたぐ定期の監査、チェーン同士の衝突を決める権限を持つ会議（定期の会議を持たない場合は責任者または指定の裁定役）で埋める。
+- 見張りは文面や申告ではなく実物（次工程の入力・出力の有無と更新時刻）で判定する。
+- 見張りは、対象が止まった・異常だと断定する前に、対象を1回読み直し、別の経路で1回実測する。両方が取れなければ、停止とは書かず「未確認（見張り側の読み取り失敗）」と書く。読み取りの失敗は、対象の停止ではない。見張りの報告を取り次ぐ側も、渡す前に実物で1回当たる。
+- 見張りの判定式は、採用の前に単体で試す。わざと止めた状態で発火し、進んでいる状態で無音であること。
+- 検出したら、次工程の開始を実物で確かめるまで追う。通知を出しただけでは解消ではない。
+- 既知の無害なずれは、見張りの側で機械的に黙らせる（例：判定する証跡に「有効開始」の欄を持たせる）。人が雑音を無視することに頼らない。
+- 見張りが機械の起きている間しか動かない場所（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md) の A）では、毎回の作業の開始時にも停滞を点検し、休止の間に始まった停滞を拾う。
+
+### 13. A stall is measured against the requester's intent ／ 停滞の判定基準は依頼者の意図
+
+**Principle.** Whether something has stalled is judged by what the requester intended and wants. If they asked for work around the clock, then any stretch without work is a stall. Internal reasons (no material, no owner assigned, budget exhausted) never make it "not a stall." Missing material is itself a stall in the stage that should produce the material.
+
+**In practice.**
+- Record the intent for each chain in the requester's own words, with when and where they said it, and derive the watcher's criteria from that.
+- At the start of every chain or task, write its success state in a fixed form: who receives what, in what state, for the work to count as a success. Measure progress by how close the work is to that state, not by how many stages are done. When the final state is waiting on the requester's decision, the work is stalled however far the stages have moved; pair it with a watcher that raises the pending decision again.
+- If the requester specified a frequency (daily, twice a day, continuously), run it on an explicit schedule (an unattended job, or an external scheduler or CI trigger) with a watcher on the time of the last success. Do not depend on a manual session or on someone's turn coming around; on a day the turn never comes, the work happens zero times.
+- When the requester changes priorities or order, replace the watcher's inputs at once. A watcher running on the old yardstick will drive production against the new decision.
+- Check the frequency the requester asked for against what the element's execution profile can deliver. If it cannot run that often there, record the shortfall and move the element to a profile that can ([`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)); where no other profile is available, record the shortfall and renegotiate the frequency with the requester.
+
+**原則**：停滞かどうかは、依頼者が何を意図し望んでいるかで判定する。24時間やれと言われたなら、24時間やらない状況は停滞である。内部の都合（材料が無い、担当未定、枠切れ）は停滞でない理由にならない。材料が無いことも、材料を作る工程の停滞である。
+
+**運用**：
+- チェーンごとの意図を、依頼者の言葉と、発言の時刻と場を付けて記録し、見張りの判定基準をそこから導く。
+- チェーンやタスクの開始の時点で、成功の状態を決まった書式で書く。誰が・何を・どの状態で受け取れたら成功か、である。進捗は、済んだ工程の数ではなく、その状態にどれだけ近づいたかで測る。最終の状態が依頼者の判断待ちで止まっていれば、工程がどれだけ進んでいても停滞として扱う。判断待ちを改めて上げる見張りを対に置く。
+- 依頼者が頻度（毎日、1日2回、常時）を指定したら、明示した予定（無人のジョブ、または外部のスケジューラやCIの起動）で動かし、最終成功の時刻を見る見張りを付ける。手動の実行や、誰かの手番が回ってくることに頼らない。手番が来ない日、仕事は0回になる。
+- 依頼者が優先や順序を改めたら、見張りの入力をすぐ差し替える。古い物差しで走る見張りは、新しい決定に反する生産を起こす。
+- 依頼者が指定した頻度を、その要素の実行の場所が実際に出せる頻度と照らす。そこで出せないなら、不足を記録し、出せる実行の場所へ移す（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)）。移せる場所が無い場合は、不足を記録したうえで、依頼者と頻度を相談し直す。
+
+---
+
+## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
+
+- **Item 12 — From practice (seam stall went unnoticed until asked):** The material for the next items in a production series was ready one evening, but the drafting stage was never dispatched. It sat in no queue, and nothing tracked it; the drafter's capacity had gone to other work that night. The stall surfaced only when the principal asked why reports had stopped. A watcher on that seam was installed the same night, and the principal asked for the same protection on every chain.
+- **Item 13 — From practice (ordinary turns produced three-day gap):** The principal wanted a message channel read at least daily. Reading was assigned to a member's ordinary turns, at most once a day, rather than to a scheduled job. On days the turn never came, nothing was read, and when the principal asked, the last read was three days old. Two scheduled runs a day replaced it, each reporting failure as well as success.
+
+- **項目12・実例（継ぎ目の停滞が責任者の問いまで表に出なかった例）**：連続して作る成果物の次の番号の材料が、ある晩に揃っていた。しかし起案の工程は投入されず、どの列にも載らず、追う仕組みも無かった。その夜、起案担当の枠は別の仕事に使われていた。停滞が表に出たのは、責任者が「報告が途絶えたのはなぜか」と尋ねた時である。その夜のうちにこの継ぎ目へ見張りを置いた。責任者は、全てのチェーンに同じ備えを求めた。
+- **項目13・実例（通常の手番任せで3日間読まれなかった例）**：責任者は、あるメッセージの経路を最低1日1回読むことを望んでいた。読み取りは定期のジョブにせず、職員の通常の手番で1日1回までとしていた。手番が来ない日は1回も読まれず、責任者が尋ねた時には最終取得が3日前だった。これを1日2回の定期実行に替え、成功した回だけでなく失敗した回も必ず報告させる。
+
+---
+
+## Ready-to-use templates & related pointers (optional) ／ 任意で使える雛形・関連参照
+
+- Chain registration example: [`reference/chain-registration.md`](../chain-registration.md)
+- Adapting watchers across local / always-on / cloud profiles: [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)
+- Other silent-stop causes — forgotten intentional stops (stop shelf): [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)
+- Other silent-stop causes — missing pickups / vanishing delegations: [`self-contained-delegation.md`](self-contained-delegation.md)
+- Other silent-stop causes — work stopped by rate or usage limits: [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)
