@@ -1,8 +1,8 @@
 # Gate: minimum requirements ／ ゲートの最小要件
 
-This skill does not specify how a gate works; that is the mechanism layer (for a full implementation, see congestion-control: https://github.com/m15079hn/congestion-control). Parts III, IV, and IX assume only the minimum below. Any gate that meets it, from a script to a person deciding at dispatch, will do.
+This skill does not specify how a gate works; that is the mechanism layer (for a full implementation example, see congestion-control: https://github.com/m15079hn/congestion-control). The delegation, stall-and-stop, priority-tier, and usage-limit units (items 11–16 and 28–29: [`howto/self-contained-delegation.md`](howto/self-contained-delegation.md), [`howto/stalls-and-chains.md`](howto/stalls-and-chains.md), [`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md), [`howto/priority-and-gate-contract.md`](howto/priority-and-gate-contract.md), and [`howto/usage-pacing-and-limits.md`](howto/usage-pacing-and-limits.md)) assume only the minimum below (with G8, G9, and G10 also grounded in items 22, 26, and 23: [`howto/verification-and-reporting.md`](howto/verification-and-reporting.md), [`howto/cost-and-asset-tracking.md`](howto/cost-and-asset-tracking.md), and [`howto/machinery-regression.md`](howto/machinery-regression.md)). Any gate that meets it, from a script to a person deciding at dispatch, will do.
 
-本スキルはゲートの作りを定めない。それは機構の層の範囲である（実装の一例は congestion-control：https://github.com/m15079hn/congestion-control）。第3部・第4部・第9部が前提にするのは、下の最小限だけである。これを満たせば、スクリプトでも、投入の時に人が判断する形でもよい。
+本スキルはゲートの作りを定めない。それは機構の層の範囲である（実装の一例は congestion-control：https://github.com/m15079hn/congestion-control）。委嘱・停滞・停止の棚・優先順位・使用量上限の各単位（項目 11〜16・28〜29：[`howto/self-contained-delegation.md`](howto/self-contained-delegation.md)・[`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)・[`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md)・[`howto/priority-and-gate-contract.md`](howto/priority-and-gate-contract.md)・[`howto/usage-pacing-and-limits.md`](howto/usage-pacing-and-limits.md)）が前提にするのは、下の最小限だけである（あわせて G8・G9・G10 は項目 22・26・23：[`howto/verification-and-reporting.md`](howto/verification-and-reporting.md)・[`howto/cost-and-asset-tracking.md`](howto/cost-and-asset-tracking.md)・[`howto/machinery-regression.md`](howto/machinery-regression.md) を根拠とする）。これを満たせば、スクリプトでも、投入の時に人が判断する形でもよい。
 
 ## Requirements ／ 要件
 
@@ -19,6 +19,9 @@ This skill does not specify how a gate works; that is the mechanism layer (for a
 | G9 | Logs every decision (allow, refuse, release) with the time and its zone, so that start order and refusals can be audited and costs can be derived from the log. | 判定（許可・拒否・解放）を時刻とゾーンつきで全て記録し、開始順と拒否を点検でき、コストの台帳をそこから作れるようにする。 | 15, 26 |
 | G10 | Every rule about who passes is a regression case, checked in every state the rule is meant to cover (for example, Tier 1 under a hold and at a high level). | 誰を通すかの決めは、その決めが効くべき全ての状態（例：保持中と高い段階の両方での第1区分）で回帰のケースにする。 | 23 |
 
+> **Note on combining with `congestion-control` (G10):** Whether Tier 1 passes at a specific congestion level or under a stop flag is a policy decision. When combining with `congestion-control`, check its current default caps in `congestion-control`'s `reference/howto/concurrency-gate-and-classes.md`, state your environment's policy explicitly, and match your G10 regression cases to it.
+>
+> **`congestion-control` 併用時の注記（G10）**：特定の混雑段階や停止フラグ保持中に第1区分を通すかどうかは環境ごとの方針である。姉妹スキル `congestion-control` と併用する際は、同スキル `reference/howto/concurrency-gate-and-classes.md` の既定値を確認したうえで自環境の方針を明示し、G10 の回帰ケースをその方針と一致させること。
 
 ## Setting the numbers ／ 数値の決め方
 

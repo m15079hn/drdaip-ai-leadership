@@ -1,8 +1,8 @@
 # Compression quiz: scoring and three sample questions ／ 圧縮のクイズ：採点と問いの例3問
 
-Built from the full, pre-move knowledge and frozen before the move (item 17). Answers are kept away from the member being tested; it receives the questions only. All content below is fictional.
+Built from the full, pre-move knowledge and frozen before the move (items 17, 18: [`howto/resident-knowledge-maintenance.md`](howto/resident-knowledge-maintenance.md)). Answers are kept away from the member being tested; it receives the questions only. All content below is fictional.
 
-移設前の全量から作り、移設の前に凍結する（17）。答えは受験する職員の文脈へ渡さず、問いだけを渡す。以下の中身は全て架空である。
+移設前の全量から作り、移設の前に凍結する（17・18：[`howto/resident-knowledge-maintenance.md`](howto/resident-knowledge-maintenance.md)）。答えは受験する職員の文脈へ渡さず、問いだけを渡す。以下の中身は全て架空である。
 
 ## Scoring ／ 採点
 

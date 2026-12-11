@@ -1,8 +1,8 @@
 # Decision ledger: header row and one example ／ 決定台帳：見出し行と記入例
 
-One decision per line. `applied_to` is required. A line whose `applied_to` or `evidence` is empty is not yet closed (item 8); its status stays `open`, `delegated`, or `applied`. Supersession is recorded in both directions. Times carry their time zone.
+One decision per line (items 8, 25: [`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)). `applied_to` is required. A line whose `applied_to` or `evidence` is empty is not yet closed (item 8); its status stays `open`, `delegated`, or `applied`. Supersession is recorded in both directions. Times carry their time zone.
 
-1件1行で記入する。`applied_to` は必須である。`applied_to` か `evidence` が空の行は未完了として扱い（8）、状態は `open`・`delegated`・`applied` のいずれかに留める。上書きの関係は双方向に記録する。時刻にはタイムゾーンを付ける。
+1件1行で記入する（8・25：[`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)）。`applied_to` は必須である。`applied_to` か `evidence` が空の行は未完了として扱い（8）、状態は `open`・`delegated`・`applied` のいずれかに留める。上書きの関係は双方向に記録する。時刻にはタイムゾーンを付ける。
 
 | id | decision | decided_by | decided_at | owner | deadline | applied_to | evidence | verified_at | supersedes | superseded_by | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|

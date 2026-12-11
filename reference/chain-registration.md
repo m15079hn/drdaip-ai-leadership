@@ -1,17 +1,19 @@
 # Chain registration: one example ／ チェーン登録：記入例1件
 
-Stalls happen at the seams (item 12). The watcher's criteria are derived from the requester's intent (item 13). Test the watcher on a stalled copy and on a progressing copy before trusting it. File paths and channels below are illustrative; replace them with the locations your environment uses for its outputs.
+Stalls happen at the seams (item 12, [`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)). The watcher's criteria are derived from the requester's intent (item 13, [`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)). Test the watcher on a stalled copy and on a progressing copy before trusting it. File paths and channels below are illustrative; replace them with the locations your environment uses for its outputs.
 
-停滞は継ぎ目で起きる（12）。見張りの判定基準は依頼者の意図から導く（13）。見張りは、止めた写しと進んでいる写しで試してから信じる。下のファイルのパスや場の表記は例であり、利用環境で成果を置く所在の形に置き換えて使う。
+停滞は継ぎ目で起きる（12、[`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)）。見張りの判定基準は依頼者の意図から導く（13、[`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)）。見張りは、止めた写しと進んでいる写しで試してから信じる。下のファイルのパスや場の表記は例であり、利用環境で成果を置く所在の形に置き換えて使う。
 
 ```yaml
 chain: monthly-client-newsletter
+chain_owner: "Front desk"          # end-to-end owner of the whole chain (item 12)
 intent:
   words: "<requester's words, verbatim>"
   said_at: "<YYYY-MM-DD hh:mm TZ>"
   said_in: "<channel>"
+success_state: "The principal receives the verified newsletter draft location in the principal's channel before the monthly deadline, ready to send (item 13)"
 supervision_channel: "<channel id>"
-profile: "<execution profile: A | B | C (see 'Where the method runs')>"
+profile: "<execution profile: A | B | C (see howto/execution-profiles-and-scaling.md)>"
 stages:
   - name: gather
     owner: "Research member"
@@ -44,12 +46,14 @@ watcher:
 
 ```yaml
 chain: monthly-client-newsletter   # 月次の顧客向け便り
+chain_owner: "窓口"                # チェーン全体の持ち主（12）
 intent:
   words: "<依頼者の言葉をそのまま>"
   said_at: "<YYYY-MM-DD hh:mm TZ>"
   said_in: "<場>"
+success_state: "月次の締め前に、検証済みの便り下書きの所在を責任者が責任者の場で受け取り、送信できる状態にあること（13）"
 supervision_channel: "<監督の場の識別子>"
-profile: "<実行の場所：A | B | C（「実行の場所による読み替え」参照）>"
+profile: "<実行の場所：A | B | C（howto/execution-profiles-and-scaling.md 参照）>"
 stages:
   - name: gather                   # 材料集め
     owner: "調査担当の職員"

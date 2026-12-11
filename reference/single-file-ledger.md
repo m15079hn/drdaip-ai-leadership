@@ -1,8 +1,8 @@
 # Single-file ledger for small teams ／ 小規模向けの1ファイル統合台帳
 
-With only a few members, all ledgers and registers may live in one file, with a `type` column on every record (Scaling down). The rules stay the same; only the container is lighter.
+With only a few members, all ledgers and registers may live in one file, with a `type` column on every record (Scaling down: [`howto/execution-profiles-and-scaling.md`](howto/execution-profiles-and-scaling.md)). The rules stay the same; only the container is lighter.
 
-職員が少ない組織では、台帳と記録の類を1ファイルに寄せてよい。各記録に `type` の欄を持たせる（小規模での軽量形）。決めは変わらず、入れ物だけが軽くなる。
+職員が少ない組織では、台帳と記録の類を1ファイルに寄せてよい。各記録に `type` の欄を持たせる（小規模での軽量形：[`howto/execution-profiles-and-scaling.md`](howto/execution-profiles-and-scaling.md)）。決めは変わらず、入れ物だけが軽くなる。
 
 | id | type | summary | owner | due_or_condition | evidence | status | updated_at |
 |---|---|---|---|---|---|---|---|

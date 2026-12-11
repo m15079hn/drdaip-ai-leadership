@@ -1,8 +1,8 @@
 # Stop shelf: one example entry ／ 停止の棚：記入例1件
 
-A stop is real only once it is on the shelf (item 14). The waiting queue is a different record (item 16). When normal flow resumes (the gate opens or capacity frees up), shelf entries are not released; each resumes only when its own `resume_condition` is met. This example carries the required fields of item 14 and the recommended ones (release mode, restart confirmation, delivery target, status).
+A stop is real only once it is on the shelf (item 14, [`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md)). The waiting queue is a different record (item 16, [`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md)). When normal flow resumes (the gate opens or capacity frees up), shelf entries are not released; each resumes only when its own `resume_condition` is met. This example carries the required fields of item 14 and the recommended ones (release mode, restart confirmation, delivery target, status).
 
-棚に載せて初めて止めたことになる（14）。待ち列は別の記録である（16）。通常の流れが戻っても（ゲートが開く、空きが出る）、棚の分は流れない。棚の分は、それぞれの `resume_condition` が満たされて初めて再開する。この例は、14 の必須の欄と推奨の欄（解除の方式・再開の確認・届け先・状態）を全て載せている。
+棚に載せて初めて止めたことになる（14、[`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md)）。待ち列は別の記録である（16、[`howto/stop-shelf-and-queue.md`](howto/stop-shelf-and-queue.md)）。通常の流れが戻っても（ゲートが開く、空きが出る）、棚の分は流れない。棚の分は、それぞれの `resume_condition` が満たされて初めて再開する。この例は、14 の必須の欄と推奨の欄（解除の方式・再開の確認・届け先・状態）を全て載せている。
 
 ```yaml
 - id: S-0001

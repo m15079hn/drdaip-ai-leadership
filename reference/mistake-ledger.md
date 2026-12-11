@@ -1,8 +1,8 @@
 # Mistake ledger: one example entry ／ 指摘ミス台帳：記入例
 
-A running list of errors the principal (or a verifier) has pointed out (items 2, 7, 21). Every entry is applied on every verification pass. The aim is to move each entry into a machine check; an entry that only lives here relies on someone remembering it.
+A running list of errors the principal (or a verifier) has pointed out (items 2, 7, 21: [`howto/verification-and-reporting.md`](howto/verification-and-reporting.md), [`howto/failure-collection-and-review.md`](howto/failure-collection-and-review.md)). Every entry is applied on every verification pass. The aim is to move each entry into a machine check; an entry that only lives here relies on someone remembering it.
 
-責任者（または検証者）に指摘された誤りの累積一覧（2・7・21）。検証の各周回で全項目を当てる。各項目を機械の検査へ移すことを目指す。ここにしか無い項目は、誰かが覚えていることに頼っている。
+責任者（または検証者）に指摘された誤りの累積一覧（2・7・21：[`howto/verification-and-reporting.md`](howto/verification-and-reporting.md)・[`howto/failure-collection-and-review.md`](howto/failure-collection-and-review.md)）。検証の各周回で全項目を当てる。各項目を機械の検査へ移すことを目指す。ここにしか無い項目は、誰かが覚えていることに頼っている。
 
 | id | pointed_out_by | pointed_out_at | type | what_was_wrong | rule_now | caught_by | why_missed | wired_into | status |
 |---|---|---|---|---|---|---|---|---|---|
