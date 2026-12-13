@@ -57,21 +57,21 @@
 
 ### 8. The closing gate ／ 閉会ゲート（完了の定義）
 
-**Principle.** A meeting is complete when its decisions have been applied to the real thing and confirmed there. Deciding them is not completion.
+**Principle.** A meeting is complete when every decision is either closed, or counts as passing, under the closing-gate treatment defined once in item 25, and is kept on the decision ledger until it is confirmed in the real thing. Deciding is not completion.
 
 **In practice.**
 - For each item, write the decision together with where it is applied (which procedure, job, checker, or document) and how the application is confirmed (what will be observed).
-- Separate items that can be applied now from items whose effect can only be observed later. An item that can be applied now closes when it is applied and observed (`verified`). Some items cannot be observed yet: a change to the machinery still awaiting its first real run (item 23, [`machinery-regression.md`](machinery-regression.md)), or work handed to an owner with a deadline. Such an item passes this gate once the change is applied (`applied`) or the delegation is registered with an owner, a deadline, and a watcher (`delegated`). It stays on the decision ledger until it is verified in the real thing (item 25 below).
+- Separate items that can be applied now from items whose effect can only be observed later. An item that can be applied now closes when it is applied and observed (`verified`). Some items cannot be observed yet: a change to the machinery still awaiting its first real run (item 23, [`machinery-regression.md`](machinery-regression.md)), or work handed to an owner with a deadline. Such an item passes this gate once the change is applied (`applied`) or the delegation is registered with an owner, a deadline, and a watcher (`delegated`). It stays on the decision ledger until it is verified in the real thing (item 25 below). An `applied` item names the first real occurrence it awaits and carries a watcher on it. Handing an item over does not by itself make it pass: an item that can be applied and observed now is closed as `verified`, not routed through `delegated`. Which rows count as closed, and which pass until a deadline or occurrence, follows the closing-gate treatment defined in item 25. The gate's verdict is fixed when the meeting closes: a row that later passes its deadline without evidence does not reopen the closed meeting. It becomes a mandatory first item of the next meeting, which opens to take it up but cannot close until the row is disposed of again.
 - Write "did" (the operation) and "is" (the observed state, with the time it was observed) separately. "I turned it off" is not "it is off."
 - A decision counts as kept only once it is wired into the checker, gate, watcher, or template consulted at the point of action. A rule written in a document but not consulted at that point will be broken again, and the principal will have to correct the same thing twice.
 - "Success" printed by a tool does not mean the effect has landed. Measure generation and ingestion separately.
 - Never describe partial completion in words that sound like full completion. State what is done and what remains.
 
-**原則**：会議の完了は、決定が実物へ適用され、実物で確かめられた時点である。決めただけでは完了ではない。
+**原則**：会議の完了は、全ての決定が、25で一度だけ定めた閉会ゲートの扱いの下で、閉じたものか通るものとなり、実物で確かめられるまで決定台帳に残された時点である。決めただけでは完了ではない。
 
 **運用**：
 - 議題ごとに、決定と、適用先（どの手順・ジョブ・検査器・文書か）と、確認の方法（何を観測するか）を対で書く。
-- 今すぐ適用できる件と、効果を後でしか観測できない件を分ける。今すぐ適用できる件は、適用して観測した時点で閉じる（`verified`）。まだ観測できない件もある。初回の実地の回を待つ仕組みの変更（23、[`machinery-regression.md`](machinery-regression.md)）や、期限つきで担い手へ渡した仕事である。こうした件は、変更を適用した時点（`applied`）か、担い手・期限・見張りつきで委嘱を登録した時点（`delegated`）でこのゲートを通る。実物で検証されるまでは、決定台帳に残す（下の25）。
+- 今すぐ適用できる件と、効果を後でしか観測できない件を分ける。今すぐ適用できる件は、適用して観測した時点で閉じる（`verified`）。まだ観測できない件もある。初回の実地の回を待つ仕組みの変更（23、[`machinery-regression.md`](machinery-regression.md)）や、期限つきで担い手へ渡した仕事である。こうした件は、変更を適用した時点（`applied`）か、担い手・期限・見張りつきで委嘱を登録した時点（`delegated`）でこのゲートを通る。実物で検証されるまでは、決定台帳に残す（下の25）。`applied` の件は、待っている初回の実地の回を名指しし、そこに見張りを付ける。担い手へ渡すこと自体ではゲートを通らない。今すぐ適用して観測できる件は、`delegated` へ回さず `verified` で閉じる。どの行を閉じたものとして数え、どの行が期限または予定の回まで通るかは、25の閉会ゲートの扱いの定めによる。ゲートの成否は会議を閉じた時点で確定し、後から期限を過ぎた行が、閉じた会議を遡って崩すことはない。その行は次回会議の冒頭の必須議題となり、次回はその行を取り上げるために開くが、改めて処分するまで閉じられない。
 - 「〜した（操作）」と「〜なっている（状態の実物と観測時刻）」を分けて書く。「切った」は「切れている」ではない。
 - 決定は、行動の時点で参照される検査器・ゲート・見張り・雛形へ接続されて初めて守られたと扱う。文書に書いても判定点で参照されない決めはまた破られ、責任者に同じ訂正を二度させる。
 - 道具が「成功」と表示しても、効果が着地したとは限らない。生成と取り込みは別々に測る。
@@ -79,18 +79,18 @@
 
 ### 10. Do not stack meetings ／ 会議を重ねない
 
-**Principle.** The next meeting does not open until the previous one has passed its closing gate (item 8): every item applied and confirmed or, for items awaiting a future occurrence or deadline, applied or registered with an owner, a deadline, and a watcher. If it has not, the next meeting is postponed.
+**Principle.** The next meeting does not open until the previous one has passed its closing gate — the gate as defined in item 8, with the rows that count as closed or as passing under items 8 and 25. A row from a meeting that already passed its gate and closed, whose deadline passes only after that closing, does not block opening the next meeting: it is that meeting's mandatory first item, and that meeting cannot close until the row is disposed of again. If the previous meeting has not passed, the next meeting is postponed.
 
 **In practice.**
 - The reason: stacking new decisions on top of unapplied ones pulls the premises of the decisions away from the real state of things, and opens the door to double decisions and double application.
-- Record the postponement together with the condition for resuming ("previous meeting has passed its gate") — if using a stop shelf (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)), register the postponed meeting there with a watcher. Finish the open items of the previous meeting first, then hold the meeting.
+- Record the postponement together with the condition for resuming ("previous meeting has passed its gate") and put a watcher on that condition — machine-judged where it can be — whether or not a stop shelf is used; if using a stop shelf (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)), register the postponed meeting there as well. Finish the open items of the previous meeting first, then hold the meeting.
 - Postponement does not mean skipping. A recurring meeting still takes place within its own cycle once the previous one clears its gate (for a daily meeting, the same day).
 
-**原則**：前回の会議が閉会ゲート（8）を満たすまで、次の会議を開かない。閉会ゲートを満たすとは、全ての議題が適用・確認済みであるか、将来の回や期限を待つ件なら、適用済みか、担い手・期限・見張りつきで登録済みであることをいう。満たしていなければ次回は延期する。
+**原則**：前回の会議が閉会ゲート（8）を満たすまで、次の会議を開かない。閉会ゲートの定義は8の定めるとおりであり、閉じたもの・通るものとして数える行は8と25による。既にゲートを通って閉じた会議の行で、閉会の後に期限を過ぎたものは、次回を開くことを妨げない。その行は次回の冒頭の必須議題となり、次回は改めて処分するまで閉じられない。満たしていなければ次回は延期する。
 
 **運用**：
 - 理由：適用されていない決定の上に新しい決定を重ねると、決定の前提と実物がずれ、二重の決定と二重の適用の余地が生まれる。
-- 延期は再開の条件（「前回が閉会ゲートを満たした」）とあわせて記録する（停止の棚〔14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)〕を使う場合は、見張りつきで棚へ登録する）。前回の未完了を先に仕上げてから開く。
+- 延期は再開の条件（「前回が閉会ゲートを満たした」）とあわせて記録し、その条件に（機械で判定できる形で）見張りを付ける。停止の棚〔14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)〕を使うかどうかによらない。棚を使う場合は、棚へも登録する。前回の未完了を先に仕上げてから開く。
 - 延期は省略ではない。定期の会議は、前回がゲートを満たし次第、その周期の内側で開く（毎日開く会議なら、その日のうち）。
 
 ### 25. The decision ledger ／ 決定台帳
@@ -98,20 +98,38 @@
 **Principle.** A meeting decision is not treated as recorded until it is entered in the ledger, one decision per line.
 
 **In practice.**
-- Each line holds: an id, the decision, who decided it, when, the owner, the deadline, where it is applied (required), the verification evidence, when it was verified, the supersession links (supersedes / superseded by), and a status (`open`, `delegated`, `applied`, `verified`, `superseded`). Header row and one example line: [`reference/decision-ledger.md`](../decision-ledger.md).
+- Each line holds: an id, the decision, who decided it, when, the owner, the deadline, where it is applied (required), the verification evidence, when it was verified, the supersession links (supersedes / superseded by), and a status (`open`, `delegated`, `applied`, `verified`, `superseded`, `text-only`). Header row and one example line: [`reference/decision-ledger.md`](../decision-ledger.md).
 - When a decision has been checked, fill in its evidence on the spot. Do not leave it for later.
-- The ledger feeds the closing gate (item 8): an item with an empty application target or empty evidence is not yet closed, and its status stays `open`, `delegated`, or `applied` until the evidence is filled in.
-- Make the yardstick for completion match the definition of closing. An item in `delegated` (registered with an owner, a deadline, and a watcher) is not counted as incomplete before its deadline arrives. Once the deadline passes without evidence, it counts as incomplete.
-- The application target must name a point of enforcement: the gate, checker, lint, watcher, or template that acts at the moment the decision matters. A target that is only a document does not fill the field. Count decisions without a point of enforcement as "text-only decisions" and report the count at every meeting. Each one is either wired in or recorded, with a reason, as accepted to remain text-only.
+- The ledger feeds the closing gate (item 8): a row with an empty application target or empty evidence does not close on the ledger — it is not marked `verified` — and its status stays `open`, `delegated`, or `applied` until the evidence is filled in. How such a row counts at the closing gate is defined in the closing-gate bullet below. The one exception is a row disposed of as text-only under the application-target bullet below: it closes under that bullet's own rule.
+- Make the yardstick for completion match the definition of closing: a row that counts as passing under the closing-gate treatment below is not counted as incomplete before its deadline or expected occurrence. Once that passes without evidence, it counts as incomplete.
+- **How rows count at the closing gate (item 8) is defined here, once.** Closed: `verified`, `superseded`, `text-only`. Passing until a deadline or expected occurrence, while staying on the ledger: `delegated` (owner, deadline, watcher), `applied` (watcher on its first real occurrence), and a row disposed of as `raise` or `wait` that records all four of: a positive reason, the deciding person, the deciding session (or date), and a watcher. A raise/wait row missing any of the four does not pass. Items 8 and 10 apply this definition; they do not restate it.
+- The application target must name a point of enforcement: the gate, checker, lint, watcher, or template that acts at the moment the decision matters. A target that is only a document does not fill the field. Count decisions without a point of enforcement as "text-only decisions" and report the count at every meeting. Each one is either wired in or recorded, with a reason, as accepted to remain text-only. A row accepted as text-only closes in its own way: its status becomes `text-only`, the reason is recorded in the evidence column in place of a real-world confirmation, and at the closing gate (item 8) it counts as closed. It does not stay open indefinitely, and it is re-examined whenever the method itself is reviewed.
+- **Disposing of a backlog of unapplied decisions.** When decisions have piled up unapplied, do two things before disposing of any of them. First, give every decision its own numbered line in the ledger; a pile that exists only as a reported count cannot be disposed of. Second, check by machine, line by line, whether the decision has already been carried out somewhere (the procedure, job, checker, or template named as its target already contains it), and report the scope of that check together with the count. A count taken from one folder of meeting records does not exclude work carried out elsewhere, and a backlog counted that way leads to asking again about things already done. Then dispose of each line with exactly one of six verbs:
+  - **apply** — status `applied`, then `verified` once observed;
+  - **close as already done** — `verified`, with the evidence of where it was done;
+  - **close as a duplicate or as having lost its premise** — `superseded`, linked to the decision or fact that replaced it;
+  - **merge** into another line — `superseded`, linked to the line it was merged into;
+  - **raise to the decider** — stays `open`, recording a positive reason, who decides, the single question to ask, and the session (or date) at which it will be put to them, with a watcher on it, and only for matters reserved to that person (item 4, [`role-and-boundary.md`](role-and-boundary.md));
+  - **wait** — stays `open` or `delegated`, only with a positive reason under item 5 above, recording who will decide it and the session or date that will decide it, and with a watcher on the condition being waited for.
+  "Carry over" is not one of the verbs. A line that was only carried over has not been disposed of.
 
 **原則**：会議の決定は、1件1行の台帳へ記入するまで、記録を閉じたものとして扱わない。
 
 **運用**：
-- 各行は、識別子・決定・決めた者・日時・担い手・期限・適用先（必須）・検証の証跡・検証日時・上書きの関係（何を置き換え、何に置き換えられたか）・状態（`open`・`delegated`・`applied`・`verified`・`superseded`）を持つ。見出し行と記入例1行は [`reference/decision-ledger.md`](../decision-ledger.md)。
+- 各行は、識別子・決定・決めた者・日時・担い手・期限・適用先（必須）・検証の証跡・検証日時・上書きの関係（何を置き換え、何に置き換えられたか）・状態（`open`・`delegated`・`applied`・`verified`・`superseded`・`text-only`）を持つ。見出し行と記入例1行は [`reference/decision-ledger.md`](../decision-ledger.md)。
 - 照合が済んだ決定は、その場で証跡を埋める。後回しにしない。
-- 台帳は閉会ゲート（8）の材料になる。適用先か証跡が空の行は未完了であり、証跡が埋まるまで状態は `open`・`delegated`・`applied` のいずれかに留まる。
-- 完了の判定の物差しと、閉じ方の定義を揃える。`delegated`（担い手・期限・見張りつきで登録した件）は、期限より前に未完了と数えない。証跡の無いまま期限を過ぎたら未完了と数える。
-- 適用先の欄には、効かせる点を書く。決定が効くべき時点で働くゲート・検査器・lint・見張り・雛形である。文書だけを書いた適用先は、欄を満たしたことにならない。効かせる点の無い決定は「文章だけの決め」として数え、会議ごとにその件数を報告する。1件ずつ、接続するか、文章だけで残すことを理由つきで記録するかのどちらかで処分する。
+- 台帳は閉会ゲート（8）の材料になる。適用先か証跡が空の行は、台帳上は閉じない（`verified` にしない）。証跡が埋まるまで状態は `open`・`delegated`・`applied` のいずれかに留まる。閉会ゲート上の扱いは、下の閉会ゲートの箇条で定める。唯一の例外は、下の適用先の箇条で文章だけで残すと処分した行であり、その箇条の規則で閉じる。
+- 完了の判定の物差しと、閉じ方の定義を揃える。下の閉会ゲートの扱いで通るものとして数える行は、期限または予定の回より前に未完了と数えない。証跡の無いままそれを過ぎたら未完了と数える。
+- **閉会ゲート（8）での数え方は、ここで一度だけ定める。** 閉じたもの：`verified`・`superseded`・`text-only`。台帳に残したまま、期限または予定の回までは通るもの：`delegated`（担い手・期限・見張り）、`applied`（初回の実地の回に見張り）、「判断者へ出す／待つ」と処分した行で、積極的な理由・決める者・決める回（または日付）・見張りの4つ全てを記録したもの。1つでも欠けた「判断者へ出す／待つ」の行は通らない。8と10はこの定義を適用するもので、書き直さない。
+- 適用先の欄には、効かせる点を書く。決定が効くべき時点で働くゲート・検査器・lint・見張り・雛形である。文書だけを書いた適用先は、欄を満たしたことにならない。効かせる点の無い決定は「文章だけの決め」として数え、会議ごとにその件数を報告する。1件ずつ、接続するか、文章だけで残すことを理由つきで記録するかのどちらかで処分する。文章だけで残すと処分した行は、固有の形で閉じる。状態を `text-only` とし、実物での確認の代わりに、その理由を証跡の欄へ記録する。閉会ゲート（8）では閉じたものとして数える。無期限に開いたままにはせず、方法そのものの見直しのたびに改めて当たる。
+- **未適用の決定の山を処分する時**：未適用の決定が溜まったら、処分を始める前に2つを済ませる。1つ目に、全ての決定へ通し番号つきの1行を台帳に与える。件数として報告されるだけの山は処分できない。2つ目に、各行について、その決定がどこかで既に実施されていないか（適用先として名指しした手順・ジョブ・検査器・雛形に、既に入っていないか）を機械で確かめ、確かめた範囲を件数とともに報告する。会議記録の1つの置き場だけから数えた件数は、ほかで実施された分を除けていない。その数え方で処分を始めると、済んだことを聞き直すことになる。そのうえで、各行を次の6つの語のどれか1つだけで処分する。
+  - **適用する**：状態は `applied`、観測できたら `verified`。
+  - **実施済みとして閉じる**：`verified`。どこで実施されたかの証跡を付ける。
+  - **既決の重複・前提の失効として閉じる**：`superseded`。置き換えた決定か事実へつなぐ。
+  - **統合する**：`superseded`。統合先の行へつなぐ。
+  - **判断者へ出す**：`open` のまま。積極的な理由、誰が決めるか、聞くべき1つの問い、それを出す回（または日付）を記録し、見張りを付ける。判断者に留保された事項（4、[`role-and-boundary.md`](role-and-boundary.md)）に限る。
+  - **待つ**：`open` か `delegated` のまま。上の5の積極的な理由がある時だけ使い、誰が決めるかと決める回か日付を記録し、待っている条件に見張りを付ける。
+  「持ち越し」はこの語に含まれない。持ち越されただけの行は、処分されていない。
 
 ---
 
@@ -121,13 +139,13 @@
 - **Item 6 — From practice (stale snapshot passed from check to check all night):** An hourly drift check flagged the same stale snapshot from one evening into the next morning. Each routine check reported it again as "material for the retrospective" and passed it along. None of them could settle it, and none put it on a meeting agenda. It was closed only when the next morning's meeting took it up. Carry-overs from routine checks now go onto the next meeting's agenda at the check where they arise.
 - **Item 8 — From practice (tool "success" hid missing ingestion):** A tool reported "success" for loading material into a shared store, and the item was recorded as done. When the store itself was later queried, part of the material was not there: the tool had accepted the input, but the store had not taken it in. Generation and ingestion are now measured separately, and loading is closed only once the store returns the content.
 - **Item 10 — From practice (postponement without a shelf entry stayed stopped for hours):** A daily meeting was postponed because the previous one had not yet passed its closing gate, and its scheduled run was switched off. The stop was not put on the stop shelf (the registry of stopped items defined in item 14), and nothing watched for the condition to resume. The meeting stayed stopped for many hours after the previous one had closed, until the principal noticed and asked for it to start. A postponement is now registered as a stop, with "previous meeting has passed its gate" as a resume condition a machine can judge, and a watcher on it (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)).
-- **Item 25 — Evidence status:** *No standalone `From practice` incident is recorded for item 25 (adopted on design grounds as the structured backing for item 8's closing gate).*
+- **Item 25 — From practice (a backlog reported as a count could not be disposed of):** A meeting reported a large number of unapplied decisions, but most of them had no numbered line of their own; they were scattered across the indexes of several earlier meetings, so none could be taken up one at a time. The count had also been taken only from the folder of meeting records, so decisions already carried out elsewhere were counted as unapplied, and the team came close to asking about them again. A numbered ledger and a machine check for prior application now come before any disposal. (The rest of item 25 was adopted on design grounds as the structured backing for item 8's closing gate.)
 
 - **項目5・実例（チーム自身の準備不足を理由に先送りが続いた例）**：議題が「文案が無い」「前提の確認がまだ」「材料が揃っていない」といった理由で、会議から会議へ持ち越され続けた。どれもチーム自身が負う準備である。責任者は、言い訳せずにやれば進んだはずのことが会議を越えても決まっていないと述べ、チーム自身の工程である準備は持ち越しの理由にならないと決めた。持ち越す時は、どの積極的な理由に当たるかを明記する。
 - **項目6・実例（同じずれが点検から点検へ一晩中転がった例）**：毎時のずれの点検が、ある晩から翌朝まで、同じ「古い写し」を検出し続けた。定例点検は各回とも「反省会の材料」として再び報告して次へ回すだけで、どの回も決めきれず、会議の議題にも載せなかった。閉じたのは翌朝の会議で取り上げた時である。以後、定例点検からの持ち越しは、生じた回に次の会議の議題へ載せる。
 - **項目8・実例（道具の「成功」表示の裏で取り込みが漏れていた例）**：共有の置き場へ資料を入れる道具が「成功」を返し、その件は済みとして記録された。後で置き場そのものを照会すると、資料の一部が無かった。道具は入力を受け付けていたが、置き場には取り込まれていなかった。以後、生成と取り込みを別々に測り、置き場から中身が返ることを確かめて初めて閉じる。
 - **項目10・実例（延期を停止の棚へ載せず何時間も止まった例）**：前回が閉会ゲートを満たしていなかったため、毎日の会議を延期し、その定時の起動を切った。止めたことは停止の棚（項目14で定める停止項目の登録台帳）に登録されず、再開の条件を見る見張りも無かった。前回が閉じた後も会議は何時間も止まったままで、責任者が気付いて起動を求めるまで動かなかった。以後、延期は停止として登録し、「前回が閉会ゲートを満たした」を機械で判定できる再開条件とし、見張りを付ける（14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)）。
-- **項目25・裏付けの扱い**：*項目25には引用できる単独の実例記録は無い（項目8の閉会ゲートを支える構造上の設計によるものである）。*
+- **項目25・実例（件数で報告された山を処分できなかった例）**：会議で未適用の決定が多数あると報告されたが、大半は通し番号つきの行を持たず、過去の複数の会議の索引に散っていたため、1件ずつ取り上げられなかった。件数は会議記録の置き場だけから数えたもので、ほかで実施済みの決定まで未適用に数え、聞き直しかけた。以後、処分の前に通し番号の台帳と、実施済みかどうかの機械判定を置く。（項目25の残りは、項目8の閉会ゲートを支える構造上の設計によるものである。）
 
 ---
 
