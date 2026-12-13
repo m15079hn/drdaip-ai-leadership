@@ -22,8 +22,8 @@
 **Principle.** When a member's resident knowledge grows too large, compress it in four stages, in this order:
 1. From the full, pre-move knowledge, build a quiz of questions and answers and freeze it.
 2. Build in the pull design (item 18 below): an index of the moved material and the triggers for consulting it.
-3. Run the quiz and confirm a pass: a high rate of correct answers and no guessing mixed in.
-4. Move the material out in stages.
+3. Run the quiz in a test session that holds only the post-move resident text (the compressed text as it will stand after the move) and the pull design, and confirm a pass: a high rate of correct answers and no guessing mixed in. Running it against the full pre-move knowledge proves nothing about the pull design.
+4. Move the material out in stages, re-running the quiz after each stage. Return to normal work only after the quiz has passed against the moved state.
 
 **In practice.**
 - Always keep a rollback path: a copy taken before any change, with a way to confirm it is intact (for example, a content hash or a version number).
@@ -37,8 +37,8 @@
 **原則**：職員の常駐知識が肥大したら、圧縮は次の4段で、この順に行う。
 1. 移設前の全量から検証用のクイズ（問いと答え）を作って凍結する。
 2. 引く設計（18）を組み込む。移設分の索引と、どの場面で引くかの引き金である。
-3. クイズを実測し、合格（高い正解率と推測の混入なし）を確かめる。
-4. 段階的に移設する。
+3. 移設後の常駐文（移設後に残る圧縮済みの文）だけと引く設計を読み込んだ試験セッションでクイズを実測し、合格（高い正解率と推測の混入なし）を確かめる。移設前の全量に対して実測しても、引く設計の証明にはならない。
+4. 段階的に移設し、段階ごとにクイズを実測し直す。通常の仕事に戻すのは、移設後の状態でクイズに合格してからとする。
 
 **運用**：
 - 巻き戻しの経路を必ず残す。適用前の控えと、それが損なわれていないことを確かめる手段（内容のハッシュや版数など）である。
