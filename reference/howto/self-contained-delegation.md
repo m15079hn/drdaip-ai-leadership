@@ -45,6 +45,8 @@
   The verification heading includes a count check: the receiver states at the end of its output that the items it was given equal the items it processed plus the items it left unprocessed, with the reason for each unprocessed item. An instruction missing a heading is not dispatched. No member is exempt because it is thought to know the premises already; an exemption is exactly where premises go missing.
 - Pair every instruction with a check of the result against primary material (item 21, [`verification-and-reporting.md`](verification-and-reporting.md)). Quality going out and verification coming back always travel together.
 - Where the receiver can open the material itself, give its location rather than pasting the contents. The receiver should read what it can reach, and report back on anything it could not reach and by which route it tried.
+- A relay or handoff between channels or members continues one conversation; it is not a ticket. Do not reduce it to target, status, and owner. Carry three things: the story so far (what has happened and what was said), the purpose (what the requester wants to get out of it), and what to say next to the person on the other side. Put the gist at the top of every reply and report. A receiver handed only a ticket answers the ticket, not the person.
+- On the receiving side: when an instruction or question is ambiguous, or cannot be answered without pinning down a definition, do not proceed on a guessed reading. First reconstruct what you can from the material and the requester's purpose; then ask back only about what is still uncertain, namely what the words are meant to cover, and start once the definition is settled. This is not a license to return every question: anything the records already answer is not asked (item 4, [`role-and-boundary.md`](role-and-boundary.md)).
 - A filled-in example of all eleven items under the five headings: [`reference/instruction-example.md`](../instruction-example.md).
 
 **原則**：記憶を持たない職員への指示は、指示文だけで完結させる。雛形は次の11項目のチェックリストとする。
@@ -73,6 +75,8 @@
   検証の基準には件数の自己照合を含める。受け手は出力の末尾で、渡された件数が、処理した件数と処理しなかった件数（それぞれ理由つき）の和に等しいことを示す。見出しの欠けた指示は投入しない。前提を知っているはずだという理由で、特定の職員を除外しない。例外を置いた所でこそ前提が落ちる。
 - 指示には、戻りを一次資料で照合すること（21、[`verification-and-reporting.md`](verification-and-reporting.md)）を常に組にする。出す時の質と、戻りの検証は対である。
 - 受け手が自分で開ける材料は、中身を貼らず所在で渡す。受け手は届く範囲を自分で読み、届かなかったものは所在と試した経路を添えて返す。
+- 場や職員をまたぐ中継・引き渡しは、1つの会話の続きであって処理票ではない。対象・状態・担当だけの形にしない。次の3つを必ず載せる。これまでの流れ（何が起き、何が言われたか）、目的（依頼者が何を得たいか）、次に相手へ言うこと、である。応答と報告は、要旨を先頭に置く。処理票だけを渡された受け手は、人ではなく処理票に応答する。
+- 受け手の側では、指示や問いが曖昧な時、または定義を押さえなければ答えられない時は、推測した読みで進めない。まず材料と依頼者の目的から組み直せる分を組み直す。そのうえで、なお確かでない所（その言葉が指す範囲）だけを聞き返し、定義が定まってから着手する。全ての問いを返してよいという意味ではない。記録で分かることは聞かない（4、[`role-and-boundary.md`](role-and-boundary.md)）。
 - 11項目を5つの見出しの下へ全て埋めた記入例は [`reference/instruction-example.md`](../instruction-example.md)。
 
 ### 11. Pair every delegation with a pickup ／ 委嘱には完了を拾う仕組みを対に置く
@@ -87,6 +91,7 @@
 - Judge landing by content, not by existence. For text and document outputs, three checks: the completion marker (an agreed closing line or tag showing the output was not cut off) is present, no known error text appears, and the opening is in the expected shape. For structured data or code, check schema validity, the state of the target, or test results instead. A file that exists, or has a plausible size, proves nothing. Empty output and error output are not results.
 - A remedy accepted in a meeting ("adopted in principle," "handed to another line") counts as delegated only once it is registered with an owner, a start deadline, and a means of checking. If it is not registered, it is new backlog.
 - A delegation that has been stopped gets a watcher that checks its resume condition. Automatic resumption, through to delivery of the result, belongs to the same unit of work.
+- Do not read fewer reported failures as less need for direction. Outside field data on delegated software work found fewer reported failures than in comparable solo work, but no fewer course corrections by the human. Count the principal's corrections separately from failure reports. Likewise, do not assume that a handoff note or cross-session memory improves the next session; the same data found no lift from such notes. Check that the next session actually used the note and did better before relying on it.
 
 **原則**：全ての委嘱は、完了を拾う仕組み（見張り・期限・着地の確認）と対で置く。委嘱した側の追跡の責任は、結果が依頼者へ届くまで消えない。
 
@@ -98,15 +103,20 @@
 - 着地は存在ではなく中身で判定する。文章や文書の出力では、完了の印（出力が途中で切れていないことを示す、取り決めた末尾の行や印）がある、既知のエラー文が無い、冒頭が期待する形である、の3点で見る。構造化したデータやコードでは、代わりにスキーマの検証、反映先の状態、テストの結果で見る。ファイルがある、それらしい大きさがある、は証拠にならない。無出力もエラー出力も成果ではない。
 - 会議で受け入れた対処（「方向として採用」「別の系統へ回す」）は、担い手・開始の期限・確かめ方を登録して初めて委嘱したことになる。登録が無ければ積み残しの新規発生である。
 - 止めた委嘱には、再開条件を見る見張りを付ける。自動で再開し、結果を届けるまでを一組とする。
+- 失敗の報告が減ったことを、方向づけが要らなくなったことと読まない。委譲したソフトウェア作業の外部の現場データでは、同じ条件の単独作業より失敗の報告は少なかったが、人が軌道を直す回数は減らなかった。責任者の訂正は、失敗の報告とは別に数える。同様に、引き継ぎのメモやセッションをまたぐ記憶が次のセッションを良くすると決めてかからない。同じデータでは、そうしたメモによる向上は見られなかった。頼る前に、次のセッションが実際にメモを使い、成績が上がったかを確かめる。
 
 ---
 
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
 - **Item 24 — From practice (audit of 36 past instructions):** A review of 36 past instructions to members without memory found that the most frequent gap, seven times, was a missing verification criterion or completion condition. In one-off delegations it produced false passes (a clean exit with only an opening paragraph was counted as done); in unattended workers it produced endless retries. The next most frequent gaps were missing execution-environment constraints and stale premises. Items 7, 10, and 11 of the template address these gaps.
+- **Item 24 — From practice (ticket-shaped relays were answered as tickets):** Relays between channels had settled into a ticket form: target, status, owner. One receiving channel kept answering with fragments such as "material received," even after it was asked to tie them together; the request to fix this was itself handled as one more ticket. The principal pointed out that moving to another channel continues the same conversation; it is not a move. Relays now carry the story so far, the purpose, and what to say next, and the fix is judged by whether a reader without context can follow a real reply.
+- **Item 24 — From practice (a guessed reading of a short request):** A member read a short request by the shape of its words and answered a different question from the one intended. The principal pointed to someone who, asked a broad question, first asked what range the question was meant to cover and answered only once that was settled, and made asking back on ambiguous definitions a standing rule in every channel.
 - **Item 11 — From practice (file existence masked a provider safety-filter error):** A set of seven delegated runs was reported as all landed. One of the output files, a few hundred bytes long, held only an error message from the model provider's safety filter; the meeting answer it should have contained had never been generated. Landing had been judged by the file's existence. The run was reclassified as not done, and landing is now judged by the completion marker, the absence of known error text, and the expected opening.
 
 - **項目24・実例（過去指示36件の棚卸しで最多の穴）**：記憶を持たない職員への過去の指示36件を棚卸しすると、最も多かった穴は検証の基準・完了条件の欠落で、7件あった。単発の委嘱では、正常終了で冒頭しか無い出力が済みとみなされる偽の合格になり、無人の作業者では際限の無い再試行になった。次に多かったのは、実行環境の制約の欠落と、前提の失効である。雛形の7・10・11番が、これらの穴に当たる。
+- **項目24・実例（処理票の形の中継が処理票として処理された例）**：場をまたぐ中継が、対象・状態・担当だけの処理票の形に固まっていた。受け手の場の1つは、断片を束ね直すよう求められた後も「材料は揃った」のような受領の断片を返し続けた。直しの依頼そのものが、もう1枚の処理票として処理された。責任者は、別の場へ移ることは引っ越しではなく同じ会話の続きだと指摘した。以後、中継にはこれまでの流れ・目的・次に言うことを載せる。直ったかどうかは、文脈を持たない読み手が実際の応答を追えるかで判定する。
+- **項目24・実例（短い依頼を言葉の形で読んだ例）**：ある職員が、短い依頼を言葉の形だけで読み、意図と違う問いに答えた。責任者は、広い問いを受けた時に、まず問いが指す範囲を聞き返し、それが定まってから答えた人を手本として示した。そして、定義が曖昧な時の聞き返しを全ての場の恒常の決めにした。
 - **項目11・実例（エラー文だけのファイルを「全件着地」と誤認した例）**：委嘱した7件が「全件着地」と報告された。そのうち1件の出力は数百バイトのファイルで、中身はモデルの提供元の安全機構によるエラー文だけだった。入っているはずの会議の回答は生成されていなかった。着地を、ファイルがあることで判定していたのである。この1件は未実施に改め、以後、着地は完了の印・既知のエラー文が無いこと・冒頭の形の3点で判定する。
 
 ---

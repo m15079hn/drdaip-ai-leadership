@@ -28,6 +28,7 @@
 - Before a watcher declares that its target has stopped or is abnormal, it reads the target once more and measures it once by a different route. If it cannot get both, it reports "unconfirmed (the watcher could not read the target)," not a stop. A failure to read is not a failure of the target. Whoever relays the watcher's report also checks the real thing once before passing it on.
 - Before adopting a watcher's rule, test it on its own: it must fire on a deliberately stalled state and stay silent on a state that is progressing.
 - On detection, follow up until the next stage's start is confirmed in the artifact. Sending a notification does not resolve the stall.
+- Align a watcher's closing condition with the completion of the whole work, not with a milestone. If a watcher has to close at a milestone, it hands over to a successor watcher in the same run, and the handover is recorded. A watcher that closes at the midpoint leaves the second half unwatched, and a stall there is silent by construction.
 - Silence known, harmless drift in the watcher itself (for example, a "valid from" field on the evidence it checks). Do not rely on people learning to ignore the noise.
 - Where the watcher runs only while a machine is awake (profile A in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)), also check for stalls at the start of every working session, so that a stall that began during the gap is caught.
 
@@ -40,6 +41,7 @@
 - 見張りは、対象が止まった・異常だと断定する前に、対象を1回読み直し、別の経路で1回実測する。両方が取れなければ、停止とは書かず「未確認（見張り側の読み取り失敗）」と書く。読み取りの失敗は、対象の停止ではない。見張りの報告を取り次ぐ側も、渡す前に実物で1回当たる。
 - 見張りの判定式は、採用の前に単体で試す。わざと止めた状態で発火し、進んでいる状態で無音であること。
 - 検出したら、次工程の開始を実物で確かめるまで追う。通知を出しただけでは解消ではない。
+- 見張りの閉じる条件は、節目ではなく仕事全体の完了と揃える。節目で閉じる必要がある見張りは、同じ回のうちに後継の見張りへ引き継ぎ、引き継いだことを記録に残す。途中で閉じた見張りは後半を見なくなり、そこで起きる停滞は構造上無言になる。
 - 既知の無害なずれは、見張りの側で機械的に黙らせる（例：判定する証跡に「有効開始」の欄を持たせる）。人が雑音を無視することに頼らない。
 - 見張りが機械の起きている間しか動かない場所（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md) の A）では、毎回の作業の開始時にも停滞を点検し、休止の間に始まった停滞を拾う。
 
@@ -68,9 +70,11 @@
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
 - **Item 12 — From practice (seam stall went unnoticed until asked):** The material for the next items in a production series was ready one evening, but the drafting stage was never dispatched. It sat in no queue, and nothing tracked it; the drafter's capacity had gone to other work that night. The stall surfaced only when the principal asked why reports had stopped. A watcher on that seam was installed the same night, and the principal asked for the same protection on every chain.
+- **Item 12 — From practice (a watcher closed at a milestone):** A long multi-part job had a watcher that closed when the first part reached its milestone. The remaining stages then stalled for hours with nothing watching them, and the principal noticed before any member did. Closing conditions are now tied to the whole job, and a watcher that closes early must name its successor in the same run.
 - **Item 13 — From practice (ordinary turns produced three-day gap):** The principal wanted a message channel read at least daily. Reading was assigned to a member's ordinary turns, at most once a day, rather than to a scheduled job. On days the turn never came, nothing was read, and when the principal asked, the last read was three days old. Two scheduled runs a day replaced it, each reporting failure as well as success.
 
 - **項目12・実例（継ぎ目の停滞が責任者の問いまで表に出なかった例）**：連続して作る成果物の次の番号の材料が、ある晩に揃っていた。しかし起案の工程は投入されず、どの列にも載らず、追う仕組みも無かった。その夜、起案担当の枠は別の仕事に使われていた。停滞が表に出たのは、責任者が「報告が途絶えたのはなぜか」と尋ねた時である。その夜のうちにこの継ぎ目へ見張りを置いた。責任者は、全てのチェーンに同じ備えを求めた。
+- **項目12・実例（節目で閉じた見張り）**：長い複数段の仕事の見張りが、前半の節目への到達で閉じた。その後の工程は、何にも見られないまま数時間止まり、職員の誰よりも先に責任者が気付いた。以後、閉じる条件は仕事全体に結び付け、早く閉じる見張りは同じ回のうちに後継を名指しする。
 - **項目13・実例（通常の手番任せで3日間読まれなかった例）**：責任者は、あるメッセージの経路を最低1日1回読むことを望んでいた。読み取りは定期のジョブにせず、職員の通常の手番で1日1回までとしていた。手番が来ない日は1回も読まれず、責任者が尋ねた時には最終取得が3日前だった。これを1日2回の定期実行に替え、成功した回だけでなく失敗した回も必ず報告させる。
 
 ---

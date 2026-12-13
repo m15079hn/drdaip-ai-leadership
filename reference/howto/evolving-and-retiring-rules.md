@@ -30,6 +30,8 @@
 - **When writing a skill:** Give it one job and state the conditions under which it applies. Keep project-specific names and conventions in a single manifest that every skill reads, rather than repeating them inside each skill. Limit the instructions to what guides the work, and move verification into tests and automated checks. Place a human check where a judgment is needed, and make the stop conditions rules of the repository rather than sentences inside the skill.
 - **Build skills from real failures:** Write a skill from the failures you had to correct when an agent worked without it. Test each line by asking whether the agent would go wrong without it; a line whose removal changes nothing is pure cost. Write the evaluation before the skill. Choose the skill's description with trigger queries that include both the requests it should catch and near misses it should not. Keep each skill small and confined to one purpose.
 - Where a lesson is general enough to share, generalize it, remove anything that identifies people, organizations, or the environment, and feed it into the published form of the skill as well. This skill is itself a product of that loop.
+- Treat any leak of personal or internal information into a published form as the most serious class of incident, above every other defect, and prevent it by structure, not by care. The same class covers a leak into a pre-publication copy or review material, even when nothing reached the public repository. Keep an allow-list of the files that may be published; adding a file to it is a deliberate, separate act. Before anything is sent, the upload step checks every file against the list and runs an identifier scan (internal paths, internal role names, channel identifiers, real addresses, personal contacts, names and places); if a single file fails either check, nothing is uploaded. Keep working documents, apply scripts, and backups outside the folder that holds the published files, and build review material only from published or to-be-published files.
+- When writing the growth record of a unit (failure → the principal's correction → the mechanism), rebuild it from the primary record: the correction and the decision in their original recorded words, not impressions or later summaries, which carry hindsight. Publish only a generalized, anonymized derivative; the internal record itself never leaves. The derivative passes the same allow-list, identifier scan, and independent review as any other published change.
 - This loop adds and sharpens rules one failure at a time. The periodic review of the whole method below retires rules that are no longer consulted. Run both.
 
 **原則**：手法は完成しない。決まった循環で育つ。実戦で失敗が生じる。失敗は全件集めて会議へ持ち込む（9 の下の失敗の一覧、[`failure-collection-and-review.md`](failure-collection-and-review.md)）。会議はそれを、適用先とあわせて決めにする（5・8、[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）。決めは、スキル、その検査器、各職員の常駐知識へ運ばれる（19・20：[`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)、23：[`machinery-regression.md`](machinery-regression.md)）。次の仕事は育ったスキルの上で回り、再発の数が、循環が閉じたかどうかを示す。スキルに跡を残さない失敗は、また起きる。
@@ -43,6 +45,8 @@
 - **スキルを書く時の作法**：1つの仕事と、それが当たる条件を書く。プロジェクト固有の名前や約束は、各スキルの中に繰り返さず、1つのマニフェストに置いて、各スキルがそれを読む。指示は作業を導くことに絞り、検証はテストと自動の検査へ分ける。判断の要る箇所に人の確認を置き、止める条件はスキルの中の文ではなく、リポジトリの規則にする。
 - **実戦の失敗から書く**：スキルは、スキル無しでエージェントを走らせた時に補ってやった失敗から書く。各行について、それが無いとエージェントが間違えるかを問う。消しても何も変わらない行は費用でしかない。評価はスキルより先に書く。スキルの説明文は、起動の問い合わせの組で選ぶ。組には、当たるべき依頼と、当たってはならない近傍の外れの両方を含める。スキルは小さく、一つの目的に絞る。
 - 一般に通じる教訓は、人・組織・環境を特定できるものを除いて一般化し、公開する形のスキルへも運ぶ。本スキル自体が、この循環の産物である。
+- 公開物への個人情報・内部情報の混入は、他のどの欠陥よりも上の、最も重い事故として扱い、注意ではなく構造で防ぐ。公開前の写しや点検材料への混入も、同じ事故の型として扱う。公開してよいファイルの肯定リストを持ち、リストへの追加は意図した別の手順とする。アップロードの段は、送る前に全ファイルをリストと照合し、識別子の走査（内部のパス・内部の役割名・場の識別子・実アドレス・個人の連絡先・氏名と地名）を行う。どちらかで1件でも当たれば、何もアップロードしない。作業文書・適用の台本・バックアップは、公開物を置くフォルダの外に置く。点検の材料は、公開物または公開予定物だけから組む。
+- 単位の成長の軌跡（失敗→責任者の指摘→仕組み化）を書く時は、一次記録から組み直す。指摘と決定を、記録された原文のまま材料にする。後からの視点が混じる印象や要約からは組まない。公開するのは一般化・匿名化した派生物だけで、内部の記録そのものは外へ出さない。派生物も、他の公開の変更と同じく、肯定リスト・識別子の走査・独立した点検を通す。
 - この循環は、失敗1件ごとに決めを足し、研ぐ。下の手法全体の定期の見直しは、参照されなくなった決めを退役させる。両方を回す。
 
 ### Reviewing the method itself ／ 手法自体の見直し
@@ -52,20 +56,24 @@
 - Rules that are no longer consulted should be either re-wired or retired. Retire them with a recorded reason; do not let them linger as text nobody acts on.
 - Run this review alongside the loop that grows the method above; one prunes, the other adds.
 - Adding a rule has a cost: every rule is read, checked, and obeyed on every run. A new rule names the failure it answers and why the existing rules do not already cover it.
+- Pair every addition with a pruning step. A change that adds a rule names, in the same change, an existing rule it replaces, merges, or retires, or records that none could be retired and why. Outside studies of agent groups found rules being added far more often than removed, so that today's fix becomes tomorrow's procedural bloat; they also found that a written assignment of who does what worked better than payments or mutual sanctions.
 
 **原則と運用**：時々、本手法の全体に閉会前の検討（7、[`failure-collection-and-review.md`](failure-collection-and-review.md)）を当てる。
 - 各決めがまだ検査器や手順に接続されているか、責任者が同じ訂正を繰り返していないか、読まれなくなった見張りや台帳が無いかを問う。
 - 参照されなくなった決めは、接続し直すか、理由を記録して退役させる。誰も従わない文として残さない。
 - この見直しは、上の手法を育てる循環と並べて回す。一方は刈り込み、他方は足す。
 - 決めを足すことには費用がある。どの決めも毎回読まれ、当てられ、守られる。新しい決めには、それが答える失敗と、既存の決めで覆えない理由を書く。
+- 追加には必ず刈り込みを対にする。決めを足す変更では、同じ変更の中で、置き換える・統合する・退役させる既存の決めを名指しする。退役させられる決めが無ければ、その旨と理由を記録する。エージェントの群れについての外部の研究では、決めは消されるよりはるかに多く足され、今日の対策が次の手続きの肥大になっていた。同じ研究では、誰が何をするかを書面で指定する方が、金銭や相互の制裁より効いた。
 
 ---
 
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
-- **Evidence status:** *No single standalone `From practice` incident is attached to this meta-unit.* Rather, this published skill itself — whose operational items carry anonymized accounts where documented failures exist — is a direct product of running the growth loop alongside periodic pruning.
+- **Evidence status:** *One standalone `From practice` incident is attached below (the case of internal documents beside the published files).* The rest of this meta-unit rests on this published skill itself — most of whose operational items carry anonymized accounts of real failures — as a direct product of running the growth loop alongside periodic pruning. Parts of the review section also rest on published outside studies, as touched on there.
 
-- **裏付けの扱い**：*本単位には引用できる単独の実例記録は無い。* 本公開スキルそのもの（運用項目の多くに実際の失敗を起源とする匿名化実例を備える構造）が、この循環と定期の刈り込みを回し続けた直接の産物である。
+- **裏付けの扱い**：*単独の実例記録が1件ある（公開物の隣に置かれた内部文書の件、下に収録）。* それ以外の部分は、本公開スキルそのもの（運用項目の多くに実際の失敗を起源とする匿名化実例を備える構造）が、この循環と定期の刈り込みを回し続けた直接の産物であることに拠る。見直しの節の一部は、節中で触れる外部の公開研究にも拠る。
+- **Loop — From practice (internal documents beside the published files):** Internal working documents and apply scripts had accumulated in the local folder that held the published skill files. Nothing reached the public repository, but an evaluation copy assembled from that folder carried them. The front desk moved the documents aside and added a sentence to the checklist, and stopped there. The principal ranked the case as the most serious class of incident and pointed out that structural prevention had been possible as soon as the documents were found. An allow-list and an identifier scan that stop the whole upload were put in place the same day and tested against the quarantined documents.
+- **循環・実例（公開物の隣に置かれた内部文書）**：公開しているスキルのファイルを置くローカルのフォルダに、内部の作業文書と適用の台本が溜まっていた。公開のリポジトリには届いていなかったが、そのフォルダから組んだ評価用の写しには入っていた。窓口は文書を隔離し、点検手順に一文を足すところで止まった。責任者はこれを最も重い事故と格付けし、文書を見つけた時点で構造による防止ができたはずだと指摘した。アップロード全体を止める肯定リストと識別子の走査は、同じ日に入れ、隔離した文書で試した。
 
 ---
 

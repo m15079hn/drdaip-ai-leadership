@@ -29,6 +29,8 @@
 - Run verification as a loop. Apply every checklist item and every entry in the mistake ledger (a running list of errors the principal has pointed out). If anything is corrected, restart the count. Deliver only after two consecutive full passes with zero findings. An example entry: [`reference/mistake-ledger.md`](../mistake-ledger.md).
 - Scale the loop to where the work is going. Anything that leaves the organization (sent, filed, published) gets the full loop. An internal draft that will be checked again downstream may stop after one clean pass.
 - Count independent opinions per underlying model family, not per agent. Two agents running on the same engine give one opinion, except on facts specific to their own environment, such as which tools they can see. Where only one model family is available, keep the drafter and the verifier in separate sessions and have the verifier work from primary material; that still catches procedural errors and omissions, though not blind spots the model itself shares. A second instance of the same model, used as a checker, tends to fail on the same cases as the first and buys little independent evidence; where another model family is available, give it the verification.
+- When two members check or select from the same material, have each finish its own pass before reading the other's, then compare. Disagreements and items only one side caught are material for the comparison, not noise to discard. Outside work on groups of same-model agents found that reading each other's work more often raised agreement on wrong answers as well as on right ones: frequent mutual reading aligns blind spots.
+- Keep the role that checks apart from any role that gains when the check passes. Where the checker loses something by failing work (its own next task, a relationship, a schedule), failures become rarer, and the drop looks like better quality. Before reading a falling failure rate as improvement, look at what the checker stands to gain or lose. (An outside field study of inspection outcomes found this pattern.)
 - Have review done by a model family other than the author's. Where only one family is available, review in a fresh session separate from the author's. Some changes are always reviewed, however small the diff: persistence, ownership and concurrency, security, finalization (anything hard to undo once committed), and writes to live systems.
 
 **原則**：文章や判断を作った職員は、それを自分で合格にしない。別の職員が一次資料と照合してから上へ出す。自己申告をそのまま通さない。
@@ -39,6 +41,8 @@
 - 検証は周回で行う。チェックリストの全項目と、指摘ミス台帳（責任者に指摘された誤りの累積一覧）の全項目を当てる。直しが入れば数え直し、2周続けて指摘ゼロになるまで納品しない。記入例は [`reference/mistake-ledger.md`](../mistake-ledger.md)。
 - 周回は、成果がどこへ出るかで段階を付ける。外へ出る成果物（送信・提出・公開）は全周回で行う。後段で改めて検証される内部の下書きは、指摘ゼロの1周で止めてよい。
 - 独立した意見は、職員の数ではなくモデルの系統の数で数える。同じエンジンで動く2つの職員の意見は1つと数える。例外は、見えている道具の一覧のような、それぞれの環境に固有の事実だけである。1つの系統しか使えない環境でも、起案者と検証者を別のセッションに分け、検証者が一次資料から照合すれば、手順上の誤りと見落としは拾える。ただし、モデル自体が共有する盲点は拾えない。同じモデルの2体目を検査役に使っても、1体目と同じ所で失敗しやすく、独立した証拠をほとんど足さない。別の系統を使えるなら、検証はそちらに担わせる。
+- 2つの職員が同じ材料を点検・選別する時は、それぞれが自分の周回を終えてから相手の結果を読み、突き合わせる。食い違いと、片方だけが拾った件は、捨てる雑音ではなく突き合わせの材料である。同じモデルの群れについての外部の研究では、互いの作業を読む頻度を上げると、正答での一致と同時に誤答での一致も増えた。頻繁な相互参照は、盲点を揃える。
+- 検査する役は、検査の合格で得をする役から分ける。不合格を出すと検査役が何かを失う構造（自分の次の仕事、相手との関係、予定）では、不合格が出にくくなり、その減少が品質の改善に見える。不合格率の低下を改善と読む前に、検査役が何を得て何を失うかを見る（検査の結果についての外部の現場研究で、この型が見られた）。
 - 検討は、作者と別の系統のモデルが行う。同じ系統しか無い時は、作者とは別の、新しいセッションで検討する。永続化、所有と同時実行、セキュリティ、確定（確定すると戻しにくいもの）、稼働中の系への書き込みは、差分の大きさにかかわらず必ず検討する。
 
 ### 21. Check results against primary material before reporting ／ 成果は一次資料と照合してから報告する
@@ -73,6 +77,8 @@
 - Read times from live output together with their time zone, and display the zone. A value converted without reading its source zone or unit is a false report.
 - When reporting a count, give the actual count and its source. A count of groups (threads, batches, categories) is not a count of the individual events in them.
 - When reporting an automatically fetched value, state where it came from and when it was fetched. If it was not confirmed directly in the primary screen or source record, say so.
+- Rebuild any list of open items or states from primary material at the moment you send it. For each entry, check its current source, cite the source and the time checked, and drop entries that turn out to be resolved. A list assembled from memory or from earlier summaries causes staleness, and it counts as a failure even when most entries are right. Where work runs in several channels, an item closed in one channel is exactly the kind that a summary held elsewhere will still show as open.
+- Judge a change to how members reply or relay by its result, not by its declaration or a ledger entry. Give one actual reply to a reader with no memory of the context. The change is complete only when that reader, from the reply alone, can say what it is about, what changed for the requester, and who does what next.
 
 **原則**：完了の宣言は、実物を全件確かめた後にだけ行う。一部しか確かめていなければ範囲を明示する。否定の結論（無い・未実施・未確認）には、当たった範囲を同じ文で書く。範囲が足りなければ「範囲内には無い」に留める。
 
@@ -84,6 +90,8 @@
 - 時刻は実物の出力からタイムゾーンごと読み、表示にもゾーンを付ける。元のゾーンや単位を読まずに換算した値は誤報と同じである。
 - 件数を出す時は、実数と出典を添える。群の数（スレッド・束・分類の数）は、その中の個々の件数ではない。
 - 自動取得の値は、取得元と取得時刻を添えて書く。一次の画面や原本の記録で直接確かめていなければ、そう書く。
+- 未済の一覧や状態の列挙は、出すその時に一次資料から組み直す。各件の現在の正本に当たり、出典と確認の時刻を付け、解消済みと分かった件は出さない。記憶や過去の要約から組んだ列挙は陳腐化の原因であり、大半が正しくても失敗に数える。複数の場で仕事が回る環境では、ある場で閉じた件こそ、別の場が抱えた要約では未済のまま残る。
+- 職員の応答や中継の仕方を変えた時は、宣言や台帳への記帳ではなく結果で判定する。実際の応答1件を、文脈の記憶を持たない読み手に渡す。その応答だけから「何の話か・依頼者にとって何が変わったか・次に誰が何をするか」を言えた時に限り、完了とする。
 
 ---
 
@@ -92,10 +100,12 @@
 - **Item 2 — From practice (unplanned substitute drafting backfired):** While the drafting member was unavailable, the front desk drafted a cover letter itself. The drafter's later check required several corrections, corrections the front desk had made alone to the body had to be corrected again, and a date had been misread from a photo. The principal abolished unplanned substitute drafting. When the drafter is down, restoring it comes first, and the work waits for its result.
 - **Item 21 — From practice (who catches failures first is the real metric):** Over one week, the principal was the first to notice 9 of the 11 recorded failures. That ratio, not the staff's own reports, is the measure of whether the organization catches its own stalls.
 - **Item 22 — From practice (timezone offset misread from background output):** A usage reset time was held at a value off by the full time-zone offset, and pacing decisions were made on it. The status command printed UTC when run from a background hook (an interactive shell printed local time), and the parser read the digits as local time without reading the zone label. The principal called it a false statement about time. The parser now reads the zone, and reset times are re-read from the live source before use.
+- **Item 22 — From practice (a reminder list built from memory):** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled in other channels: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. Every list is now rebuilt from sources at the moment it is sent, with the source and time on each line.
 
 - **項目2・実例（予定外の代行起案が手戻りを増やした例）**：起案担当が使えない間に、窓口が送付書を自分で起案した。後で起案担当が照合すると直しが複数入り、窓口が単独で直した本文もさらに直すことになり、写真から日付を読み違えてもいた。責任者は予定に無い代行起案を廃止した。起案担当が落ちている時は復旧を最優先にし、仕事はその結果を待つ。
 - **項目21・実例（失敗を誰が最初に見つけたかが本当の物差し）**：ある1週間に記録した失敗11件のうち、9件は責任者が最初に見つけた。組織が自分の停滞を拾えているかの物差しは、職員の自己申告ではなく、この比率である。
 - **項目22・実例（裏フックのUTC出力を現地時刻と誤読した例）**：使用枠のリセット時刻を、タイムゾーンのずれの分だけ誤った値で抱え、それを前提にペースを判断していた。状態を出すコマンドは、裏で動くフックから実行するとUTCで表示した（対話のシェルからは現地時刻）。読み取り側は、ゾーンの表記を読まずに数字を現地時刻とみなしていた。責任者はこれを時間についての虚偽とした。以後、読み取り側はゾーンを読み、リセット時刻は使う前に実物から読み直す。
+- **項目22・実例（記憶から組んだリマインドの一覧）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。以後、一覧は出すその時に正本から組み直し、各行に出典と時刻を付ける。
 
 ---
 
