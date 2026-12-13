@@ -49,6 +49,24 @@
 - 単位の成長の軌跡（失敗→責任者の指摘→仕組み化）を書く時は、一次記録から組み直す。指摘と決定を、記録された原文のまま材料にする。後からの視点が混じる印象や要約からは組まない。公開するのは一般化・匿名化した派生物だけで、内部の記録そのものは外へ出さない。派生物も、他の公開の変更と同じく、肯定リスト・識別子の走査・独立した点検を通す。
 - この循環は、失敗1件ごとに決めを足し、研ぐ。下の手法全体の定期の見直しは、参照されなくなった決めを退役させる。両方を回す。
 
+### Say what a new safeguard does: four functions ／ 新しい失敗防止の仕組みは働きを先に言う（4つの働き）
+
+**Principle.** Before adding any safeguard (a checker, watcher, gate, ledger, or rule), say which of four functions it serves, and judge it by that function's yardstick. The four borrow their shape from an immune system; the analogy is a sorting aid, not a claim that the two work alike.
+
+**In practice.**
+- **Screening at the entrance** keeps known sources of error out (an allow-list before publishing, a template gate before dispatch). Its yardstick is whether the count of actual leaks stays at zero, not whether a mechanism exists.
+- **Learned defense** turns a failure into a mechanism (the loop above). It is complete only when a measured recurrence count shows the failure has stopped, not when the mechanism has been built. Test it at a cadence fixed in advance by replaying a real failure in the shape it actually took, not only with synthetic cases.
+- **Surveillance of internal decay** catches staleness, unapplied decisions, and stalls while they are small. Watch for the appearance of abnormal signals, and also for expected normal signals that fail to arrive: a completion report that never came, a high-water mark that stopped moving, a scheduled heartbeat that was skipped. Give each expected signal a deadline, and treat its absence at the deadline as the alarm (a "missing-self" check: the alarm is the missing sign of health, not the presence of a sign of trouble).
+- **Tolerance** keeps the defenses from harming the organization they protect. Watchers multiplying, false alarms, and the load and inattention they cause are an overreaction. Give new watchers an entry condition: they name the failure they answer, why no existing watcher covers it, where they report, and when they close. Bundle watchers that fire on the same root cause into one, and fix the cause. A watcher that keeps firing because its own specification contradicts a standing rule (for example, it is told to check something another rule forbids it to read) is fixed by correcting its target definition, not by getting used to the noise.
+
+**原則**：失敗防止の仕組み（検査器・見張り・ゲート・台帳・決め）を足す前に、4つの働きのどれを担うかを言い、その働きの物差しで測る。4つの形は免疫の仕組みに倣ったものだが、整理の補助であり、両者が同じに働くという主張ではない。
+
+**運用**：
+- **入口での排除（検疫）**：既知のエラー源を入れない（公開前の肯定リスト、投入前の雛形の関門など）。物差しは、仕組みがあることではなく、漏れの実例が0のまま保てているかである。
+- **失敗を仕組みに変える（獲得免疫）**：上の循環がこれに当たる。完了は仕組みを作った時点ではなく、再発の数を測って止まったと確かめた時点とする。先に決めた周期で、実際に起きた失敗をその形のまま再現して試す。作った試験の場面だけに頼らない。
+- **内から出る劣化の監視（腫瘍監視）**：陳腐化・未適用・停滞を小さいうちに拾う。異常な信号が出ることだけでなく、来るはずの正常な信号が来ないことも拾う。届くはずの完了の報告、進むはずの到達点、定時の生存報告などである。来るはずの信号には期限を付け、期限までに来ないこと自体を警報とする（missing-self 型。警報の元は、異常の兆しが出たことではなく、健全の印が欠けたことである）。
+- **守りが組織を害さないための調整（自己寛容）**：見張りの増殖と誤警報、それが生む負荷と注意の浪費は、守りの過剰として扱う。新しい見張りには入口の条件を置く。答える失敗、既存の見張りで覆えない理由、報告の届け先、閉じる条件の4つを書けた時だけ置く。同じ根原因で鳴る見張りは1つに束ね、原因の側を直す。仕様の矛盾で鳴り続ける見張り（例：ほかの決めで読んではならない対象を見張り対象に含めている）は、雑音に慣れるのではなく、対象の定義を直す。
+
 ### Reviewing the method itself ／ 手法自体の見直し
 
 **Principle & in practice.** Apply the closing review (item 7, [`failure-collection-and-review.md`](failure-collection-and-review.md)) to the method as a whole every so often:
@@ -69,11 +87,13 @@
 
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
-- **Evidence status:** *One standalone `From practice` incident is attached below (the case of internal documents beside the published files).* The rest of this meta-unit rests on this published skill itself — most of whose operational items carry anonymized accounts of real failures — as a direct product of running the growth loop alongside periodic pruning. Parts of the review section also rest on published outside studies, as touched on there.
+- **Evidence status:** *Two standalone `From practice` incidents are attached below (the case of internal documents beside the published files, and the watcher that alarmed against the team's own rules).* The rest of this meta-unit rests on this published skill itself — most of whose operational items carry anonymized accounts of real failures — as a direct product of running the growth loop alongside periodic pruning. Parts of the review section also rest on published outside studies, as touched on there.
 
-- **裏付けの扱い**：*単独の実例記録が1件ある（公開物の隣に置かれた内部文書の件、下に収録）。* それ以外の部分は、本公開スキルそのもの（運用項目の多くに実際の失敗を起源とする匿名化実例を備える構造）が、この循環と定期の刈り込みを回し続けた直接の産物であることに拠る。見直しの節の一部は、節中で触れる外部の公開研究にも拠る。
+- **裏付けの扱い**：*単独の実例記録が2件ある（公開物の隣に置かれた内部文書の件と、チーム自身の決めに逆らって鳴り続けた見張りの件。下に収録）。* それ以外の部分は、本公開スキルそのもの（運用項目の多くに実際の失敗を起源とする匿名化実例を備える構造）が、この循環と定期の刈り込みを回し続けた直接の産物であることに拠る。見直しの節の一部は、節中で触れる外部の公開研究にも拠る。
 - **Loop — From practice (internal documents beside the published files):** Internal working documents and apply scripts had accumulated in the local folder that held the published skill files. Nothing reached the public repository, but an evaluation copy assembled from that folder carried them. The front desk moved the documents aside and added a sentence to the checklist, and stopped there. The principal ranked the case as the most serious class of incident and pointed out that structural prevention had been possible as soon as the documents were found. An allow-list and an identifier scan that stop the whole upload were put in place the same day and tested against the quarantined documents.
 - **循環・実例（公開物の隣に置かれた内部文書）**：公開しているスキルのファイルを置くローカルのフォルダに、内部の作業文書と適用の台本が溜まっていた。公開のリポジトリには届いていなかったが、そのフォルダから組んだ評価用の写しには入っていた。窓口は文書を隔離し、点検手順に一文を足すところで止まった。責任者はこれを最も重い事故と格付けし、文書を見つけた時点で構造による防止ができたはずだと指摘した。アップロード全体を止める肯定リストと識別子の走査は、同じ日に入れ、隔離した文書で試した。
+- **Four functions — From practice (a watcher alarming against the team's own rules):** A watcher reported "incomplete" several times a day, run after run, because one of its targets was a channel that a standing rule forbade it to read. Each run was logged as a failure, and the noise competed for attention with real failures. The remedy is in the watcher's definition of its target, not in learning to ignore it. The four-function framing itself was adopted on design grounds.
+- **4つの働き・実例（チーム自身の決めに逆らって鳴り続けた見張り）**：ある見張りは、対象の1つが、常設の決めで読んではならない場だったため、1日に何度も「未完了」と報告し続けた。各回が失敗として記帳され、本物の失敗と注意を奪い合った。直すのは見張りの対象の定義であり、無視に慣れることではない。4つの働きによる整理そのものは、設計上の理由で採ったものである。
 
 ---
 
