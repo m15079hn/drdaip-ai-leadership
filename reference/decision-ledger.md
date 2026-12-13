@@ -1,8 +1,8 @@
 # Decision ledger: header row and one example ／ 決定台帳：見出し行と記入例
 
-One decision per line (items 8, 25: [`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)). `applied_to` is required. A line whose `applied_to` or `evidence` is empty is not yet closed (item 8); its status stays `open`, `delegated`, or `applied`. Supersession is recorded in both directions. Times carry their time zone.
+One decision per line (items 8, 25: [`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)). `applied_to` is required. A line whose `applied_to` or `evidence` is empty does not close on the ledger — it is not marked `verified` (item 25); its status stays `open`, `delegated`, or `applied`. A row disposed of as text-only (item 25) is the exception: it closes with status `text-only` and its reason in the evidence column. Supersession is recorded in both directions. Times carry their time zone.
 
-1件1行で記入する（8・25：[`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)）。`applied_to` は必須である。`applied_to` か `evidence` が空の行は未完了として扱い（8）、状態は `open`・`delegated`・`applied` のいずれかに留める。上書きの関係は双方向に記録する。時刻にはタイムゾーンを付ける。
+1件1行で記入する（8・25：[`howto/meetings-and-closing-gate.md`](howto/meetings-and-closing-gate.md)）。`applied_to` は必須である。`applied_to` か `evidence` が空の行は台帳上は閉じない（`verified` にしない）（25）。状態は `open`・`delegated`・`applied` のいずれかに留める。文章だけで残すと処分した行（25）は例外であり、状態 `text-only` で、その理由を証跡の欄へ記録して閉じる。上書きの関係は双方向に記録する。時刻にはタイムゾーンを付ける。
 
 | id | decision | decided_by | decided_at | owner | deadline | applied_to | evidence | verified_at | supersedes | superseded_by | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,8 +12,10 @@ One decision per line (items 8, 25: [`howto/meetings-and-closing-gate.md`](howto
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | D-0001 | 定例点検からの持ち越しは、次に開く会議の議題表へ自動で載せる | 定例の会議 | `<YYYY-MM-DD hh:mm TZ>` | 窓口 | `<YYYY-MM-DD hh:mm TZ>` | 会議の手順「入力」の節、議題表を作るスクリプト | 定例点検で試しに登録した持ち越しが、次の会議の議題表の「持ち越し」欄に載った（`<議題表のファイル>`、`<行>`） | `<YYYY-MM-DD hh:mm TZ>` | — | — | verified |
 
-Status values ／ 状態の値: `open`（未着手）→ `delegated`（担い手・期限・見張りを登録済み、期限前）または `applied`（適用済み・実地未検証）→ `verified`（検証済み）; `superseded`（置き換え済み）.
+Status values ／ 状態の値: `open`（未着手）→ `delegated`（担い手・期限・見張りを登録済み、期限前）または `applied`（適用済み・実地未検証）→ `verified`（検証済み）; `superseded`（置き換え済み）; `text-only`（文章だけで残すと処分し、理由を証跡に記録して閉じた）.
 
-The status column always holds one of these five values, in English, in every language version of the ledger, so that scripts can count it. The Japanese in parentheses is a gloss only. ／ 状態の欄は、どの言語の台帳でも、上の5つの英語の値のいずれかで書く。機械で数えられるようにするためである。括弧内の日本語は対訳であり、欄には書かない。
+The status column always holds one of these six values, in English, in every language version of the ledger, so that scripts can count it. The Japanese in parentheses is a gloss only. ／ 状態の欄は、どの言語の台帳でも、上の6つの英語の値のいずれかで書く。機械で数えられるようにするためである。括弧内の日本語は対訳であり、欄には書かない。
 
-Closing gate ／ 閉会ゲート: `verified` and `superseded` are closed. A `delegated` line before its deadline, and an `applied` line awaiting its first real occurrence, pass the meeting's closing gate but stay on the ledger (items 8, 23, 25). ／ `verified` と `superseded` は閉じた行である。期限前の `delegated` と、初回の実地の回を待つ `applied` は、会議の閉会ゲートを通るが台帳には残る（8・23・25）。
+Closing gate ／ 閉会ゲート: which rows are closed, which rows pass until a deadline or occurrence, and on what recorded conditions, is item 25's closing-gate treatment. ／ どの行が閉じたものか、どの行がどの条件で期限または予定の回まで通るかは、25の閉会ゲートの扱いによる。
+
+Disposal verbs for a backlog ／ 未適用の山の処分語彙: `apply` → `applied`/`verified`; `close-done` → `verified`; `close-duplicate-or-premise-lapsed` → `superseded`; `merge` → `superseded`; `raise` → stays `open`; `wait` → stays `open`/`delegated`. The verbs are defined, with the records each one requires, in item 25 of the how-to; whether a `raise`/`wait` row passes the closing gate, and until when, is also item 25's closing-gate treatment. Record the verb in the evidence field. "Carry over" is not a disposal. ／ 処分の語は証跡の欄に書く。状態の欄は上の6つの値のままとする。処分語の定義（それぞれに要る記録を含む）と、「判断者へ出す／待つ」の行が閉会ゲートを通る条件と期限は、ハウツーの25による。「持ち越し」は処分ではない。
