@@ -77,7 +77,7 @@ All timestamps and values in these templates are placeholders. Copy only the tem
 
 | Template ／ 雛形 | Purpose ／ 用途 | Related items ／ 関連項目 |
 |---|---|---|
-| [decision-ledger.md](reference/decision-ledger.md) | Decision ledger header, example row, and 5 fixed English status values ／ 決定台帳の見出し・記入例・状態の語彙 | 8, 25 |
+| [decision-ledger.md](reference/decision-ledger.md) | Decision ledger header, example row, and 6 fixed English status values ／ 決定台帳の見出し・記入例・状態の語彙 | 8, 25 |
 | [mistake-ledger.md](reference/mistake-ledger.md) | Mistake ledger header, example row, and wiring status ／ 指摘ミス台帳の見出し・記入例・接続状態 | 2, 7, 21 |
 | [instruction-example.md](reference/instruction-example.md) | Filled-in 11-item self-contained instruction example ／ 11項目指示雛形の記入済み例 | 24 |
 | [chain-registration.md](reference/chain-registration.md) | Multi-stage chain registration with handoffs and watcher spec ／ チェーン登録の記入例（受け渡しと見張り仕様） | 12, 13 |
