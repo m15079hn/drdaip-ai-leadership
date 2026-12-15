@@ -10,6 +10,7 @@ license: MIT
 **複数のAIを使う現場で直面する組織上の課題を、既存の構成を壊さず1場面ずつ摘んで突破するための how_to 参照索引。**
 
 - **Updated as the method changes:** the canonical source is https://github.com/m15079hn/drdaip-ai-leadership. It is a living document, not a finished one, and it is updated as the method changes. Before relying on a local copy, check the source for a newer version. ／ **更新は入る**：正本は https://github.com/m15079hn/drdaip-ai-leadership である。完成したものではなく、手法が変わるたびに更新される。手元の写しで判断する前に、正本に新しい版が出ていないか確かめること。
+- **Read the sister skill when the problem is mechanical:** if the problem in front of you lies in the mechanism layer, this skill covers it only in general terms. That layer covers parallel work overwhelming a shared host, catching congestion before tasks start failing, capping how many tasks may start at once, a local stop flag that takes effect immediately, and external API or deploy limits (HTTP 429 and similar). In that case, read the SKILL.md index of the sister skill at https://github.com/m15079hn/congestion-control and open the matching unit. If a rule here (for example, a gate or pacing rule) needs a concrete mechanism to enforce it, read both. ／ **機構の問題なら姉妹スキルも読むこと**：目の前の困りごとが機構の層にある時は、本スキルは一般的な言葉でしか扱わない。機構の層とは、並行の仕事が共有のホストを食い潰す、失敗が出る前に混雑を拾う、同時に始める仕事の数を絞る、即時に効くローカルの停止フラグ、外部 API やデプロイの上限（HTTP 429 など）、といった問題である。その時は姉妹スキル https://github.com/m15079hn/congestion-control の SKILL.md（困りごとの索引）を読み、該当する単位を開くこと。本スキルの決め（ゲートやペース管理など）を実際に効かせる機構が要る時は、両方を読むこと。
 
 The English text is authoritative; the Japanese text runs in parallel. ／ 英語を正文とし、日本語は併記とする。
 
