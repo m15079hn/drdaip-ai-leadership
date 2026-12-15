@@ -54,6 +54,7 @@
 **In practice.**
 - Record the intent for each chain in the requester's own words, with when and where they said it, and derive the watcher's criteria from that.
 - At the start of every chain or task, write its success state in a fixed form: who receives what, in what state, for the work to count as a success. Measure progress by how close the work is to that state, not by how many stages are done. When the final state is waiting on the requester's decision, the work is stalled however far the stages have moved; pair it with a watcher that raises the pending decision again.
+- Set the completion condition from what the requester asked for, not from what the stage happens to produce. Apply the same yardstick to every kind of work, not only to chains: watchers (which state counts as nothing to report), delegations and chains (what the requester receives), reports (what the reader can act on), status displays (what the principal can grasp at a glance), and scheduled jobs (which outcome the schedule exists to deliver). A stage that has finished its own steps while the requester's ask is still unmet has not completed.
 - If the requester specified a frequency (daily, twice a day, continuously), run it on an explicit schedule (an unattended job, or an external scheduler or CI trigger) with a watcher on the time of the last success. Do not depend on a manual session or on someone's turn coming around; on a day the turn never comes, the work happens zero times.
 - When the requester changes priorities or order, replace the watcher's inputs at once. A watcher running on the old yardstick will drive production against the new decision.
 - Check the frequency the requester asked for against what the element's execution profile can deliver. If it cannot run that often there, record the shortfall and move the element to a profile that can ([`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)); where no other profile is available, record the shortfall and renegotiate the frequency with the requester.
@@ -63,6 +64,7 @@
 **運用**：
 - チェーンごとの意図を、依頼者の言葉と、発言の時刻と場を付けて記録し、見張りの判定基準をそこから導く。
 - チェーンやタスクの開始の時点で、成功の状態を決まった書式で書く。誰が・何を・どの状態で受け取れたら成功か、である。進捗は、済んだ工程の数ではなく、その状態にどれだけ近づいたかで測る。最終の状態が依頼者の判断待ちで止まっていれば、工程がどれだけ進んでいても停滞として扱う。判断待ちを改めて上げる見張りを対に置く。
+- 完了の条件は、工程がたまたま出す物からではなく、依頼者が求めたものから置く。この物差しはチェーンに限らず、全ての種類の仕事へ当てる。見張り（どの状態を「報告することなし」と数えるか）、委嘱とチェーン（依頼者が何を受け取るか）、報告（読み手が何に動けるか）、状態の表示（責任者が一目で何を掴めるか）、定期ジョブ（その予定が届けるために置かれた成果は何か）である。依頼者の求めが満たされないまま自分の手順を終えた工程は、完了していない。
 - 依頼者が頻度（毎日、1日2回、常時）を指定したら、明示した予定（無人のジョブ、または外部のスケジューラやCIの起動）で動かし、最終成功の時刻を見る見張りを付ける。手動の実行や、誰かの手番が回ってくることに頼らない。手番が来ない日、仕事は0回になる。
 - 依頼者が優先や順序を改めたら、見張りの入力をすぐ差し替える。古い物差しで走る見張りは、新しい決定に反する生産を起こす。
 - 依頼者が指定した頻度を、その要素の実行の場所が実際に出せる頻度と照らす。そこで出せないなら、不足を記録し、出せる実行の場所へ移す（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)）。移せる場所が無い場合は、不足を記録したうえで、依頼者と頻度を相談し直す。
@@ -75,11 +77,13 @@
 - **Item 12 — From practice (a watcher closed at a milestone):** A long multi-part job had a watcher that closed when the first part reached its milestone. The remaining stages then stalled for hours with nothing watching them, and the principal noticed before any member did. Closing conditions are now tied to the whole job, and a watcher that closes early must name its successor in the same run.
 - **Item 12 — From practice (saved but never delivered):** A watcher finished its task, saved its result, and recorded itself complete. The result never reached anyone who had asked for it, and the gap surfaced only later; the principal called it a serious incident. Watcher completion is now defined as delivery, and the destination is written in when the watcher is placed.
 - **Item 13 — From practice (ordinary turns produced three-day gap):** The principal wanted a message channel read at least daily. Reading was assigned to a member's ordinary turns, at most once a day, rather than to a scheduled job. On days the turn never came, nothing was read, and when the principal asked, the last read was three days old. Two scheduled runs a day replaced it, each reporting failure as well as success.
+- **Item 13 — Evidence status (completion condition across kinds of work):** *No standalone incident is cited for applying the requester's ask to watchers, delegations, reports, status displays, and scheduled jobs. The three-day gap records a missed daily read, not this yardstick. Added on design grounds.*
 
 - **項目12・実例（継ぎ目の停滞が責任者の問いまで表に出なかった例）**：連続して作る成果物の次の番号の材料が、ある晩に揃っていた。しかし起案の工程は投入されず、どの列にも載らず、追う仕組みも無かった。その夜、起案担当の枠は別の仕事に使われていた。停滞が表に出たのは、責任者が「報告が途絶えたのはなぜか」と尋ねた時である。その夜のうちにこの継ぎ目へ見張りを置いた。責任者は、全てのチェーンに同じ備えを求めた。
 - **項目12・実例（節目で閉じた見張り）**：長い複数段の仕事の見張りが、前半の節目への到達で閉じた。その後の工程は、何にも見られないまま数時間止まり、職員の誰よりも先に責任者が気付いた。以後、閉じる条件は仕事全体に結び付け、早く閉じる見張りは同じ回のうちに後継を名指しする。
 - **項目12・実例（保存したが届かなかった例）**：ある見張りは仕事を終えて結果を保存し、自分を完了と記録した。結果は、それを求めた誰にも届かず、隙間は後になって表に出た。責任者はこれを重大な事故とした。以後、見張りの完了は届けとし、届け先は見張りを置く時に書き込む。
 - **項目13・実例（通常の手番任せで3日間読まれなかった例）**：責任者は、あるメッセージの経路を最低1日1回読むことを望んでいた。読み取りは定期のジョブにせず、職員の通常の手番で1日1回までとしていた。手番が来ない日は1回も読まれず、責任者が尋ねた時には最終取得が3日前だった。これを1日2回の定期実行に替え、成功した回だけでなく失敗した回も必ず報告させる。
+- **項目13・根拠の状態（仕事の種類をまたぐ完了条件）**：*依頼者の求めを、見張り・委嘱・報告・状態の表示・定期ジョブへ当てることに、引用できる単独の実例は無い。3日間の実例が記録しているのは、毎日の読みが欠けることであり、この物差しではない。設計上の理由で足した。*
 
 ---
 
