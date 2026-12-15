@@ -32,6 +32,7 @@ Apply these rules according to your billing model:
 **In practice.**
 - **Under pace:** On a fixed allowance that resets each period, give that member the next piece of useful queued work, so that paid capacity does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
 - On a fixed allowance, make allocation the routine check's default action, not a point for discussion. At every routine check, for each member whose period resets soon and whose pace ratio is below your under-pace line, take real queued work, heaviest first, and carry it through to dispatch within that same check. "Judgment withheld" is not a reason to dispatch nothing. Use real work only; never invent work to spend the allowance, and stay inside the safety and concurrency limits below.
+- Give each member a standing queue of real work that fits it, so that allocation always has something to hand out. Detect by machine when a queue is running dry and refill it from the backlog before it empties, not after the member has sat idle. When choosing whom to feed first, take the members projected to end the period below your under-pace line ahead of the rest. Stop discretionary dispatch that would give more work to members already over pace. Work already in their queues may still move to another member under the over-pace rebalance below. Bring the allocation material (each member's pace ratio, queue depth, and projected position at the end of the period) to the regular meeting as an input, so that the meeting looks at the same figures the routine check acts on.
 - **Over pace:** Rebalance before the limit hits, by moving work to another member, adjusting intervals, or narrowing scope.
 - Build the trigger for asking for more capacity into the pace watcher itself. When rebalancing, moving work, and narrowing scope still leave a member projected to run out before its period resets, the watcher raises a request for additional capacity to whoever decides on spending, at the moment the projection appears, with the pace ratio and the projected time of exhaustion. Do not wait until the allowance is gone to report it; by then the work has already stopped.
 - Do not hide early-period slack. Withholding judgment until a large share of the period has passed conceals unused capacity in the first half. Set the threshold for flagging a member as under pace low enough to catch it.
@@ -39,12 +40,14 @@ Apply these rules according to your billing model:
 - Find out where the consumption comes from (your own dispatches versus the member's own scheduled activity) before acting on an overage. Until then, treat it as a hypothesis.
 - A push for higher utilization always stays inside safety limits and concurrency caps. Never lift a safety limit to use up the remaining allowance.
 - When many members draw on one shared pool (a common rate limit or allowance), give its use a short, explicit written norm, such as "draw on the shared reserve only in an emergency," and name one member as the duty holder for each shared duty. Prune the pool's rules at the periodic review of the method ([`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)), since outside experiments saw agents add rules faster than they removed them.
+- A ceiling on what one member may hold at once is not a per-member quota. Leave unused room available to the other members. Do not divide the whole pool into reserved shares; a share that sits unused is locked up, and the table adds rules. Do not count a price or a penalty alone as having restrained use; confirm restraint from the trend of total consumption.
 
 **原則**：各職員の使用量を、枠の経過割合に対する使用率の比（ペース比）で見て、過不足を判定する。
 
 **運用**：
 - **余っている職員**：周期ごとにリセットされる定額の枠なら、待っている有益な仕事を次に投入し、払った枠を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
 - 定額の枠では、配分を定例点検の議論の対象ではなく既定の動作にする。定例点検の各回で、リセットが近く、ペース比が余剰の線を下回る職員がいれば、実在の積み残しから重い順に取り、その回のうちに投入まで済ませる。「判定保留」は、何も投入しない理由にならない。使うのは実在の仕事だけである。枠を使うために仕事を作らず、下に述べる安全の上限と同時実行の上限の内側に留める。
+- 職員ごとに、その職員に合う実在の仕事の常備キューを持たせ、配分の時に渡すものが常にある状態にする。キューが尽きかけたことを機械で検知し、職員が手待ちになってからではなく、空になる前に積み残しから補充する。誰に先に渡すかは、期間の終わりに余剰の線を下回る見込みの職員を先に拾う。すでにペースを超えている職員へ、さらに仕事を渡す裁量の投入は止める。そのキューに既にある仕事は、下の超過側の均しに従い、別の職員へ動かしてよい。配分の材料（職員ごとのペース比・キューの残り・期間の終わりの見込み）は定例の会議へ入力として出し、会議が定例点検と同じ数字を見るようにする。
 - **超過している職員**：上限に達する前に、別の職員への振り分け・間隔の調整・範囲の絞り込みで均す。
 - 追加の枠を求める発動の条件を、ペースの見張り自体に組み込む。振り分け・移し替え・範囲の絞り込みを尽くしても、ある職員の枠が期間のリセット前に尽きる見通しが立ったら、見張りはその時点で、支出を決める者へ追加の枠の要否を上げる。ペース比と、尽きる見込みの時刻を添える。尽きてから報告しない。その時には仕事は既に止まっている。
 - 前半の余りを隠さない。期間の大半が過ぎるまで判定を保留すると、前半の余剰が見えなくなる。余剰候補とする閾値は、それを拾える低さに置く。
@@ -52,6 +55,7 @@ Apply these rules according to your billing model:
 - 超過に手を打つ前に、消費の出所（こちらの投入か、その職員自身の定期の動きか）を切り分ける。それまでは見立てとして扱う。
 - 稼働率を上げる方針でも、安全の上限と同時実行の上限の内側で行う。残りの枠を使い切るために、安全の制限を外さない。
 - 多くの職員が1つの共有の枠（共通のレート制限や使用枠）を使う時は、短い明文の規範（例：「共有の予備は緊急時だけ使う」）を置き、共有の役目ごとに当番を1人名指しする。外部の実験ではエージェントは規則を消すより足す方が速かったため、共有の枠の規則は手法の定期の見直し（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)）で刈り込む。
+- 1人の職員が同時に占有できる量の天井は、職員ごとの割り当てではない。使わない分は、他の職員が使ってよい。枠の全量を予約の分け前にしない。使われない分け前は抱え込まれ、表は規則を増やす。料金や罰だけで使用を抑えたとはみなさず、抑えたかどうかは合計の消費の推移で確かめる。
 
 ### 29. Resume after a rate or usage limit ／ レート・使用枠の上限からの再開段取り
 
@@ -78,13 +82,15 @@ Apply these rules according to your billing model:
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
 - **Item 28 — From practice (high withholding threshold hid early slack):** A member had used 8.4% of its budget with 18% of the period elapsed, a pace ratio of 0.47, but the rule withheld any surplus judgment until 30% of the period had passed. The routine check reported no surplus, and the slack went unflagged.
-- **Item 28 — External experimental evidence (shared pool norms & named duty holder):** In outside experiments where many agents exhausted a common pool, non-binding written norms restored results better than splitting the pool into per-agent quotas; only naming a duty holder reliably produced exactly one member taking the duty; and shifting money or mutual penalties between agents worked poorly. The same experiments saw agents add rules faster than they removed them.
+- **Item 28 — External experimental evidence (shared pool norms & named duty holder):** In outside experiments where many agents exhausted a common pool, non-binding written norms restored results better than splitting the pool into per-agent quotas; only naming a duty holder reliably produced exactly one member taking the duty; and shifting money or mutual penalties between agents worked poorly. The same experiments saw agents add rules faster than they removed them. The quotas in that comparison are reserved shares of the whole pool. They are not the per-member ceiling in the bullet above.
 - **Item 28 — Evidence status (escalation trigger):** *Adopted on design grounds at the principal's request; no live firing of the trigger has been recorded yet.*
+- **Item 28 — Evidence status (standing queues and who is fed first):** *No standalone `From practice` incident is cited. The withholding-threshold incident and the shared-pool experiments do not record this queue. Added on design grounds so that the allocation rule has work to hand out.*
 - **Item 29 — From practice (short window cleared within the same morning):** The daily meeting's written procedure said that if the drafting member's short usage window was exhausted, the meeting would move to the next day's run. The principal rejected this: the meeting is held every day, and when the window is exhausted it waits for the reset and finishes the same morning. A short window clears within the meeting's cycle, so a one-time wake-up after the reset is the right handling.
 
 - **項目28・実例（30%経過まで判定を保留したため前半の余剰を見過ごした例）**：ある職員は、期間の経過18%に対して枠の8.4%しか使っておらず、ペース比は0.47だった。しかし、期間の30%が過ぎるまでは余りを判定しない決めだったため、定例点検は「余剰なし」と報告し、余りは見過ごされた。
-- **項目28・外部実験の裏付け（共有枠の明文規範と当番の名指し）**：多数のエージェントが共通の枠を使い切る外部の実験では、強制しない明文の規範は枠を個々の割り当てに分けるより成績を戻した。担当をちょうど1人に揃えたのは当番の名指しだけだった。金銭や相互の制裁の移し替えは効きが弱かった。同じ実験で、エージェントは規則を消すより足す方が速かった。
+- **項目28・外部実験の裏付け（共有枠の明文規範と当番の名指し）**：多数のエージェントが共通の枠を使い切る外部の実験では、強制しない明文の規範は枠を個々の割り当てに分けるより成績を戻した。担当をちょうど1人に揃えたのは当番の名指しだけだった。金銭や相互の制裁の移し替えは効きが弱かった。同じ実験で、エージェントは規則を消すより足す方が速かった。この実験の割り当ては、枠の全量を分けた予約である。上の箇条の、職員ごとの天井とは別である。
 - **項目28・根拠の状態（具申の発動条件）**：*責任者の求めに基づき設計上の理由で採った。発動の実地記録はまだ無い。*
+- **項目28・根拠の状態（常備キューと、先に渡す相手）**：*引用できる単独の実例記録は無い。判定保留の閾値の実例と、共有枠の実験は、このキューを記録していない。配分の時に渡す仕事があるようにするため、設計上の理由で足した。*
 - **項目29・実例（短い使用枠の枯渇を翌日送りにする手順が退けられた例）**：毎日の会議の手順書には、起案担当の短い使用枠が尽きていたら翌日の回へ回す、と書いてあった。責任者はこれを退けた。会議は毎日開き、枠が尽きている時はリセットを待って、その朝のうちに仕上げる。短い枠は会議の周期の内側で戻るので、リセット直後に単発で起こし直すのが正しい扱いである。
 
 ---
