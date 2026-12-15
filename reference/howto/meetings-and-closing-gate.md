@@ -28,6 +28,8 @@
 - Every deferral records which reason applies and the meeting (or date) at which the item will be decided.
 - A deferral with no reason or no due point counts as newly created backlog.
 - Before setting any due point, first write when the work would finish if started now at full effort. A due point later than that needs one of the positive reasons above, stated in one line. Where items are registered in a ledger, registration refuses a due point later than the full-effort estimate when no reason is given. An estimate of how long the work takes is never itself permission to defer it, and a list of staged deadlines is no substitute for starting.
+- If the team uses a motto or theme for its meetings, do not fix one for good. Decide at each meeting whether to have one at all, and which, and check it for staleness like any other rule.
+- Where the team keeps its own charter (a norms document binding its members), have it gather principles already decided rather than invent new ones, give it explicit procedures for enacting, amending, and retiring a norm, and state in it that no norm can override a decision of the principal or of any other higher authority. A charter without an amendment procedure goes stale; a charter that can override the principal moves authority without anyone deciding to move it.
 
 **原則**：議題は、それが出た回で決める。「次回もう一度議論する」は持ち越しの理由にならない。AI同士の議論は時間を置いても深まらず、持ち越しても同じ結論に遅れて着くだけである。責任者が会議に加わり、考える時間を要する場合は、下の「責任者にしかできない判断」の理由に当たる。決める回を記録して扱い、期限の無い先送りにはしない。
 
@@ -36,6 +38,8 @@
 - 持ち越しには、どの理由に当たるかと、決める回（または日付）を記録する。
 - 理由か決める回を欠いた持ち越しは、積み残しの新規発生として扱う。
 - 期限を置く前に、今すぐ全力で着手したらいつ終わるかを先に書く。それより後の期限には、上の積極的な理由のどれかを1行で付ける。台帳に登録する環境では、理由の無いまま全力の見込みより後の期限を付けた登録を拒否する。所要の見込みは、それ自体が後ろ倒しの許可にはならない。段階ごとの締切を並べることは、着手の代わりにならない。
+- 会議に標語や題目を置く場合も、固定しない。置くかどうかを含めて会議ごとに選び、他の決めと同じく陳腐化を点検する。
+- チームが自前の規範文書（職員を拘束する根本の決め）を持つ場合は、新しい決めを作り出すのではなく、すでに決まった原則を束ねる形にする。規範の制定・改正・失効の手続を明記し、どの規範も責任者その他の上位の決定を上書きできないことを書いておく。改正の手続の無い規範文書は陳腐化する。責任者を上書きできる規範文書は、誰も決めないまま権限を移してしまう。
 
 ### 6. Carry-overs from routine checks are settled at the nearest meeting ／ 定例点検からの持ち越しは直近の会議で結論をつける
 
@@ -136,12 +140,14 @@
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
 - **Item 5 — From practice (team's own preparation used to defer repeatedly):** Items kept rolling from meeting to meeting with reasons such as "no draft yet," "premise not yet confirmed," or "material not ready," each of them preparation the team itself owed. The principal observed that work which would have moved if the team had simply done it was still undecided after the meetings, and ruled that preparation the team owns is never a reason to defer; any deferral must name its positive reason.
+- **Item 5 — Evidence status (motto and charter):** *No standalone incident is cited for rotating a meeting motto, or for a charter's amendment procedure and its inability to override the principal. The deferral incident does not record them. Added on design grounds.*
 - **Item 6 — From practice (stale snapshot passed from check to check all night):** An hourly drift check flagged the same stale snapshot from one evening into the next morning. Each routine check reported it again as "material for the retrospective" and passed it along. None of them could settle it, and none put it on a meeting agenda. It was closed only when the next morning's meeting took it up. Carry-overs from routine checks now go onto the next meeting's agenda at the check where they arise.
 - **Item 8 — From practice (tool "success" hid missing ingestion):** A tool reported "success" for loading material into a shared store, and the item was recorded as done. When the store itself was later queried, part of the material was not there: the tool had accepted the input, but the store had not taken it in. Generation and ingestion are now measured separately, and loading is closed only once the store returns the content.
 - **Item 10 — From practice (postponement without a shelf entry stayed stopped for hours):** A daily meeting was postponed because the previous one had not yet passed its closing gate, and its scheduled run was switched off. The stop was not put on the stop shelf (the registry of stopped items defined in item 14), and nothing watched for the condition to resume. The meeting stayed stopped for many hours after the previous one had closed, until the principal noticed and asked for it to start. A postponement is now registered as a stop, with "previous meeting has passed its gate" as a resume condition a machine can judge, and a watcher on it (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)).
 - **Item 25 — From practice (a backlog reported as a count could not be disposed of):** A meeting reported a large number of unapplied decisions, but most of them had no numbered line of their own; they were scattered across the indexes of several earlier meetings, so none could be taken up one at a time. The count had also been taken only from the folder of meeting records, so decisions already carried out elsewhere were counted as unapplied, and the team came close to asking about them again. A numbered ledger and a machine check for prior application now come before any disposal. (The rest of item 25 was adopted on design grounds as the structured backing for item 8's closing gate.)
 
 - **項目5・実例（チーム自身の準備不足を理由に先送りが続いた例）**：議題が「文案が無い」「前提の確認がまだ」「材料が揃っていない」といった理由で、会議から会議へ持ち越され続けた。どれもチーム自身が負う準備である。責任者は、言い訳せずにやれば進んだはずのことが会議を越えても決まっていないと述べ、チーム自身の工程である準備は持ち越しの理由にならないと決めた。持ち越す時は、どの積極的な理由に当たるかを明記する。
+- **項目5・根拠の状態（標語と規範文書）**：*会議の標語を固定しないこと、規範文書の改正手続、責任者の決定を上書きできないことに、引用できる単独の実例は無い。持ち越しの実例は、それらを記録していない。設計上の理由で足した。*
 - **項目6・実例（同じずれが点検から点検へ一晩中転がった例）**：毎時のずれの点検が、ある晩から翌朝まで、同じ「古い写し」を検出し続けた。定例点検は各回とも「反省会の材料」として再び報告して次へ回すだけで、どの回も決めきれず、会議の議題にも載せなかった。閉じたのは翌朝の会議で取り上げた時である。以後、定例点検からの持ち越しは、生じた回に次の会議の議題へ載せる。
 - **項目8・実例（道具の「成功」表示の裏で取り込みが漏れていた例）**：共有の置き場へ資料を入れる道具が「成功」を返し、その件は済みとして記録された。後で置き場そのものを照会すると、資料の一部が無かった。道具は入力を受け付けていたが、置き場には取り込まれていなかった。以後、生成と取り込みを別々に測り、置き場から中身が返ることを確かめて初めて閉じる。
 - **項目10・実例（延期を停止の棚へ載せず何時間も止まった例）**：前回が閉会ゲートを満たしていなかったため、毎日の会議を延期し、その定時の起動を切った。止めたことは停止の棚（項目14で定める停止項目の登録台帳）に登録されず、再開の条件を見る見張りも無かった。前回が閉じた後も会議は何時間も止まったままで、責任者が気付いて起動を求めるまで動かなかった。以後、延期は停止として登録し、「前回が閉会ゲートを満たした」を機械で判定できる再開条件とし、見張りを付ける（14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)）。
