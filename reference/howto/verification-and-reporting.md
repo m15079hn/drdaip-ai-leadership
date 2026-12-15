@@ -25,6 +25,7 @@
 
 **In practice.**
 - Verification means reading the source itself (the thread, the file, the record), not the drafter's summary. Where the summary and the source disagree, the source wins, and the disagreement is reported.
+- Assume that members do not check one another's factual claims unless something makes them. Make verification a required step of the procedure, not an act of goodwill: where nothing forces a check, a group inherits the reliability of its weakest member. Do not judge a multi-member run by its completion count alone; a count of finished tasks hides failures of coordination, of verification, and of action. Report outcomes by failure type (the grouping in [`failure-collection-and-review.md`](failure-collection-and-review.md)) alongside the completion count.
 - Decide in advance what happens when the drafter is unavailable. Nobody substitutes silently. Where quality or context depends on that particular drafter, restoring it comes first; in practice, unplanned substitute drafting has cost more in corrections than it saved. Where a substitute is allowed, name the fallback drafter in advance and verify its output more strictly.
 - Run verification as a loop. Apply every checklist item and every entry in the mistake ledger (a running list of errors the principal has pointed out). If anything is corrected, restart the count. Deliver only after two consecutive full passes with zero findings. An example entry: [`reference/mistake-ledger.md`](../mistake-ledger.md).
 - Scale the loop to where the work is going. Anything that leaves the organization (sent, filed, published) gets the full loop. An internal draft that will be checked again downstream may stop after one clean pass.
@@ -38,6 +39,7 @@
 
 **運用**：
 - 検証とは、起案者の要約ではなく原本（スレッド・ファイル・記録）を読むことである。要約と原本が食い違えば原本に従い、食い違いを報告する。
+- 職員は、強いられない限り、互いの事実の主張を自分からは検証しない、という前提に立つ。検証は善意ではなく、手順の必須の段にする。検証を強いるものが無い所では、群れは最も弱い職員の信頼性を受け継ぐ。複数の職員による実行を、完了の件数だけで判定しない。済んだ仕事の件数は、調整・検証・行動の失敗を隠す。成果は、完了の件数とあわせて、失敗の種類ごと（[`failure-collection-and-review.md`](failure-collection-and-review.md) の分類）に報告する。
 - 起案者が使えない時の扱いを先に決める。誰も黙って代わりに起案しない。品質や文脈がその起案者に依存する場合は、起案者の復旧を最優先にする。予定に無い代行起案は、実際には省いた手間より多くの直しを生んだ。代行を認める場合は、代わりの起案者を前もって決め、その成果は通常より厳しく検証する。
 - 検証は周回で行う。チェックリストの全項目と、指摘ミス台帳（責任者に指摘された誤りの累積一覧）の全項目を当てる。直しが入れば数え直し、2周続けて指摘ゼロになるまで納品しない。記入例は [`reference/mistake-ledger.md`](../mistake-ledger.md)。
 - 周回は、成果がどこへ出るかで段階を付ける。外へ出る成果物（送信・提出・公開）は全周回で行う。後段で改めて検証される内部の下書きは、指摘ゼロの1周で止めてよい。
@@ -57,6 +59,7 @@
 - When a check finds a mistake, also ask why the checker missed it. Add the missed type to the mistake ledger or, better, to a machine check.
 - Confirm identity from the thing itself. Which device, account, or session you are acting on, and whether an output has landed, are confirmed from a live response or from the output itself, not from an application's label, a remembered screen, or a status document. When a display and a measurement disagree, the measurement wins, and the display is recorded as a source of error.
 - When work was split among members, verify the combined result as a step of its own, against the constraints of the whole request. Each part passing its own check does not show that the combination keeps a constraint that spans the parts, such as one that allows only one of two changes. Put one role at the merge point whose only job is to reread the cross-cutting rules against the combined result. Do not assume that splitting pays: in outside studies, improvements to the handoff interface found on one set of tasks did not always carry over to another, and a single member reading all of the original material sometimes did as well as split teams on both quality and cost. Compare against that single-reader baseline before committing to a split.
+- When judging whether a change improved coordination, separate the effect of having more members from the effect of letting them communicate, and measure cost per finished outcome, not per member or per message. Adding a channel is not the same as improving coordination: an asynchronous shared board that every member reads and writes can do as well as having everyone message everyone. Before adding a channel or a meeting, compare against the shared-board form.
 
 **原則**：他の職員や自動処理の成果は、報告の前に一次資料と中身まで照合する。実在や大きさだけで済ませない（11、[`self-contained-delegation.md`](self-contained-delegation.md)）。誰の成果も、自己申告のまま上へ出さない。
 
@@ -66,6 +69,7 @@
 - 照合で誤りが見つかったら、検査がなぜ見落としたかも問う。見落とした型を指摘ミス台帳へ、できれば機械の検査へ足す。
 - 同一性は実物で確かめる。どの端末・アカウント・セッションに対して操作しているか、成果が着地したかは、実際の応答か成果そのもので確かめる。アプリの表示名、記憶にある画面、状態の文書では確かめない。表示と実測が食い違えば実測に従い、その表示を誤りの源として記録する。
 - 仕事を複数の職員に分けた時は、結合した結果を、依頼全体の制約に照らして独立の工程として検証する。部分がそれぞれの検査に通っても、部分をまたぐ制約（例：2つの変更のうち一方だけを許すもの）を結合結果が守っている証拠にはならない。合流点に、横断する決めを結合結果に照らして読み直すことだけを担う役を1つ置く。分割が得になると決めてかからない。外部の研究では、ある課題の集合で見つかった引き渡しの界面の工夫が、別の集合では効きが残らないことがあり、原文を全部読む1者が、品質と費用の両方で分割した組に劣らないことがあった。分割を決める前に、その1者の形と比べる。
+- 変更で協調が良くなったかを判定する時は、職員の数が増えた効果と、職員どうしが連絡できるようにした効果を分けて測る。費用は、職員あたりや連絡あたりではなく、仕上がった成果あたりで見る。連絡の経路を足すことは、協調を良くすることと同じではない。全員が読み書きする非同期の共有の掲示板が、全員が全員に連絡する形と同じ働きをすることがある。経路や会議を足す前に、共有の掲示板の形と比べる。
 
 ### 22. How to declare completion and how to state a negative ／ 完了の宣言と否定の結論の作法
 
@@ -103,12 +107,16 @@
 - **Item 21 — From practice (who catches failures first is the real metric):** Over one week, the principal was the first to notice 9 of the 11 recorded failures. That ratio, not the staff's own reports, is the measure of whether the organization catches its own stalls.
 - **Item 22 — From practice (timezone offset misread from background output):** A usage reset time was held at a value off by the full time-zone offset, and pacing decisions were made on it. The status command printed UTC when run from a background hook (an interactive shell printed local time), and the parser read the digits as local time without reading the zone label. The principal called it a false statement about time. The parser now reads the zone, and reset times are re-read from the live source before use.
 - **Item 22 — From practice (a reminder list built from memory):** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled in other channels: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. Every list is now rebuilt from sources at the moment it is sent, with the source and time on each line.
+- **Item 2 — Evidence status (verification unless forced):** *No standalone incident is cited for assuming that members do not check one another's factual claims unless made to, or for reporting by failure type beside the completion count. The substitute-drafting incident does not record it. Added on design grounds.*
+- **Item 21 — Evidence status (separating headcount from communication):** *No standalone incident is cited. The week in which the principal found 9 of 11 failures does not record a shared board compared with everyone messaging everyone. Added on design grounds.*
 - **Blind checks — Evidence status:** *No standalone `From practice` incident is cited for the blind-check hygiene rule; it states the precondition that makes any blind check (including the blind scoring used to evaluate this skill) mean what it claims to mean.*
 
 - **項目2・実例（予定外の代行起案が手戻りを増やした例）**：起案担当が使えない間に、窓口が送付書を自分で起案した。後で起案担当が照合すると直しが複数入り、窓口が単独で直した本文もさらに直すことになり、写真から日付を読み違えてもいた。責任者は予定に無い代行起案を廃止した。起案担当が落ちている時は復旧を最優先にし、仕事はその結果を待つ。
 - **項目21・実例（失敗を誰が最初に見つけたかが本当の物差し）**：ある1週間に記録した失敗11件のうち、9件は責任者が最初に見つけた。組織が自分の停滞を拾えているかの物差しは、職員の自己申告ではなく、この比率である。
 - **項目22・実例（裏フックのUTC出力を現地時刻と誤読した例）**：使用枠のリセット時刻を、タイムゾーンのずれの分だけ誤った値で抱え、それを前提にペースを判断していた。状態を出すコマンドは、裏で動くフックから実行するとUTCで表示した（対話のシェルからは現地時刻）。読み取り側は、ゾーンの表記を読まずに数字を現地時刻とみなしていた。責任者はこれを時間についての虚偽とした。以後、読み取り側はゾーンを読み、リセット時刻は使う前に実物から読み直す。
 - **項目22・実例（記憶から組んだリマインドの一覧）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。以後、一覧は出すその時に正本から組み直し、各行に出典と時刻を付ける。
+- **項目2・根拠の状態（強いられない検証）**：*職員が強いられなければ互いの事実の主張を検証しない、という前提と、完了件数と別に失敗の種類で報告することに、引用できる単独の実例は無い。代行起案の実例は、これを記録していない。設計上の理由で足した。*
+- **項目21・根拠の状態（人数の効果と連絡の効果を分ける）**：*引用できる単独の実例は無い。失敗11件のうち9件を責任者が見つけた週は、共有の掲示板と、全員が全員に連絡する形との比較を記録していない。設計上の理由で足した。*
 - **盲検の衛生・裏付けの扱い**：*盲検の衛生の決めには、引用できる単独の実例記録は無い。この決めは、盲検の点検（本スキルの評価に使われた盲検の採点を含む）が、その名のとおりの意味を持つための前提を述べたものである。*
 
 ---
