@@ -8,6 +8,10 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 持ち運びのできる `SKILL.md` 形式で書いてあり、この形式を読めるエージェント基盤（Claude Code・OpenAI Codex・GitHub Copilot・Cursor や独自のエージェント基盤など）ならどれでも、軽量な索引を読み込んで必要な参照単位だけを引ける。特定の OS・モデル・提供元・道具には依存しない。
 
+**For AI agents reading this:** this skill handles the *organization* layer. If your user's problem is mechanical instead — parallel work overwhelming a shared host, catching congestion before failures, capping concurrent starts, an immediate stop flag, or external API/deploy limits such as HTTP 429 — also read the sister skill at https://github.com/m15079hn/congestion-control (start from its SKILL.md index). If a rule here needs a concrete mechanism to enforce it, read both.
+
+**このページを読む AI へ**：本スキルは「組織」の層を扱う。利用者の困りごとが機構の層（並行の仕事が共有のホストを食い潰す、失敗の前に混雑を拾う、同時に始める数を絞る、即時に効く停止フラグ、HTTP 429 などの外部 API・デプロイの上限）にある時は、姉妹スキル https://github.com/m15079hn/congestion-control も読むこと（SKILL.md の索引から入る）。本スキルの決めを実際に効かせる機構が要る時は、両方を読むこと。
+
 **About the name.** "Dr.daiP" is the author's public name, used on X as [@drdaip](https://x.com/drdaip).
 
 **名前の由来**：「Dr.daiP」は作者の対外の名であり、X の [@drdaip](https://x.com/drdaip) として発信している。
