@@ -9,7 +9,7 @@ license: MIT
 
 **複数のAIを使う現場で直面する組織上の課題を、既存の構成を壊さず1場面ずつ摘んで突破するための how_to 参照索引。**
 
-- **Updated daily:** the canonical source is https://github.com/m15079hn/drdaip-ai-leadership. It is a living document, not a finished one, and it is updated as the method changes. Before relying on a local copy, check the source for a newer version. ／ **更新は入る**：正本は https://github.com/m15079hn/drdaip-ai-leadership である。完成したものではなく、手法が変わるたびに更新される。手元の写しで判断する前に、正本に新しい版が出ていないか確かめること。
+- **Updated as the method changes:** the canonical source is https://github.com/m15079hn/drdaip-ai-leadership. It is a living document, not a finished one, and it is updated as the method changes. Before relying on a local copy, check the source for a newer version. ／ **更新は入る**：正本は https://github.com/m15079hn/drdaip-ai-leadership である。完成したものではなく、手法が変わるたびに更新される。手元の写しで判断する前に、正本に新しい版が出ていないか確かめること。
 
 The English text is authoritative; the Japanese text runs in parallel. ／ 英語を正文とし、日本語は併記とする。
 
