@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Use the five fixed headings (material location, settled decisions/intent, constraints, output format, verification criteria) on your next single delegation, and judge landing by content (completion marker plus no error text) rather than file existence.
+2. **How to check it worked:** Confirm the receiving agent finishes without asking back for missing constraints, and that an empty or error-only file cannot pass as "landed."
+3. **Skip for now:** Automated heading linters, append-only hash-chained journals, and post-dispatch route comparators can be wired in once the five headings are in use.
+
+1. **今日入れる1手**：次の委嘱1件だけ必須5見出し（材料の所在・確定した決定と意図・制約・出力形式・検証基準）で書き、戻りの着地はファイル有無ではなく中身（完了の印とエラー文なし）で判定する。
+2. **確かめる印**：受け手が前提漏れで迷わずに仕上げ、空ファイルやエラー文だけの出力が「着地済み」と誤認されないことをその1件で確かめる。
+3. **今日まだ要らないもの**：投入入口の機械見出し検査、ハッシュ連鎖の追記記録簿、投入直後の経路自動照合は5見出しが回ってからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 ### 24. Self-contained instructions: an eleven-item template ／ 前提を落とさない完結した指示（雛形11項目）
@@ -30,7 +42,7 @@
 7. **Verification criteria and the completion condition.** The objective checks that define a finished result, so that the receiver and the verifier apply the same yardstick.
 8. **What to do when unsure.** When to stop, what the receiver may decide alone, and what to ask back about.
 9. **Re-read before sending.** Have the receiver check its output once more against the material and the constraints before returning it.
-10. **Execution environment.** Assume only the tools and routes the receiver can actually use.
+10. **Execution environment.** Assume only the tools and routes the receiver can actually use. If the work depends on a particular model family or bucket (item 28 in [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)), name it; otherwise this may be left out.
 11. **Expiry of premises.** How to re-check premises, and what to do on finding one stale: stop and report.
 
 **In practice.**
@@ -61,7 +73,7 @@
 7. **検証の基準と完了条件**：受け手と検証者が同じ物差しで判定できるよう、完了とみなす客観的な条件を書く。
 8. **迷った時の扱い**：止まる条件、自分で決めてよい範囲、聞き返してほしい範囲。
 9. **送る前の読み直し**：受け手に、成果を返す前に材料と制約へもう一度照らすよう求める。
-10. **実行環境の制約**：受け手が実際に使える道具と経路だけを前提にする。
+10. **実行環境の制約**：受け手が実際に使える道具と経路だけを前提にする。仕事が特定のモデル系やバケット（[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md) の28）に依存する場合は、それを名指す。依存しない場合は省いてよい。
 11. **前提の失効への備え**：前提の再確認の手順と、失効に気付いたら止まって報告する扱い。
 
 **運用**：
@@ -89,13 +101,18 @@
 - At dispatch, register: the work key, the owner, the requester, the expected output (where it lands and in what form), a start deadline, and how landing will be checked.
 - Make the expected landing a required field at the point of entry: where the result will land, the completion marker that shows it is whole, and the time by which it should land. A delegation missing any of the three is not dispatched. Landing is not delivery. Set a short limit from landing to delivery to the requester. Once that limit passes, send a one-line relay saying where the result is and what remains. Once a second, longer limit passes, count the delegation on the failure list (item 9, [`failure-collection-and-review.md`](failure-collection-and-review.md); or your own error log if you do not keep a separate failure list). Place follow-up checks and completion checks by working back from an expected completion time taken from the record of similar work, not at a round interval chosen in advance. A check placed far later than the work should take is a stall under another name. When the estimate proves wrong, reset the check at once.
 - When work is split among several members, choose the execution strategy before starting it, not while it runs: who runs what, in what order or in parallel, and where the review gates sit. Keep one append-only journal of the run, written only by the controlling member, with each entry carrying a hash of the one before so that any edit or gap shows. Record in it every launch, dispatch, typed review gate (a structured review checkpoint with defined pass/fail criteria), machine check, escalation, and decision.
+- Having logs is not the same as being able to say who acted. At every handoff, record three things in the ledger or journal: who asked (the requesting member or the principal), which individual member actually ran the work (not a shared account, a role name, or an engine name that several members use), and the decisive step: the action that settled the outcome. Where several members act under one account or one name, give each its own identifier for this record. Without these three, a failure can be traced to the run but not to the handoff or the member, and the fix lands in the wrong place.
 - Do not judge a run only by its final output. Keep the run as a trace of messages and actions, and give each stage a contract: what it must receive, what it must hand on, and what it must not do. When something goes wrong, find the first stage whose contract was violated and replay the run from there; the last visible error is often far downstream of its cause. At each boundary between members, make the decision to allow, rewrite, or refuse a message or action part of the run itself, not a note in the instructions. A rewrite is recorded together with the original, and it never widens the authority the stage was given (item 4, [`role-and-boundary.md`](role-and-boundary.md)). A rewrite may narrow, drop, or reformat. It may not replace an unsettled meaning with a guessed one. Where the meaning is still unsettled, ask back and wait (the receiving-side rule in item 24 of this file).
+- When work is delegated through more than one level, each stage's output can look reasonable on its own while the whole drifts away from what was originally asked. Do not check each stage only against the stage that handed it the work. Carry the original request (in the requester's own words) and the evidence behind each stage's judgment along every handoff, and at each stage compare the output with the original request as well as with the immediate instruction. Where the run is kept as a trace, record on each handoff what meaning was passed on and on what evidence the stage judged its work done, so that a drift can be located at the handoff where it began.
 - Before dispatching a delegation, starting heavy work directly, or starting an outside search, record two fields: the default owner for this kind of work, and the reason for departing from it (or "default"). Where dispatch goes through a launcher, the launcher refuses to start when either field is empty. The record shows how often work stays with a member it does not belong to, such as the front desk.
 - Judge landing by content, not by existence. For text and document outputs, three checks: the completion marker (an agreed closing line or tag showing the output was not cut off) is present, no known error text appears, and the opening is in the expected shape. For structured data or code, check schema validity, the state of the target, or test results instead. A file that exists, or has a plausible size, proves nothing. Empty output and error output are not results.
 - Right after dispatch, compare by machine the route the delegation was sent on (which member or engine, which account, which device or network exit) with the route that actually ran and the place its output actually landed. If they differ, stop the run at once and redo it on the intended route; do not keep a result produced on the wrong route because it looks fine. Where a route must never be used for a given kind of work, build the refusal into the entry point so that the wrong route cannot start at all, rather than relying on the comparison to catch it afterwards.
 - A remedy accepted in a meeting ("adopted in principle," "handed to another line") counts as delegated only once it is registered with an owner, a start deadline, and a means of checking. If it is not registered, it is new backlog.
 - A delegation that has been stopped gets a watcher that checks its resume condition. Automatic resumption, through to delivery of the result, belongs to the same unit of work.
-- Do not read fewer reported failures as less need for direction. Outside field data on delegated software work found fewer reported failures than in comparable solo work, but no fewer course corrections by the human. Count the principal's corrections separately from failure reports. Likewise, do not assume that a handoff note or cross-session memory improves the next session; the same data found no lift from such notes. Check that the next session actually used the note and did better before relying on it.
+- Do not read fewer reported failures as less need for direction. Fewer failure reports can coexist with no fewer course corrections by the human; an outside report of field data on delegated software work described fewer reported failures than in comparable solo work with no fewer human course corrections (source not identified; see the evidence status below). Count the principal's corrections separately from failure reports. Likewise, do not assume that a handoff note or cross-session memory improves the next session; the same unidentified report reported no lift from such notes. Check that the next session actually used the note and did better before relying on it.
+- Make the ledger entry a required field at the entry points the team already uses, rather than adding a new checkpoint: the completion report, the delegation, and the handover. Each of these carries the ID of the ledger item it concerns, and an entry without an ID is refused at the entry point. Work that is not on the ledger cannot be reported, closed, or handed over, so writing to the ledger stops being optional.
+- Write to the ledger when an item's state changes, not by re-scanning everything on a timer. Each item carries the time by which its next update is expected. Items waiting on an outside party or on the principal record that wait explicitly (in their state, or in the condition/`fields` column when using a fixed status vocabulary) and carry the date on which they will be checked again. The periodic check then only compares these times with the clock and fires on overdue items; it does not re-read the whole ledger.
+- When someone needs their own list (for example, the principal's remaining actions), produce it as a filtered view of the same ledger by owner. Do not start a second ledger; two ledgers drift apart.
 
 **原則**：全ての委嘱は、完了を拾う仕組み（見張り・期限・着地の確認）と対で置く。委嘱した側の追跡の責任は、結果が依頼者へ届くまで消えない。
 
@@ -103,13 +120,18 @@
 - 投入の時に、作業キー・担い手・依頼者・期待する成果（着地先と形）・開始の期限・着地の確かめ方を登録する。
 - 入口で「期待する着地」を必須の欄にする。欄の中身は、成果の着地先、成果が欠けずに揃ったことを示す完了の印、着地すべき時刻の3つである。どれかが欠けた委嘱は投入しない。着地は届けではない。着地から依頼者への届けまでに短い期限を置く。期限を過ぎたら、成果の所在と残りを1行で中継する。さらに長い2つ目の期限を過ぎたら、失敗の一覧（9、[`failure-collection-and-review.md`](failure-collection-and-review.md)。別の一覧を持たない場合は自環境のエラー記録）に数える。後追いの見張りと完了の確認は、切りのよい間隔を先に決めて置かない。同種の作業の実績から完了の見込みを先に出し、そこから逆算して置く。作業に要るはずの時間よりずっと後に置いた確認は、名を変えた停滞である。見込みが外れたら、すぐに張り直す。
 - 仕事を複数の職員に分ける時は、走らせてからではなく、始める前に実行の戦略を選ぶ。誰が何を、どの順か並行か、検討の関門をどこに置くか、である。実行ごとに、追記だけを許す記録簿を1つ持つ。書くのは取りまとめ役の職員だけとし、各行に直前の行のハッシュを持たせて、書き換えや欠落が見えるようにする。起動・発送・型を決めた検討の関門（合否条件を定めた確認関門）・機械の検査・上申・決定を、全てこの記録簿に残す。
+- 記録があることと、誰が動いたかを言えることは別である。全ての引き渡しで、台帳か記録簿に3つを残す。誰が頼んだか（依頼した職員か責任者）、実際に仕事を走らせたのはどの個体か（共有のアカウント・役割名・複数の職員が使うエンジン名ではなく、個体そのもの）、決定的な一歩（結果を決めた行為）である。複数の職員が1つのアカウントや1つの名前で動く場合は、この記録のために個体ごとの識別子を持たせる。この3つが無いと、失敗を実行までは辿れても、引き渡しや個体までは辿れず、直しが違う所に当たる。
 - 実行を最終の出力だけで判定しない。実行は、連絡と行動の記録（トレース）として残し、各段に契約を置く。何を受け取るべきか、何を引き渡すべきか、何をしてはならないか、である。何かがおかしくなったら、契約に最初に違反した段を特定し、そこから実行を再生する。目に見える最後の誤りは、原因からずっと下流にあることが多い。職員の間の各境界には、連絡や行動を許可・書き換え・拒否する判定を、指示文の注記ではなく、実行そのものの要素として置く。書き換えは元の形とあわせて記録し、その段に与えた権限を決して広げない（4、[`role-and-boundary.md`](role-and-boundary.md)）。書き換えがしてよいのは、狭めること、落とすこと、形を整えることである。定まっていない意味を、推測で別の意味に置き換えてはならない。意味が定まっていない時は、聞き返して待つ（本ファイルの項目24、受け手の側の決め）。
+- 仕事が2段以上の委嘱を経る時は、各段の出力がその場では妥当に見えても、全体が元の依頼から離れていくことがある。各段を、仕事を渡した直前の段とだけ照らして確かめない。元の依頼（依頼者自身の言葉）と、各段の判定の根拠を、全ての引き渡しに沿って運ぶ。各段で、出力を直前の指示とだけでなく、元の依頼とも照らす。実行をトレースとして残す場合は、各引き渡しに、渡した意味と、その段が仕事を済んだと判定した根拠を記録し、ずれが始まった引き渡しを特定できるようにする。
 - 委嘱の投入、重い作業の直接の着手、外部調査の着手の前に、2つの欄を記録する。この種の仕事の既定の担当と、そこから外した理由（既定どおりならその旨）である。投入が起動役を通る環境では、どちらかが空なら起動役が開始を拒否する。この記録で、窓口のように本来の担当でない職員が仕事を抱えた頻度が見える。
 - 着地は存在ではなく中身で判定する。文章や文書の出力では、完了の印（出力が途中で切れていないことを示す、取り決めた末尾の行や印）がある、既知のエラー文が無い、冒頭が期待する形である、の3点で見る。構造化したデータやコードでは、代わりにスキーマの検証、反映先の状態、テストの結果で見る。ファイルがある、それらしい大きさがある、は証拠にならない。無出力もエラー出力も成果ではない。
 - 投入の直後に、委嘱を送った経路（どの職員・エンジン、どのアカウント、どの端末・ネットワークの出口）と、実際に走った経路・成果が実際に着地した場所を、機械で照合する。食い違えば直ちに止め、意図した経路でやり直す。誤った経路で出た成果を、見た目に問題が無いからといって残さない。ある種の仕事に決して使ってはならない経路があるなら、事後の照合に頼らず、入口に拒否を組み込み、誤った経路ではそもそも始まらない構造にする。
 - 会議で受け入れた対処（「方向として採用」「別の系統へ回す」）は、担い手・開始の期限・確かめ方を登録して初めて委嘱したことになる。登録が無ければ積み残しの新規発生である。
 - 止めた委嘱には、再開条件を見る見張りを付ける。自動で再開し、結果を届けるまでを一組とする。
-- 失敗の報告が減ったことを、方向づけが要らなくなったことと読まない。委譲したソフトウェア作業の外部の現場データでは、同じ条件の単独作業より失敗の報告は少なかったが、人が軌道を直す回数は減らなかった。責任者の訂正は、失敗の報告とは別に数える。同様に、引き継ぎのメモやセッションをまたぐ記憶が次のセッションを良くすると決めてかからない。同じデータでは、そうしたメモによる向上は見られなかった。頼る前に、次のセッションが実際にメモを使い、成績が上がったかを確かめる。
+- 失敗の報告が減ったことを、方向づけが要らなくなったことと読まない。失敗の報告が少ないことと、人が軌道を直す回数が減らないことは両立しうる。委譲したソフトウェア作業の現場データについての外部の報告では、同じ条件の単独作業より失敗の報告は少なかったが人が軌道を直す回数は減らなかったとされる（出典は特定できていない。下の根拠の状態を参照）。責任者の訂正は、失敗の報告とは別に数える。同様に、引き継ぎのメモやセッションをまたぐ記憶が次のセッションを良くすると決めてかからない。同じ報告では、そうしたメモによる向上も見られなかったとされる。頼る前に、次のセッションが実際にメモを使い、成績が上がったかを確かめる。
+- 新しい関門を足すのではなく、チームが既に使っている入口（完了報告・委嘱・引き継ぎ）で、台帳の項のIDを必須の欄にする。IDの無いものは、その入口で拒否する。台帳に無い仕事は、報告も完了も引き継ぎもできない。これで、台帳への書き込みは任意でなくなる。
+- 台帳へは、項の状態が変わった時に書く。決まった周期で全件を洗い直す形にはしない。各項には、次の更新が来るはずの時刻を持たせる。外部待ち・責任者待ちの項は、その旨を明記し（状態欄、または固定語彙の台帳では条件欄や `fields` 欄に書き）、再確認の期日を持たせる。周期の点検は、これらの時刻を現在時刻と突き合わせ、期限を過ぎた項だけを鳴らす。台帳の全件は読み直さない。
+- 誰か専用の一覧（例：責任者の側に残っている作業）が要る時は、同じ台帳を所有者で絞った見方として作る。別の台帳は作らない。台帳が2つあれば、やがて食い違う。
 
 ---
 
@@ -122,6 +144,9 @@
 - **Item 24 — Evidence status (outside check on a new design):** *No standalone incident is cited. Added on design grounds.*
 - **Item 11 — Evidence status (route check immediately after dispatch):** *The safety-filter file records a landing judged by existence. It does not record a wrong route kept because the output looked fine. Added on design grounds.*
 - **Item 11 — Evidence status (trace, stage contract, rewrite at the boundary):** *No standalone incident is cited. Added on design grounds. A rewrite here is constrained by item 24 of this file.*
+- **Item 11 — Evidence status (outside field data on delegated work):** *The bullet on fewer failure reports mentions an outside report of field data that could not be traced to a specific publication (title, authors, year, URL), so it is unverified background, not a basis for the rule. The rule (count corrections separately; check that a note was actually used before relying on it) is kept on design grounds and can be checked in your own records.*
+- **Item 11 — multi-level drift (design grounds; outside preprint, source not identified):** *No standalone internal incident is cited. Adopted on design grounds.* A preprint (2026, not peer-reviewed; only a search-returned abstract was read) reported that passing meaning and judgment evidence along delegation edges detected this kind of drift better than checking against the immediate parent alone. *Because the preprint could not be verified to a specific publication (title, authors, year, URL), it is unverified background, not a basis for the rule.*
+- **Item 11 — who asked, who ran, the decisive step (design grounds; outside report, source not identified):** *No standalone internal incident is cited. Adopted on design grounds.* An outside article described a benchmark in which even the best method identified the responsible agent in only about half of failures, and the decisive step far less often, with accuracy falling further when agents shared an account. *The article's underlying study could not be traced to a specific publication (title, authors, year, URL), so it is unverified background, not a basis for the rule.*
 
 - **項目24・実例（過去指示36件の棚卸しで最多の穴）**：記憶を持たない職員への過去の指示36件を棚卸しすると、最も多かった穴は検証の基準・完了条件の欠落で、7件あった。単発の委嘱では、正常終了で冒頭しか無い出力が済みとみなされる偽の合格になり、無人の作業者では際限の無い再試行になった。次に多かったのは、実行環境の制約の欠落と、前提の失効である。雛形の7・10・11番が、これらの穴に当たる。
 - **項目24・実例（処理票の形の中継が処理票として処理された例）**：場をまたぐ中継が、対象・状態・担当だけの処理票の形に固まっていた。受け手の場の1つは、断片を束ね直すよう求められた後も「材料は揃った」のような受領の断片を返し続けた。直しの依頼そのものが、もう1枚の処理票として処理された。責任者は、別の場へ移ることは引っ越しではなく同じ会話の続きだと指摘した。以後、中継にはこれまでの流れ・目的・次に言うことを載せる。直ったかどうかは、文脈を持たない読み手が実際の応答を追えるかで判定する。
@@ -130,6 +155,9 @@
 - **項目24・根拠の状態（新しい設計の外部照合）**：*引用できる単独の実例は無い。設計上の理由で足した。*
 - **項目11・根拠の状態（投入直後の経路照合）**：*安全機構のエラー文の実例が記録しているのは、存在で着地を判定したことである。見た目がよいから誤った経路の成果を残したことは、記録していない。設計上の理由で足した。*
 - **項目11・根拠の状態（トレース、段の契約、境界での書き換え）**：*引用できる単独の実例は無い。設計上の理由で足した。ここでの書き換えは、本ファイルの項目24に従う。*
+- **項目11・根拠の状態（委譲した作業の外部の現場データ）**：*失敗の報告の減少に関する箇条が触れる外部の報告は、特定の文献（題名・著者・年・URL）まで辿れていないため、未検証の背景として扱い、決めの根拠にはしない。決め（訂正を別に数える、メモが実際に使われたかを確かめてから頼る）は設計上の理由で採っており、自分の記録で確かめられる。*
+- **項目11・多段のずれ（設計上の理由。出典を特定できていない外部の査読前論文）**：*引用できる単独の内部実例は無い。設計上の理由で採った。* 意味と判定の根拠を委嘱の辺に沿って運ぶと、直前の親とだけ照らすより、この種のずれをよく捉えたとする査読前の論文がある（2026年、査読前。検索結果に示された要旨だけを読んだ）。*特定の文献（題名・著者・年・URL）として特定できていない査読前の資料であるため、未検証の背景として扱い、決めの根拠にはしない。*
+- **項目11・依頼者・実行した個体・決定的な一歩（設計上の理由。出典を特定できていない外部の報告）**：*引用できる単独の内部実例は無い。設計上の理由で採った。* 最良の方法でも、責任のあるエージェントを特定できたのは失敗の約半数にとどまり、決定的な一歩の特定はそれよりはるかに少なく、エージェントがアカウントを共有する条件ではさらに落ちた、とする外部の記事がある。*記事のもとの研究は特定の文献（題名・著者・年・URL）まで辿れていないため、未検証の背景として扱い、決めの根拠にはしない。*
 
 ---
 
