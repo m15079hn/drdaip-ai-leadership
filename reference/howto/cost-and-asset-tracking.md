@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Log one row per delegation today with whatever is actually measured (work key, member/model, elapsed time — marking missing tokens or cost as `not_recorded` rather than guessing), and list your currently running scheduled jobs in one place.
+2. **How to check it worked:** Confirm every active scheduled job appears on the list (no orphan or unregistered job) and that no missing cost figure was invented.
+3. **Skip for now:** Automated idempotent collectors, full 11-register schemas, and scheduled drift-detection scripts can wait until activity volume justifies them.
+
+1. **今日入れる1手**：今日の委嘱1件ごとに実測できた値だけ（作業キー・職員/モデル・所要時間。取れないトークンや金額は推測せず `not_recorded`）を1行残し、稼働中の定期ジョブ一覧を1か所へ書く。
+2. **確かめる印**：稼働中の定期ジョブと一覧に未登録・消し忘れのずれが無く、欠けた費用欄に推測値が入っていないことを確かめる。
+3. **今日まだ要らないもの**：冪等な自動収集スクリプト、全11台帳のスキーマ分離、定例のずれ自動検出は稼働量が増えてからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 ### Structured ledgers (common discipline) ／ 構造化した台帳の共通作法
