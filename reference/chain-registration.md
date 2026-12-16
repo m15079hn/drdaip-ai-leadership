@@ -26,7 +26,9 @@ stages:
   - name: verify
     owner: "Front desk"            # not the drafting member (items 1, 2)
     output: "drafts/<period>/verification.txt"
+    pass_cap: "<N> (policy value set before pass 1, e.g. 6)"
     landing_check: "two consecutive passes with zero findings recorded"
+    on_no_convergence: "pass cap reached, nonzero findings not falling, or oscillating: no hand-over; hand to a different verifier (and drafter if needed) with the pass record, then to the chain owner to decide scope/split/wait (item 2)"
   - name: hand-over
     owner: "Front desk"
     output: "message to the principal with the draft's location (sending stays with the principal)"
@@ -66,7 +68,9 @@ stages:
   - name: verify                   # 検証
     owner: "窓口"                   # 起案担当とは別の職員（1・2）
     output: "drafts/<期>/verification.txt"
+    pass_cap: "<N>（1周目の前に決める方針の値。例：6）"
     landing_check: "2周続けて指摘ゼロの記録がある"
+    on_no_convergence: "周回の上限に達したか、0でない指摘が減らない・行き来する：引き渡さない。全周回の記録を付けて別の検証者（必要なら起案者も交代）へ、それでも収束しなければチェーンの持ち主へ上げ、範囲・分割・待ちを判断する（2）"
   - name: hand-over                # 引き渡し
     owner: "窓口"
     output: "責任者への連絡（下書きの所在付き。送信は責任者が行う）"
