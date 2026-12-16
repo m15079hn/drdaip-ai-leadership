@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Label your setup as Profile A (awake local machine), B (always-on host), or C (provider cloud), and start with a single-file ledger ([`reference/single-file-ledger.md`](../single-file-ledger.md)) plus a three-item session-start checklist (stalled handoffs, stop shelf, waiting pickups).
+2. **How to check it worked:** At the start of your next working session, run the three-item checklist before new work and verify no gap from sleep or stateless runs went unnoticed.
+3. **Skip for now:** Separate ledgers per domain, 24/7 automated watchers, and all seven progressive adoption stages are unnecessary until your team outgrows the lightweight setup.
+
+1. **今日入れる1手**：自環境が A（手元PC）・B（常時起動ホスト）・C（クラウド実行）のどれかを決め、まずは1ファイル統合台帳（[`reference/single-file-ledger.md`](../single-file-ledger.md)）と作業開始時の3点点検表（停滞・停止の棚・未回収の委嘱）だけで始める。
+2. **確かめる印**：次の作業開始時に新しい仕事より先に3点点検表を回し、休止や単発実行の合間に起きた抜けを拾えたことを確かめる。
+3. **今日まだ要らないもの**：用途別の複数台帳、常時稼働の自動見張り、段階導入7ステップの全面実施は小規模なうちは不要である。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 ### Where the method runs: execution profiles ／ 実行の場所による読み替え
@@ -32,6 +44,10 @@ Across all profiles:
 - Depending on the runtime, a delegated agent (a subagent, or a member started in another session) may start without this skill or the principal's resident instructions. Do not rely on inheritance. Put the rules the member needs into the instruction itself (item 24, [`self-contained-delegation.md`](self-contained-delegation.md)).
 - If a profile cannot run an element as often as a rule assumes, record the shortfall in the element's registration and say so in the routine check. Do not report a watcher as running on a profile that cannot run it.
 
+**When the main system itself stops.** Where the main system runs unattended (such as profile B), if the system that runs the front desk and the watchers stops, nothing inside it can tell the principal. Give the first notice to a watcher that runs on a separate system: it fires when the main system has not responded for longer than a set time and tells the principal through a channel that does not depend on the main system. Make this a standing route, not something improvised during an outage; the next outage is its first real test, and until then it is "unverified."
+
+After recovery, do not return to normal on the impression that things look fine. List every piece of work that could have been affected during the outage (runs that were due, deliveries in flight, watchers that should have fired), check each one against the real thing, and return to normal only when none has been missed. Record the cause only as far as it is established; where accounts differ, say so instead of choosing one.
+
 本手法のもとになった環境は常時起動のホストで動いている。見張り・定例点検・工程の連なりは、画面の前に人がいてもいなくても回り続ける。利用者の環境がそうとは限らない。スキルは入れただけでは何も始めない。スキルは、動いているエージェントが読む文章である。繰り返しの要素（見張り・定例点検・定期の拾い・単発の起こし直し・工程の連なり）は、何かがそれを起動する場所でしか回らない。繰り返しの要素（項目 11〜16・28〜29：[`self-contained-delegation.md`](self-contained-delegation.md)・[`stalls-and-chains.md`](stalls-and-chains.md)・[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)・[`priority-and-gate-contract.md`](priority-and-gate-contract.md)・[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）を導入する前に、繰り返しの要素ごとに下のどの実行の場所で回すかを決め、登録（工程の連なりや見張りは 12 と [`reference/chain-registration.md`](../chain-registration.md) のチェーン登録、委嘱の仕事は 11 の記録）に書く。
 
 | 実行の場所 | 何が回り続けるか | 何を変えるか |
@@ -44,6 +60,10 @@ Across all profiles:
 - 1本の工程の連なりが、実行の場所をまたぐことがある（例：手元で計画し、クラウドで実行する）。またぎは工程の受け渡しであり、担い手・開始の期限・拾いを要する（11：[`self-contained-delegation.md`](self-contained-delegation.md)、12：[`stalls-and-chains.md`](stalls-and-chains.md)）。
 - 基盤によっては、委嘱した先（サブエージェントや別のセッションで起こした職員）が、本スキルも責任者の常駐指示も持たずに始まる。引き継がれることを当てにしない。職員に要る決めは、指示の本文に入れる（24、[`self-contained-delegation.md`](self-contained-delegation.md)）。
 - 実行の場所の都合で、決めが前提とする頻度で回せない要素は、その要素の登録に不足として記録し、定例点検でもそう述べる。回せない場所で、見張りが動いていると報告しない。
+
+**主系統そのものが止まった時**：主系統が無人で稼働する構成（例：B）では、窓口と見張りを動かしている系統が止まると、その中の何も責任者へ知らせられない。最初の一報は、別の系統で動く見張りに担わせる。主系統の無応答が決めた時間を超えたら発報し、主系統に依存しない経路で責任者へ伝える形である。これは停止の最中にその場で作るのではなく、恒常の経路として置いておく。次の停止が最初の実地の試験であり、それまでは「未検証」と書く。
+
+復旧した後は、見た目が平常だという印象で通常へ戻さない。停止中に影響を受けえた仕事（予定されていた実行、途中だった届け、鳴るはずだった見張り）を全件列挙し、1件ずつ実物で確かめる。取りこぼしが無いと分かってから通常へ戻す。原因は確定した範囲だけを記録する。説明が食い違う時は、どれか1つを選ばず、食い違っていると書く。
 
 ### Scaling down ／ 小規模での軽量形
 
