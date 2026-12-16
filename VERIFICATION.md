@@ -4,6 +4,8 @@ This file records how the claims in this skill have been checked, what those che
 
 Dates are not written in this file. When changes to the published files (including updates to this record) were committed is shown by each repository's commit history; dates of individual review rounds and persona measurements are not listed here.
 
+Figures in this file (file counts, sizes, and counts of findings) are as of the review step or measurement in which they were taken, not the current state of the repository. Current sizes and file counts can be read from the repository itself.
+
 ## 1. Independent review chain until "zero critical concerns"
 
 **What was done.** Before and after the first full publication of the two sister skills, reviewers with no memory of the project read only the published (or to-be-published) files and listed concerns. A critical concern was fixed, then only the affected files were re-reviewed, and this was repeated until the result was zero critical concerns. The counts below cover **both repositories together** (51 files at that point), not this skill alone.
@@ -42,7 +44,7 @@ The model engine and the repository rotate from day to day. The reaction and its
 - **Second measurement.** First contact: wary (an unfamiliar personal account and name, and general concerns about safety, exaggeration, and licensing in AI skills). After scrutiny: *"adoptable with conditions"*. Safety (MIT license, no code, no prompt injection) was judged fully clear, and the candor of the failure records was rated highly. Dropping the whole folder into a skills directory was not recommended; partial adoption, using one language, and rewriting into one's own implementation were. *Direction: higher overall, lower for "drop it in as is".* Held up: zero broken links and no gaps in items 1–29. Broke:
   - a skill that says written rules alone are not kept, yet provides only written rules;
   - a "standalone" label against real coupling between units;
-  - size from full English/Japanese parallel text (about 355.7 KB in total, SKILL.md about 19.3 KB) against the skill's own minimalism;
+  - size from full English/Japanese parallel text (at that measurement, about 355.7 KB in total and SKILL.md about 19.3 KB; both have grown since) against the skill's own minimalism;
   - a status value and required columns missing from `reference/single-file-ledger.md`;
   - 7–8 external-research citations without bibliographic details;
   - a level-2 default that collides with the sister skill;
@@ -79,6 +81,8 @@ An identifier scan and an allow-list of publishable files run before every uploa
 このファイルは、本スキルの主張がどう確かめられてきたか、その確かめで何が言えて何が言えないか、指摘がどこへ流れるかを記録する。姉妹スキル [congestion-control](https://github.com/m15079hn/congestion-control) の `BACKTEST.md`・`FIELD_REPORT.md`・`REVIEW.md` に当たる文書である。本スキルはコードを同梱しないため、再生によるバックテストは無い。確かめられるのは、文脈を持たない読み手が読んだ時に文面が持ちこたえるかどうかである。
 
 このファイルには日付を書かない。公開ファイルの変更（この記録の更新を含む）がいつ反映されたかは各リポジトリのコミット履歴が示し、個々の点検回・測定回の実施日付はここには載せない。
+
+このファイルの数値（ファイル数、大きさ、指摘の件数）は、いずれもその点検の手順・測定の時点のものであり、現在のリポジトリの状態ではない。現在の大きさとファイル数はリポジトリの実物で確かめられる。
 
 ### 1. 「重大な懸念0件」までの独立点検の連鎖
 
@@ -118,7 +122,7 @@ An identifier scan and an allow-list of publishable files run before every uploa
 - **2回目**：初回接触は警戒寄り（見慣れない個人アカウントと名前、AIスキル一般の安全・誇張・ライセンスへの懸念）。精査後は *「条件付きで導入可」*。安全性（MIT、コード無し、プロンプトインジェクション無し）は完全に問題なしとされ、失敗の記録の率直さが高く評価された。「フォルダをそのまま置く」使い方は勧められず、部分採用・片言語化・自前の実装への落とし込みが勧められた。*向き：全体は上がり、「そのまま置く」形の評価は下がった。* 耐えたもの：リンク切れ0件、項目1〜29の欠番なし。崩れたもの：
   - 文章だけの決めは守られないと言いながら文章だけを提供している。
   - 「単独で完結」の看板と、単位間の実際の結合の差。
-  - 英日の全文併記による肥大（全体約355.7KB、SKILL.md 約19.3KB）と、自らの最小主義の矛盾。
+  - 英日の全文併記による肥大（その測定の時点で全体約355.7KB、SKILL.md 約19.3KB。その後どちらも増えている）と、自らの最小主義の矛盾。
   - `reference/single-file-ledger.md` の状態の値と必須列の欠落。
   - 外部研究の引用7〜8か所に書誌が無い。
   - level 2 の既定値が姉妹スキルと衝突する。
