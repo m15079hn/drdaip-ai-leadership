@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Identify your billing model (resetting fixed allowance vs. pay-as-you-go), and whenever a member hits a rate or usage limit today, read the actual reset time (with time zone) from the source and register one concrete resume reminder instead of leaving it stalled.
+2. **How to check it worked:** Confirm the reset time matches the live source (including time zone) and the paused task restarts promptly after reset rather than slipping to the next day.
+3. **Skip for now:** Automated pace-ratio watchers, standing per-member refill queues, and shared-pool norm pruning can be added once multi-member usage scales up.
+
+1. **今日入れる1手**：自環境の課金形態（周期リセットの定額枠か従量課金か）を明記し、上限に当たった時は実物からリセット時刻（タイムゾーン付き）を読んで単発の再開予定をその場で登録する。
+2. **確かめる印**：記録したリセット時刻が実物とゾーンごと一致し、枠が戻った後に止まった仕事が翌日送りにならず再開・着地することを確かめる。
+3. **今日まだ要らないもの**：ペース比の自動監視、職員別の常備キュー補充、共有枠の定期刈り込みは稼働規模が増えてからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 Apply these rules according to your billing model:
@@ -27,9 +39,11 @@ Apply these rules according to your billing model:
 
 ### 28. Pace management ／ 使用量のペース管理
 
-**Principle.** Look at each member's usage as a pace ratio: the share of the budget used, divided by the share of the budget period elapsed. Use it to decide whether a member is over or under.
+**Principle.** Judge pace by bucket. A bucket is one separately metered allowance or rate limit — typically one per model family or tier at a provider — and one member may draw on more than one bucket. For each bucket, look at usage as a pace ratio: the share of that bucket's budget used, divided by the share of its period elapsed. Use it to decide whether the bucket is over or under. Judge and report by bucket, and name alongside it the members that draw on it. A member as a whole is held only when every bucket it can use is exhausted. While any of its buckets still has room, the hold covers only the exhausted bucket, and work that can run on another bucket continues there.
 
 **In practice.**
+- In the pacing, allocation, rebalancing, and capacity-request bullets below, read references to a member's usage or allowance as the **bucket** (whether one member draws on several buckets or several members share one bucket), and name both the bucket and the members drawing on it in reports. Bullets on consumption sources, shared-pool duty holders, and per-member concurrency ceilings still refer to the member itself.
+- **Primary bucket tight while another has room:** When the bucket a piece of work would normally use (its primary bucket) is over pace, but another bucket that the same member, or an equally fit member, can use is under pace, do not send the work back. Issue a warning instead, and pair it with a disposition record: which bucket was tight, whether the work moved to the bucket with room or stayed on the primary and why, and who decided. A warning without its disposition record does not count as handled. This is an allocation rule between buckets. It does not change the load gate, where a refusal still means stop (G1, [`reference/gate-minimum.md`](../gate-minimum.md)).
 - **Under pace:** On a fixed allowance that resets each period, give that member the next piece of useful queued work, so that paid capacity does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
 - On a fixed allowance, make allocation the routine check's default action, not a point for discussion. At every routine check, for each member whose period resets soon and whose pace ratio is below your under-pace line, take real queued work, heaviest first, and carry it through to dispatch within that same check. "Judgment withheld" is not a reason to dispatch nothing. Use real work only; never invent work to spend the allowance, and stay inside the safety and concurrency limits below.
 - Give each member a standing queue of real work that fits it, so that allocation always has something to hand out. Detect by machine when a queue is running dry and refill it from the backlog before it empties, not after the member has sat idle. When choosing whom to feed first, take the members projected to end the period below your under-pace line ahead of the rest. Stop discretionary dispatch that would give more work to members already over pace. Work already in their queues may still move to another member under the over-pace rebalance below. Bring the allocation material (each member's pace ratio, queue depth, and projected position at the end of the period) to the regular meeting as an input, so that the meeting looks at the same figures the routine check acts on.
@@ -39,12 +53,14 @@ Apply these rules according to your billing model:
 - Build the pace review into the routine check (or your periodic review cycle if you do not run routine checks). When nothing is over or under, say so explicitly; silence is not a report.
 - Find out where the consumption comes from (your own dispatches versus the member's own scheduled activity) before acting on an overage. Until then, treat it as a hypothesis.
 - A push for higher utilization always stays inside safety limits and concurrency caps. Never lift a safety limit to use up the remaining allowance.
-- When many members draw on one shared pool (a common rate limit or allowance), give its use a short, explicit written norm, such as "draw on the shared reserve only in an emergency," and name one member as the duty holder for each shared duty. Prune the pool's rules at the periodic review of the method ([`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)), since outside experiments saw agents add rules faster than they removed them.
+- When many members draw on one shared pool (a common rate limit or allowance), give its use a short, explicit written norm, such as "draw on the shared reserve only in an emergency," and name one member as the duty holder for each shared duty. Prune the pool's rules at the periodic review of the method ([`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)), since rules tend to be added faster than they are removed (the pairing of every addition with a pruning step in that unit).
 - A ceiling on what one member may hold at once is not a per-member quota. Leave unused room available to the other members. Do not divide the whole pool into reserved shares; a share that sits unused is locked up, and the table adds rules. Do not count a price or a penalty alone as having restrained use; confirm restraint from the trend of total consumption.
 
-**原則**：各職員の使用量を、枠の経過割合に対する使用率の比（ペース比）で見て、過不足を判定する。
+**原則**：ペースはバケット単位で判定する。バケットとは、別々に計量される枠やレート制限の1つずつを指す（多くは、提供元のモデル系や階層ごとに1つ）。1人の職員が複数のバケットを使うことがある。バケットごとに、枠の経過割合に対する使用率の比（ペース比）で見て、過不足を判定する。判定も報告もバケット単位で行い、そのバケットを使う職員名を併記する。担当の職員全体を保留するのは、その職員が使える全てのバケットが尽きた時に限る。余りのあるバケットが1つでも残る間は、保留は尽きたバケットだけに掛け、別のバケットで動ける仕事はそちらで続ける。
 
 **運用**：
+- 下のペース判定・配分・均し・追加枠の具申の各箇条で、使用量や枠の単位として出てくる「職員」は**バケット**と読む（1人の職員が複数のバケットを使う場合も、複数の職員が1つのバケットを共有する場合も同じ）。報告ではバケットと、それを使う職員を併記する。なお、消費の出所の切り分け・共有枠の当番の名指し・1人あたりの同時占有の天井に関する箇条では、「職員」はそのまま職員自身を指す。
+- **主バケットが逼迫し、別のバケットに余りがある時**：仕事が通常使うバケット（主バケット）がペースを超えていても、同じ職員か同等に適した職員が使える別のバケットがペースを下回っているなら、差し戻さない。代わりに警告を出し、処分の記録を対にする。記録するのは、どのバケットが逼迫したか、仕事を余りのあるバケットへ移したか主バケットに留めたか（留めたならその理由）、誰が決めたか、である。処分の記録の無い警告は、対処したものに数えない。これはバケットの間の配分の決めであり、負荷のゲートは変えない。ゲートでは、拒否はこれまでどおり停止である（G1、[`reference/gate-minimum.md`](../gate-minimum.md)）。
 - **余っている職員**：周期ごとにリセットされる定額の枠なら、待っている有益な仕事を次に投入し、払った枠を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
 - 定額の枠では、配分を定例点検の議論の対象ではなく既定の動作にする。定例点検の各回で、リセットが近く、ペース比が余剰の線を下回る職員がいれば、実在の積み残しから重い順に取り、その回のうちに投入まで済ませる。「判定保留」は、何も投入しない理由にならない。使うのは実在の仕事だけである。枠を使うために仕事を作らず、下に述べる安全の上限と同時実行の上限の内側に留める。
 - 職員ごとに、その職員に合う実在の仕事の常備キューを持たせ、配分の時に渡すものが常にある状態にする。キューが尽きかけたことを機械で検知し、職員が手待ちになってからではなく、空になる前に積み残しから補充する。誰に先に渡すかは、期間の終わりに余剰の線を下回る見込みの職員を先に拾う。すでにペースを超えている職員へ、さらに仕事を渡す裁量の投入は止める。そのキューに既にある仕事は、下の超過側の均しに従い、別の職員へ動かしてよい。配分の材料（職員ごとのペース比・キューの残り・期間の終わりの見込み）は定例の会議へ入力として出し、会議が定例点検と同じ数字を見るようにする。
@@ -54,26 +70,26 @@ Apply these rules according to your billing model:
 - ペースの評価は定例点検（定例点検が無い場合は定期の見直し）に組み込む。過不足が無い時もその旨を明記する。無言は報告ではない。
 - 超過に手を打つ前に、消費の出所（こちらの投入か、その職員自身の定期の動きか）を切り分ける。それまでは見立てとして扱う。
 - 稼働率を上げる方針でも、安全の上限と同時実行の上限の内側で行う。残りの枠を使い切るために、安全の制限を外さない。
-- 多くの職員が1つの共有の枠（共通のレート制限や使用枠）を使う時は、短い明文の規範（例：「共有の予備は緊急時だけ使う」）を置き、共有の役目ごとに当番を1人名指しする。外部の実験ではエージェントは規則を消すより足す方が速かったため、共有の枠の規則は手法の定期の見直し（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)）で刈り込む。
+- 多くの職員が1つの共有の枠（共通のレート制限や使用枠）を使う時は、短い明文の規範（例：「共有の予備は緊急時だけ使う」）を置き、共有の役目ごとに当番を1人名指しする。共有の枠の規則は、手法の定期の見直し（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)）で刈り込む。規則は消されるより足される方が速く増えやすいためである（同単位の、追加と刈り込みを対にする決め）。
 - 1人の職員が同時に占有できる量の天井は、職員ごとの割り当てではない。使わない分は、他の職員が使ってよい。枠の全量を予約の分け前にしない。使われない分け前は抱え込まれ、表は規則を増やす。料金や罰だけで使用を抑えたとはみなさず、抑えたかどうかは合計の消費の推移で確かめる。
 
 ### 29. Resume after a rate or usage limit ／ レート・使用枠の上限からの再開段取り
 
-**Principle.** When a member hits a rate or usage limit, find out from the actual source when the limit clears (and whether a fallback member or budget, approved in advance, may be used). Right then, register the stopped work with a concrete resume trigger, so that it restarts promptly once the limit clears. Do not leave it until the next routine check.
+**Principle.** When a bucket a member draws on hits a rate or usage limit, find out from the actual source when that bucket clears (and whether another bucket the member can use, or a fallback member or budget approved in advance, may be used). Right then, register the stopped work with a concrete resume trigger, so that it restarts promptly once the limit clears. Do not leave it until the next routine check.
 
 **In practice.**
 - Read the reset or retry-after time from the actual source, with its time zone, and record where it came from (item 22, [`verification-and-reporting.md`](verification-and-reporting.md)).
 - If the limit clears within the work's deadline or cycle (for example, a short rolling window against a daily meeting), arrange a one-time wake-up right after it clears and complete the work within that cycle. If it clears only after the deadline (for example, a weekly or monthly allowance), reallocate or escalate according to the role and principal boundaries (items 1, 4, [`role-and-boundary.md`](role-and-boundary.md)).
-- Put the stop on the stop shelf (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md) — or, if you do not keep a stop shelf, record the stopped job, its resume condition, and who checks it in one dedicated place). The one-time wake-up is itself a delegation, so it is paired with a pickup (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)): confirm that the restarted work actually landed.
+- Put the stop on the stop shelf, naming the bucket that hit its limit (item 14, [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md) — or, if you do not keep a stop shelf, record the stopped job, its resume condition, and who checks it in one dedicated place). The one-time wake-up is itself a delegation, so it is paired with a pickup (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)): confirm that the restarted work actually landed.
 - The typical failure: work stopped by a limit is not put on the shelf and nothing watches for the reset, so it stays stopped long after capacity has returned.
 - A one-time wake-up happens only if something is running at that time. On a machine that may be asleep, register it with a scheduler that runs while you are away, or record it as a check to run at the start of the next session ("Where the method runs" in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)).
 
-**原則**：職員がレート制限や使用枠の上限に達したら、上限が解ける時刻（と、事前に認めた代わりの職員や予算を使えるか）を実物で確かめる。その場で、止まった仕事を具体的な再開の条件つきで登録し、上限が解けたら速やかに再開させる。次の定例点検まで放置しない。
+**原則**：職員が使うバケットがレート制限や使用枠の上限に達したら、そのバケットの上限が解ける時刻（と、同じ職員が使える別のバケット、または事前に認めた代わりの職員や予算を使えるか）を実物で確かめる。その場で、止まった仕事を具体的な再開の条件つきで登録し、上限が解けたら速やかに再開させる。次の定例点検まで放置しない。
 
 **運用**：
 - リセットまたは再試行できる時刻は、実物からタイムゾーンごと読み、出所を記録する（22、[`verification-and-reporting.md`](verification-and-reporting.md)）。
 - 上限が仕事の期限や周期の内側で解けるなら（例：毎日の会議に対して数時間で戻る枠）、解けた直後の単発の起こし直しを組み、その周期のうちに仕上げる。期限より後にしか解けないなら（例：週次・月次の枠）、役割と責任者への区分（1・4、[`role-and-boundary.md`](role-and-boundary.md)）に従って振り分け直すか、上げる。
-- 止めたことは停止の棚に載せる（14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)。停止の棚を持たない場合は、止めた仕事・再開条件・確認先を記録する場所を1つ決めて載せる）。単発の起こし直しも委嘱の一つであり、完了を拾う仕組みと対にする（11、[`self-contained-delegation.md`](self-contained-delegation.md)）。再開した仕事が実際に着地したことを確かめる。
+- 止めたことは、上限に達したバケットの名を添えて停止の棚に載せる（14、[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)。停止の棚を持たない場合は、止めた仕事・再開条件・確認先を記録する場所を1つ決めて載せる）。単発の起こし直しも委嘱の一つであり、完了を拾う仕組みと対にする（11、[`self-contained-delegation.md`](self-contained-delegation.md)）。再開した仕事が実際に着地したことを確かめる。
 - 典型的な失敗：上限で止まった仕事を棚に載せず、リセットを見る見張りも置かないため、枠が戻った後も長く止まったままになる。
 - 単発の起こし直しは、その時刻に何かが動いている時にしか起きない。休止しうる機械では、留守の間も動くスケジューラに登録するか、次の作業の開始時に回す点検として記録する（「実行の場所による読み替え」：[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)）。
 
@@ -82,15 +98,17 @@ Apply these rules according to your billing model:
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
 - **Item 28 — From practice (high withholding threshold hid early slack):** A member had used 8.4% of its budget with 18% of the period elapsed, a pace ratio of 0.47, but the rule withheld any surplus judgment until 30% of the period had passed. The routine check reported no surplus, and the slack went unflagged.
-- **Item 28 — External experimental evidence (shared pool norms & named duty holder):** In outside experiments where many agents exhausted a common pool, non-binding written norms restored results better than splitting the pool into per-agent quotas; only naming a duty holder reliably produced exactly one member taking the duty; and shifting money or mutual penalties between agents worked poorly. The same experiments saw agents add rules faster than they removed them. The quotas in that comparison are reserved shares of the whole pool. They are not the per-member ceiling in the shared-pool bullet of this item's solution section.
+- **Item 28 — Outside report, source not identified (shared pool norms & named duty holder):** An outside report described experiments where many agents exhausted a common pool, non-binding written norms restored results better than splitting the pool into per-agent quotas; only naming a duty holder reliably produced exactly one member taking the duty (a promise to cover a duty drew too many volunteers, and settling who takes it by a fixed order such as alphabetical often left nobody on it); and shifting money or mutual penalties between agents worked poorly. The same experiments saw agents add rules faster than they removed them. The quotas in that comparison are reserved shares of the whole pool. They are not the per-member ceiling in the shared-pool bullet of this item's solution section. *Evidence status: that report could not be traced to a specific publication (title, authors, year, URL), so it is unverified background, not a basis for the rules. The norm, the named duty holder, and the per-member ceiling are kept on design grounds.*
 - **Item 28 — Evidence status (escalation trigger):** *Adopted on design grounds at the principal's request; no live firing of the trigger has been recorded yet.*
-- **Item 28 — Evidence status (standing queues and who is fed first):** *No standalone `From practice` incident is cited. The withholding-threshold incident and the shared-pool experiments do not record this queue. Added on design grounds so that the allocation rule has work to hand out.*
+- **Item 28 — Evidence status (standing queues and who is fed first):** *No standalone `From practice` incident is cited. The withholding-threshold incident and the shared-pool report do not record this queue. Added on design grounds so that the allocation rule has work to hand out.*
+- **Item 28 — Evidence status (per-bucket pacing, whole-member hold only on full exhaustion, and primary-tight warning with disposition record):** *No standalone `From practice` incident is cited here. Added on design grounds so that one exhausted or tight bucket does not stall unrelated buckets.*
 - **Item 29 — From practice (short window cleared within the same morning):** The daily meeting's written procedure said that if the drafting member's short usage window was exhausted, the meeting would move to the next day's run. The principal rejected this: the meeting is held every day, and when the window is exhausted it waits for the reset and finishes the same morning. A short window clears within the meeting's cycle, so a one-time wake-up after the reset is the right handling.
 
 - **項目28・実例（30%経過まで判定を保留したため前半の余剰を見過ごした例）**：ある職員は、期間の経過18%に対して枠の8.4%しか使っておらず、ペース比は0.47だった。しかし、期間の30%が過ぎるまでは余りを判定しない決めだったため、定例点検は「余剰なし」と報告し、余りは見過ごされた。
-- **項目28・外部実験の裏付け（共有枠の明文規範と当番の名指し）**：多数のエージェントが共通の枠を使い切る外部の実験では、強制しない明文の規範は枠を個々の割り当てに分けるより成績を戻した。担当をちょうど1人に揃えたのは当番の名指しだけだった。金銭や相互の制裁の移し替えは効きが弱かった。同じ実験で、エージェントは規則を消すより足す方が速かった。この実験の割り当ては、枠の全量を分けた予約である。本項目の解決の節にある、共有の枠の箇条の職員ごとの天井とは別である。
+- **項目28・出典を特定できていない外部の報告（共有枠の明文規範と当番の名指し）**：多数のエージェントが共通の枠を使い切る実験についての外部の報告では、強制しない明文の規範は枠を個々の割り当てに分けるより成績を戻した。担当をちょうど1人に揃えたのは当番の名指しだけだった（役目を「カバーする」という約束は志願の過多を生み、名前順などの決まった順序で引き受け手を決める形では誰も就かないまま残ることが多かった）。金銭や相互の制裁の移し替えは効きが弱かった。同じ実験で、エージェントは規則を消すより足す方が速かった。この実験の割り当ては、枠の全量を分けた予約である。本項目の解決の節にある、共有の枠の箇条の職員ごとの天井とは別である。 *裏付けの扱い：この報告は特定の文献（題名・著者・年・URL）まで辿れていないため、未検証の背景として扱い、決めの根拠にはしない。明文の規範・当番の名指し・職員ごとの天井は、設計上の理由で採っている。*
 - **項目28・根拠の状態（具申の発動条件）**：*責任者の求めに基づき設計上の理由で採った。発動の実地記録はまだ無い。*
-- **項目28・根拠の状態（常備キューと、先に渡す相手）**：*引用できる単独の実例記録は無い。判定保留の閾値の実例と、共有枠の実験は、このキューを記録していない。配分の時に渡す仕事があるようにするため、設計上の理由で足した。*
+- **項目28・根拠の状態（常備キューと、先に渡す相手）**：*引用できる単独の実例記録は無い。判定保留の閾値の実例と、共有枠の外部の報告は、このキューを記録していない。配分の時に渡す仕事があるようにするため、設計上の理由で足した。*
+- **項目28・根拠の状態（バケット単位の判定・全バケット枯渇時のみの全体保留・主バケット逼迫時の警告と処分記録）**：*ここには引用できる単独の実例記録は無い。1つのバケットの逼迫や枯渇で別のバケットの仕事まで止めないよう、設計上の理由で足した。*
 - **項目29・実例（短い使用枠の枯渇を翌日送りにする手順が退けられた例）**：毎日の会議の手順書には、起案担当の短い使用枠が尽きていたら翌日の回へ回す、と書いてあった。責任者はこれを退けた。会議は毎日開き、枠が尽きている時はリセットを待って、その朝のうちに仕上げる。短い枠は会議の周期の内側で戻るので、リセット直後に単発で起こし直すのが正しい扱いである。
 
 ---
