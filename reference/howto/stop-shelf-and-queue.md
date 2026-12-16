@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Whenever you disable a job or pause work today, write one stop-shelf line (what was stopped, why, a concrete resume condition, and who checks it) kept separate from your normal waiting list.
+2. **How to check it worked:** Confirm you can tell at a glance what will resume automatically versus what stays stopped, and that the paused item is re-enabled and verified in the real output once its condition clears.
+3. **Skip for now:** Daily automated sweeps, four-party gate stop/restore registries, and dedicated status dashboards can be added later.
+
+1. **今日入れる1手**：今日ジョブや作業を止める時は、通常の待ち列とは別の場所に1行だけ「停止の棚」（何を止めたか・理由・具体的な再開条件・確認担当）を書いてから止める。
+2. **確かめる印**：自然に流れる待ちと意図的な停止が一目で区別でき、条件が戻った後に止めた作業が放置されず実物で再開確認されることを確かめる。
+3. **今日まだ要らないもの**：毎日の自動掃除スクリプト、ゲート別の4者登録簿、専用の状態表示盤は停止件数が増えてからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 ### 14. Watch what was stopped until it restarts ／ 止めたものは再開まで見守る
