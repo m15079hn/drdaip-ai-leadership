@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Pick your most important multi-stage chain, write one line for its requester-defined success state (who receives what, in what state), and put one artifact-based check (file timestamp or next-stage output) on its riskiest handoff seam.
+2. **How to check it worked:** Confirm the check fires on a deliberately stalled handoff and stays silent when the artifact advances, and that any missed cadence is flagged instead of excused.
+3. **Skip for now:** Full multi-chain registries, cross-chain audits, and successor-watcher handovers can wait until more chains run in parallel.
+
+1. **今日入れる1手**：最重要の多段工程を1本だけ選び、依頼者の求める成功状態（誰が・何を・どの状態で受け取るか）を1行で書き、最も詰まりやすい継ぎ目1か所に実物（出力の有無・更新時刻）の確認を置く。
+2. **確かめる印**：わざと止めた状態で停滞を拾い、進んでいる状態で誤報しないことと、依頼者の望む頻度の欠けが「材料待ち」等で隠れないことを確かめる。
+3. **今日まだ要らないもの**：全チェーン登録台帳、チェーン横断の定期監査、節目で後継へ引き継ぐ多段見張りは本数が増えてからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 ### 12. A silent stall between stages is a violation ／ 工程間の無言の停滞は違反
@@ -32,6 +44,8 @@
 - A watcher's work, like a delegation's, is complete when its result has reached the requester or the designated destination, not when the result has been saved or logged. Write the destination into the watcher when it is placed; a watcher with nowhere to deliver is not placed. Close the watcher by checking the delivery, and count a result that was saved but not delivered within the limit set for delivery (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)) on the failure list.
 - Silence known, harmless drift in the watcher itself (for example, a "valid from" field on the evidence it checks). Do not rely on people learning to ignore the noise.
 - Where the watcher runs only while a machine is awake (profile A in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)), also check for stalls at the start of every working session, so that a stall that began during the gap is caught.
+- Split a pickup watcher (one whose only job is to notice that something has landed) into two stages. A light existence check runs from well before the expected landing, at a short interval. Only on the run that detects the landing does the heavy part run: checking the content, delivering the result, and closing the watcher itself, all in that same run. Placing a pickup at a single estimated time risks missing an early or late landing; running the heavy check every time adds load for nothing.
+- A pickup watcher that does not close itself on the run where the landing is confirmed is refused at placement. Short-interval watchers that stay open after their work is done multiply, and that multiplication is itself an overreaction of the defenses (Tolerance in [`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)). Give every such watcher a lifetime as well: when the lifetime runs out without a landing, it reports its state once and closes.
 
 **原則**：チェーンの工程の間で、次の工程の開始が拾われないまま時間が過ぎる状態を、重大な違反として扱う。各チェーンには次工程の開始を見る見張りを対で置く。
 
@@ -46,6 +60,8 @@
 - 見張りの仕事の完了は、委嘱と同じく、結果が依頼元か指定の届け先へ届いた時点とする。結果を保存した・記録した時点では終わらない。届け先は見張りを置く時に見張りへ書き込む。届ける先の無い見張りは置かない。見張りは届いたことを確かめて閉じる。保存されたが、届けの期限（11、[`self-contained-delegation.md`](self-contained-delegation.md)）までに届かなかった結果は、失敗の一覧に数える。
 - 既知の無害なずれは、見張りの側で機械的に黙らせる（例：判定する証跡に「有効開始」の欄を持たせる）。人が雑音を無視することに頼らない。
 - 見張りが機械の起きている間しか動かない場所（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md) の A）では、毎回の作業の開始時にも停滞を点検し、休止の間に始まった停滞を拾う。
+- 拾いの見張り（何かが着地したことに気付くのが唯一の役目のもの）は、2段に分ける。軽い存在確認を、着地の見込みよりかなり前から短い周期で回す。着地を検出した回にだけ重い段を走らせ、中身の照合・届け・見張り自身を閉じることを、その同じ回で済ませる。拾いを見込みの一時刻に一発で置くと、早い着地も遅い着地も取り逃がしうる。重い照合を毎回回すと、負荷が増えるだけである。
+- 着地を確かめた回に自分で閉じない拾いの見張りは、置く時点で拒否する。仕事が済んだ後も開いたままの短周期の見張りは増殖し、その増殖自体が防御の過剰反応になる（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md) の「寛容」）。こうした見張りには寿命も持たせる。着地が無いまま寿命が尽きたら、状態を1回報告して閉じる。
 
 ### 13. A stall is measured against the requester's intent ／ 停滞の判定基準は依頼者の意図
 
