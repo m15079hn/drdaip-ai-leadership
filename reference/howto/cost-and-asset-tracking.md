@@ -40,7 +40,7 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 **Principle.** Keep a ledger with one entry per delegation, and use it as measured evidence for judging operational changes.
 
 **In practice.**
-- Core fields per entry: the work key, the member and model, usage and cost (tokens and/or money; where unavailable, a substitute measure, marked as a substitute and with the reason), and elapsed time. Where the corresponding parts are in use, add optional fields: the priority tier (item 15, [`priority-and-gate-contract.md`](priority-and-gate-contract.md)), the load or congestion level at the time, and how many times and how much knowledge material was consulted (items 17–19, [`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)). Header row and worked examples: [`reference/cost-ledger.md`](../cost-ledger.md).
+- Core fields per entry: the work key, the member and model, the bucket (item 28, [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)), usage and cost (tokens and/or money; where unavailable, a substitute measure, marked as a substitute and with the reason), and elapsed time. Where the corresponding parts are in use, add optional fields: the priority tier (item 15, [`priority-and-gate-contract.md`](priority-and-gate-contract.md)), the load or congestion level at the time, and how many times and how much knowledge material was consulted (items 17–19, [`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)). Header row and worked examples: [`reference/cost-ledger.md`](../cost-ledger.md).
 - Never invent values. Distinguish "empty because the data does not exist" (`not_recorded`) from "empty because it was not collected" (`not_collected`), and record which.
 - Automate collection with an idempotent script, so running it twice does no harm, and build the run into the regular meeting procedure (or your regular review cycle if you do not hold meetings).
 - Judge changes (a new template, a compression, a tier change) by comparing before and after in this ledger, not by impression.
@@ -48,7 +48,7 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 **原則**：委嘱1件ごとに記帳する台帳を持ち、運用の変更を実測で評価する材料にする。
 
 **運用**：
-- 各行の基本の欄は、作業キー・職員とモデル・使用量と費用（トークン数と金額の一方または両方。取れない時は代替の物差しと、代替であることと理由）・所要時間とする。該当する仕組みを使っている場合は、任意の欄として、優先順位の区分（15、[`priority-and-gate-contract.md`](priority-and-gate-contract.md)）・その時の負荷や混雑の段階・知識を参照した回数と量（17〜19、[`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)）を加える。見出し行と記入例は [`reference/cost-ledger.md`](../cost-ledger.md)。
+- 各行の基本の欄は、作業キー・職員とモデル・バケット（28、[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）・使用量と費用（トークン数と金額の一方または両方。取れない時は代替の物差しと、代替であることと理由）・所要時間とする。該当する仕組みを使っている場合は、任意の欄として、優先順位の区分（15、[`priority-and-gate-contract.md`](priority-and-gate-contract.md)）・その時の負荷や混雑の段階・知識を参照した回数と量（17〜19、[`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)）を加える。見出し行と記入例は [`reference/cost-ledger.md`](../cost-ledger.md)。
 - 値を捏造しない。「記録が存在しないので空（`not_recorded`）」と「集めていないので空（`not_collected`）」を区別して残す。
 - 記帳は冪等な（2回走らせても害の無い）収集スクリプトで自動化し、定例の会議の手順へ組み込む（会議を持たない場合は定期の見直し手順へ組み込む）。
 - 変更（新しい雛形・圧縮・区分の変更）の良し悪しは、印象ではなくこの台帳の前後比較で判定する。
