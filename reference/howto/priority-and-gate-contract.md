@@ -15,6 +15,18 @@
 
 ---
 
+## Minimum start (do only this today) ／ 最小形（今日これだけやる）
+
+1. **One move today:** Label active work by work nature into three tiers (Tier 1: human on-the-spot requests, Tier 2: deadline deliverables, Tier 3: background jobs), and hold back Tier 3 whenever Tier 1 is waiting.
+2. **How to check it worked:** Check the actual start order during the next busy period to confirm background jobs did not jump ahead of an urgent human request.
+3. **Skip for now:** Full G1–G10 gate contracts, pre-registered governance exceptions, and automated gate regression suites can wait until you run a concurrency gate.
+
+1. **今日入れる1手**：現在の仕事を性質で3区分（第1＝責任者の随時依頼、第2＝期限付き納品物、第3＝裏の継続生産）に分け、第1区分が待つ間は第3区分を始めない規則だけを入れる。
+2. **確かめる印**：次に枠が詰まった時の開始順の記録で、裏の継続生産が責任者の随時依頼を追い越していないことを確かめる。
+3. **今日まだ要らないもの**：G1〜G10 のゲート最小契約の全面実装、事前登録の統治系例外、ゲート回帰試験一式は同時実行ゲートを入れてからでよい。
+
+---
+
 ## Solution ／ 解決（どうするか）
 
 When work competes for limited concurrency, rate limits, or compute, apply these rules together with whatever gate or queue your environment uses; in a small setup, the gate can simply be the judgment made at dispatch. The minimum contract assumed of any gate (G1–G10, plus how to set environment-relative numbers) is in [`reference/gate-minimum.md`](../gate-minimum.md).
@@ -59,9 +71,9 @@ A lower tier does not start while a higher tier has work waiting. Two kinds of w
 
 ## Why it works (Evidence from practice) ／ なぜ効くか（実地の裏付け）
 
-- **Item 15 — From practice (Tier 1 rule silently wiped out by a gate change):** At the second-highest congestion level, the concurrency cap allowed no non-core work at all, with no exception for Tier 1. The rule letting Tier 1 through had been written only for the hold state, and a later change folded that case into the level cap, where the rule no longer applied. On one day, the principal's on-the-spot requests were refused 20 times at that level and allowed none. "Tier 1 passes at that level" is now a regression case.
+- **Item 15 — From practice (a Tier 1 rule silently stopped applying after a gate change):** A rule letting Tier 1 through had been written only for the hold state. A later change folded that state into the cap of the second-highest congestion level, which allowed no non-core work at all, so the rule stopped applying without anyone deciding to drop it. On one day, the principal's on-the-spot requests were refused 20 times at that level and allowed none, and no one had expected it. Refusing all non-core work at that level is a sound policy in itself: it is the default of the sister skill `congestion-control` (non-core cap `0` at level 2, Tier 1 included). The failure was not the refusal but that the policy changed with no decision behind it. The lesson: write down how Tier 1 is treated at each level and under each hold, either refused (the sister skill's default) or passed by an explicit exception, and keep the chosen policy as a regression case in every state it covers (G10 in [`reference/gate-minimum.md`](../gate-minimum.md)).
 
-- **項目15・実例（後の変更で第1区分を通す決めが消滅した例）**：混雑の2番目に高い段階では、同時実行の上限が非核を一切通さず、第1区分の例外も無かった。第1区分を通す決めは、保持中の場面のためにだけ書かれていた。後の変更でその場面が段階の上限に吸収され、決めが効く場面は無くなった。ある日、責任者がその場で依頼した仕事は、この段階で20回拒否され、1回も通らなかった。以後、「第1区分はこの段階でも通る」を回帰のケースにしている。
+- **項目15・実例（ゲートの変更で、第1区分についての決めが黙って効かなくなった例）**：第1区分を通す決めは、保持中の場面のためにだけ書かれていた。後の変更で、その場面が混雑の2番目に高い段階の上限に吸収された。その段階の上限は非核を一切通さないため、誰も外すと決めないまま、決めが効かなくなった。ある日、責任者がその場で依頼した仕事はこの段階で20回拒否されて1回も通らず、誰もそれを予期していなかった。この段階で非核を全て拒否すること自体は成り立つ方針であり、姉妹スキル `congestion-control` の既定（level 2 の非核上限 `0`、第1区分も拒否）でもある。失敗は拒否そのものではなく、決定の無いまま方針が変わったことにある。教訓：各段階と各保持の状態で第1区分をどう扱うか（拒否＝姉妹スキルの既定、または明示した例外で通す）を書き残し、選んだ方針を、効くべき全ての状態で回帰のケースにする（[`reference/gate-minimum.md`](../gate-minimum.md) の G10）。
 
 ---
 
