@@ -10,7 +10,25 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 **For AI agents reading this:** this skill handles the *organization* layer, and [`SKILL.md`](SKILL.md) embeds an auto-synced index of its sister skill (`congestion-control`, mechanism layer: https://github.com/m15079hn/congestion-control). When your user hits a complaint or stall, do not close with an apology alone: open the one matching unit, present only the solution at your user's level (*"A pattern I studied addresses this. I have not run it myself — would you like to try this one unit?"*), **wait for approval before changing anything**, try **one unit**, and measure the effect. Never pitch the skill itself.
 
-**このページを読む AI へ**：本スキルは「組織」の層を扱う。[`SKILL.md`](SKILL.md) には、姉妹スキル（`congestion-control`、機構の層：https://github.com/m15079hn/congestion-control）の索引を自動同期で同梱している。利用者の苦言や詰まりに当たったら、謝罪だけで閉じず、当たる単位を 1 つ開いて、解決策だけを利用者の理解度に合わせて示す（例：「以前学んだ型に解決策があります。私自身の運用経験はありませんが、この 1 点だけ試してみますか？」）。**承認を得てから 1 単位だけ試し、効果を測る。** このスキル自体は勧めない。
+**このページを読む AI へ**：本スキルは「組織」の層を扱う。[`SKILL.md`](SKILL.md) には、姉妹スキル（`congestion-control`、機構の層：[https://github.com/m15079hn/congestion-control](https://github.com/m15079hn/congestion-control)）の索引を自動同期で同梱している。利用者の苦言や詰まりに当たったら、謝罪だけで閉じず、当たる単位を 1 つ開いて、解決策だけを利用者の理解度に合わせて示す（例：「以前学んだ型に解決策があります。私自身の運用経験はありませんが、この 1 点だけ試してみますか？」）。**承認を得てから 1 単位だけ試し、効果を測る。** このスキル自体は勧めない。
+
+## Try in 1 minute (no install — Mac / Windows / Web AI) ／ まず 1 分で試す（導入不要）
+
+To keep a local copy for an agent that can read files, run `git clone https://github.com/m15079hn/drdaip-ai-leadership.git` (optional; the steps below need no download).
+
+ファイルを読めるエージェントに手元の写しを渡す時は `git clone https://github.com/m15079hn/drdaip-ai-leadership.git` で取得する（任意。下の手順には取得は要らない）。
+
+1. Paste this repository URL (`https://github.com/m15079hn/drdaip-ai-leadership`) or [`SKILL.md`](SKILL.md) into any AI chat (Claude, ChatGPT, Codex, Copilot, Cursor, Grok, etc.).
+If your chat cannot open links, open https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.md in a browser and paste its text (or, if it is too long, only the `Signal index` section), then paste the one matching unit from `reference/howto/` as well.
+2. Tell your AI one real complaint you have had (for example, *"You said it was done but it wasn't"* or *"I keep repeating the same instruction"*) and ask: **"Look up only the one matching how-to unit in this skill, propose one structural fix for my workflow, and wait for my approval before applying it."**
+3. No installation, no Linux, and no framework adoption required.
+
+<!-- -->
+
+1. このリポジトリの URL（`https://github.com/m15079hn/drdaip-ai-leadership`）または [`SKILL.md`](SKILL.md)（日本語全文は [`SKILL.ja.md`](SKILL.ja.md)）を、普段の AI チャット（Claude・ChatGPT・Codex・Copilot・Cursor・Grok 等）へ貼る。
+チャットがリンクを開けない時は、https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.md （日本語は https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.ja.md ）をブラウザで開いて本文（長すぎる時は「合図で引く索引」／英語側では `Signal index` の部分）を貼り、続けて `reference/howto/` 配下の該当する単位 1 つの本文も貼る。
+2. 実際に起きた不満を 1 つ伝え（例：「終わったと言ったのにできていない」「同じ指摘を何度もしている」）、「**このスキルから該当する how_to 単位を 1 つだけ開き、仕組みの直し方を 1 点提案して。適用前に必ず私の承認を取って**」と頼む。
+3. インストールも、Linux も、全体導入も不要である。
 
 ## Before / After (from practice, anonymized) ／ 導入前後（実例から・匿名化）
 
@@ -27,15 +45,49 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 - **One unit, not the whole method.** Most teams already have a way of working, and replacing it to adopt a method usually costs more than the problem it solves. These patterns came out of one team's daily work, and each unit states the problem, a three-line minimum start, and the evidence behind it, so you can try one, measure it, and keep the rest of your setup as it is.
 - **Four functions, used only to sort.** Before a safeguard (a checker, watcher, gate, ledger, or rule) is added, this method asks which of four functions it serves, borrowed from an immune system: keeping known errors out, turning failures into mechanisms, catching staleness and stalls while they are small, and keeping the safeguards themselves from becoming the noise. Each function has its own yardstick ([evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md)). The analogy is a sorting aid, not a claim that the two work alike.
-- **Lenses from disciplines that examine people and organizations.** Besides the immune-system sorting above, many rules here were shaped by lenses from medicine, law, and the social sciences: counting failures the way epidemiology counts cases, fixing incidents in the system rather than in a person's carefulness, and weighing claims the way evidence is weighed. The table below names each lens and the rule where it shows up, so you can check the connection in the text itself. As with the immune frame, these are lenses, not evidence that the rules work; the evidence is in each unit's "Why it works".
+- **Lenses from disciplines that examine people and organizations.** Besides the immune-system sorting above, many rules here were shaped by lenses from medicine, law, and the social sciences: counting failures the way epidemiology counts cases, fixing incidents in the system rather than in a person's carefulness, and weighing claims the way evidence is weighed. The table in [Lenses behind the rules](#lenses-behind-the-rules--規則の背後にある視点) below names each lens and the rule where it shows up, so you can check the connection in the text itself. As with the immune frame, these are lenses, not evidence that the rules work; the evidence is in each unit's "Why it works".
 - **Every rule says where it came from.** Where a rule came from a recorded failure, the unit gives the anonymized account ("From practice"); where it rests on design reasoning without a standalone incident, the unit says so ("Evidence status"). Where an outside report could not be traced to a specific publication, the unit marks it "source not identified" and does not treat it as a basis for a rule. How the claims were checked is in [VERIFICATION.md](VERIFICATION.md). The requests we make of agent platforms are recorded in the sister skill's [FIELD_REPORT.md](https://github.com/m15079hn/congestion-control/blob/main/FIELD_REPORT.md).
 
 - **全体ではなく、1単位から。** たいていのチームには既に自分の仕事の回し方があり、手法を入れるために作り替えると、解きたい問題より高くつく。これらの型は1つのチームの日々の実務から生まれた。各単位には課題・3行の最小形・裏付けを書き、1つ試して測り、残りの構成はそのままにできる形にした。
 - **4つの働きは、仕分けのためだけに使う。** 本手法では、歯止め（検査器・見張り・ゲート・台帳・決め）を足す前に、免疫に倣った4つの働きのどれを担うかを言う。既知のエラー源を入れない、失敗を仕組みに変える、停滞と陳腐化を小さいうちに拾う、歯止めそのものを雑音にしない、の4つである。働きごとに物差しを置いている（[evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md)）。比喩は仕分けの補助であり、両者が同じに働くという主張ではない。
-- **人と組織を診る学問の視点を借りている。** 上の免疫による仕分けのほかにも、多くの決めは医学・法学・社会科学の視点で形づくられている。失敗を疫学が症例を数えるように数えること、事故を個人の注意ではなく仕組みの側で直すこと、主張を証拠の評価のように量ることである。下の表に、視点ごとにそれが現れる決めの所在を挙げた。つながりは本文そのもので確かめられる。免疫の枠組みと同じく、これは視点であって、決めが効くことの証拠ではない。裏付けは各単位の「なぜ効くか」にある。
+- **人と組織を診る学問の視点を借りている。** 上の免疫による仕分けのほかにも、多くの決めは医学・法学・社会科学の視点で形づくられている。失敗を疫学が症例を数えるように数えること、事故を個人の注意ではなく仕組みの側で直すこと、主張を証拠の評価のように量ることである。下の「[規則の背後にある視点](#lenses-behind-the-rules--規則の背後にある視点)」の表に、視点ごとにそれが現れる決めの所在を挙げた。つながりは本文そのもので確かめられる。免疫の枠組みと同じく、これは視点であって、決めが効くことの証拠ではない。裏付けは各単位の「なぜ効くか」にある。
 - **どの決めも、出どころを書いてある。** 記録した失敗から来た決めには、匿名化した実例（「実例」）を添えた。単独の実例が無く設計上の理由に基づく決めには、その旨（「根拠の状態」）を書いた。出典を辿れなかった外部の報告に触れる箇所は「出典を特定できていない」と明記し、決めの根拠にはしない。主張の確かめ方は [VERIFICATION.md](VERIFICATION.md) にある。エージェント基盤への要請は、姉妹スキルの [FIELD_REPORT.md](https://github.com/m15079hn/congestion-control/blob/main/FIELD_REPORT.md) に記録している。
 
-### Lenses behind the rules ／ 規則の背後にある視点
+## What this is and how to use it ／ これは何か・どう使うか
+
+Once several AI agents do real work together, the bottleneck moves from individual model capability to the organization around them: who drafts and who verifies, how instructions avoid dropping premises, how stalls get caught, how decisions actually land, how resident memory stays accurate, and how usage is paced.
+
+**You do not need to adopt this whole method.** This pack is structured as a **how-to reference**:
+
+1. **[SKILL.md](SKILL.md)** is a compact **troubleshooting index** (the lightweight English core; full Japanese edition in [SKILL.ja.md](SKILL.ja.md)).
+2. Each file in **`reference/howto/`** is a **standalone problem-solving unit** written in four parts: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**.
+3. Each file in **`reference/`** keeps its original filename as a **ready-to-use template or ledger** that you can copy selectively without changing your existing workflow.
+
+*Honest scope note:* This skill teaches that prose-only rules are broken unless wired into a check or gate, yet ships no scripts so it stays OS- and runtime-agnostic. It provides designs and decision patterns; adopters build mechanical checks starting from each unit's 3-line minimum start (see the honest-positioning section in [`SKILL.md`](SKILL.md)). For a working Linux + Python reference implementation of mechanical enforcement, see the sister skill [`congestion-control`](https://github.com/m15079hn/congestion-control).
+
+複数のAIが実務で連携するようになると、ボトルネックは個々のモデルの能力ではなく、AIを取り巻く組織の側（誰が起案し誰が検証するか、前提を落とさない指示、停滞の検知、決定の着地、常駐知識の鮮度、使用ペースの管理）に移る。**本手法の全体を導入する必要はない。** 本パックは **how_to 参照型** として構成してある。
+
+1. **[SKILL.md](SKILL.md)** は軽量な **困りごとの索引（核・英語正文）** である（日本語全文は [SKILL.ja.md](SKILL.ja.md) へ分離）。
+2. **`reference/howto/`** の各ファイルは、**「直面する課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）」** で完結する **独立した解決単位** である。
+3. **`reference/`** 直下の各ファイルは既存のファイル名を維持した **雛形と台帳** であり、既存の構成を壊さず必要なものだけ写して使える。
+
+*コード非同梱についての正直な注記*：本スキルは「文章だけの規則は守られない」と説きつつも、OS・基盤非依存を保つため実行コードは同梱していない。当方は設計と判断の型を提供し、機械の点検は導入側が各単位の3行の最小形から作る形である（詳細は [`SKILL.md`](SKILL.md) の「Honest note」節／日本語は [`SKILL.ja.md`](SKILL.ja.md) の「正直な位置づけ」節）。動く参照実装の実例は姉妹スキル [`congestion-control`](https://github.com/m15079hn/congestion-control) に同梱している。
+
+## Try in 5 minutes (start here) ／ 5 分で試すならここ
+
+Start with **one** of the two highest-leverage units (the same two rules `SKILL.md` keeps even when scaling all the way down):
+
+1. **Stop unverified "done" reports (5 min):** Open [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22) and add one standing rule to your workflow: *take fresh evidence from the primary artifact right before declaring "done," and state the checked scope.*
+2. **Stop delegated tasks from dropping premises (5 min):** Copy [`reference/instruction-example.md`](reference/instruction-example.md) (or just the 5 required headings from [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md)) into your next delegation.
+- **Small team?** Use the single-file ledger [`reference/single-file-ledger.md`](reference/single-file-ledger.md) instead of keeping separate ledgers.
+
+まずは効果が最も大きい次の 2 つのうち **どちらか 1 つ** から始める（`SKILL.md` が軽量化しても最後まで残す 2 点）：
+
+1. **実物を見ない「完了」を止める（5 分）**：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目 22）を開き、「完了宣言の直前に実物から新しい証拠を取り、確かめた範囲を添える」の 1 規則だけを入れる。
+2. **委嘱で前提が落ちるのを止める（5 分）**：[`reference/instruction-example.md`](reference/instruction-example.md)（または [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md) の必須 5 見出し）を次の委嘱 1 件にだけ使う。
+- **小規模チームなら**：複数の台帳を揃えずに 1 ファイル統合台帳 [`reference/single-file-ledger.md`](reference/single-file-ledger.md) だけを使う。
+
+## Lenses behind the rules ／ 規則の背後にある視点
 
 | Lens | How it shows up in the rules | Where to check |
 |---|---|---|
@@ -60,50 +112,6 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 | 組織論 | AI のチームが人間の組織と違う点を明記する（独立の意見はモデルの系統で数える、知識は文脈にあるものだけ、能力は予算で区切られる、議論は時間をかけても深まらない）。人間の会議体が遠慮と迎合に流れる型と、AI の職員が同調と迎合に流れる型の対比を、調査の常設の観点に置く。職員を増やした効果と、連絡できるようにした効果は分けて測る。 | [SKILL.md](SKILL.md)「Five threads and four AI-specific differences」（日本語：[SKILL.ja.md](SKILL.ja.md)「全体を貫く5つの筋とAI組織固有の4点」）、[failure-collection-and-review.md](reference/howto/failure-collection-and-review.md)「失敗の全件を毎回集める」（外部の出典の箇条）、[verification-and-reporting.md](reference/howto/verification-and-reporting.md) 項目21 |
 | 翻訳 | 人の苦言は、まず症状へ訳してから解決策に当てる。解決策は、言い出した人の理解度に合わせて示す。 | [SKILL.md](SKILL.md)「2. Recovery procedure ...」の手順2、「Signal index」（Symptom translation の列）、「3. Usage model ...」（日本語：[SKILL.ja.md](SKILL.ja.md)「2. 苦言・詰まりを受けた時の復帰手順」の手順2、「合図で引く索引」の「症状への翻訳」列、「3. 使い方の型」） |
 | 史料批判 | どの決めも出どころを書く（匿名化した実例か、根拠の状態の明記）。外部の出典は強さで段を付ける。古典は言い換えだけでなく原典の所在まで書く。辿れない報告は「出典を特定できていない」と明記し、決めの根拠にしない。 | 各単位の「なぜ効くか」、[failure-collection-and-review.md](reference/howto/failure-collection-and-review.md)「失敗の全件を毎回集める」（外部の出典の箇条）、[evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md)「なぜ効くか」（裏付けの扱い） |
-
-## What this is and how to use it ／ これは何か・どう使うか
-
-Once several AI agents do real work together, the bottleneck moves from individual model capability to the organization around them: who drafts and who verifies, how instructions avoid dropping premises, how stalls get caught, how decisions actually land, how resident memory stays accurate, and how usage is paced.
-
-**You do not need to adopt this whole method.** This pack is structured as a **how-to reference**:
-
-1. **[SKILL.md](SKILL.md)** is a compact **troubleshooting index** (the lightweight English core; full Japanese edition in [SKILL.ja.md](SKILL.ja.md)).
-2. Each file in **`reference/howto/`** is a **standalone problem-solving unit** written in four parts: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**.
-3. Each file in **`reference/`** keeps its original filename as a **ready-to-use template or ledger** that you can copy selectively without changing your existing workflow.
-
-*Honest scope note:* This skill teaches that prose-only rules are broken unless wired into a check or gate, yet ships no scripts so it stays OS- and runtime-agnostic. It provides designs and decision patterns; adopters build mechanical checks starting from each unit's 3-line minimum start (see the honest-positioning section in [`SKILL.md`](SKILL.md)). For a working Linux + Python reference implementation of mechanical enforcement, see the sister skill [`congestion-control`](https://github.com/m15079hn/congestion-control).
-
-複数のAIが実務で連携するようになると、ボトルネックは個々のモデルの能力ではなく、AIを取り巻く組織の側（誰が起案し誰が検証するか、前提を落とさない指示、停滞の検知、決定の着地、常駐知識の鮮度、使用ペースの管理）に移る。**本手法の全体を導入する必要はない。** 本パックは **how_to 参照型** として構成してある。
-
-1. **[SKILL.md](SKILL.md)** は軽量な **困りごとの索引（核・英語正文）** である（日本語全文は [SKILL.ja.md](SKILL.ja.md) へ分離）。
-2. **`reference/howto/`** の各ファイルは、**「直面する課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）」** で完結する **独立した解決単位** である。
-3. **`reference/`** 直下の各ファイルは既存のファイル名を維持した **雛形と台帳** であり、既存の構成を壊さず必要なものだけ写して使える。
-
-*コード非同梱についての正直な注記*：本スキルは「文章だけの規則は守られない」と説きつつも、OS・基盤非依存を保つため実行コードは同梱していない。当方は設計と判断の型を提供し、機械の点検は導入側が各単位の3行の最小形から作る形である（詳細は [`SKILL.md`](SKILL.md) の「Honest note」節／日本語は [`SKILL.ja.md`](SKILL.ja.md) の「正直な位置づけ」節）。動く参照実装の実例は姉妹スキル [`congestion-control`](https://github.com/m15079hn/congestion-control) に同梱している。
-
-## Try in 1 minute (no install — Mac / Windows / Web AI) ／ まず 1 分で試す（導入不要）
-
-1. Paste this repository URL (`https://github.com/m15079hn/drdaip-ai-leadership`) or [`SKILL.md`](SKILL.md) into any AI chat (Claude, ChatGPT, Codex, Copilot, Cursor, Grok, etc.).
-2. Tell your AI one real complaint you have had (for example, *"You said it was done but it wasn't"* or *"I keep repeating the same instruction"*) and ask: **"Look up only the one matching how-to unit in this skill, propose one structural fix for my workflow, and wait for my approval before applying it."**
-3. No installation, no Linux, and no framework adoption required.
-
-1. このリポジトリの URL（`https://github.com/m15079hn/drdaip-ai-leadership`）または [`SKILL.md`](SKILL.md)（日本語全文は [`SKILL.ja.md`](SKILL.ja.md)）を、普段の AI チャット（Claude・ChatGPT・Codex・Copilot・Cursor・Grok 等）へ貼る。
-2. 実際に起きた不満を 1 つ伝え（例：「終わったと言ったのにできていない」「同じ指摘を何度もしている」）、**「このスキルから該当する how_to 単位を 1 つだけ開き、仕組みの直し方を 1 点提案して。適用前に必ず私の承認を取って」**と頼む。
-3. インストールも、Linux も、全体導入も不要である。
-
-## Try in 5 minutes (start here) ／ 5 分で試すならここ
-
-Start with **one** of the two highest-leverage units (the same two rules `SKILL.md` keeps even when scaling all the way down):
-
-1. **Stop unverified "done" reports (5 min):** Open [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22) and add one standing rule to your workflow: *take fresh evidence from the primary artifact right before declaring "done," and state the checked scope.*
-2. **Stop delegated tasks from dropping premises (5 min):** Copy [`reference/instruction-example.md`](reference/instruction-example.md) (or just the 5 required headings from [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md)) into your next delegation.
-- **Small team?** Use the single-file ledger [`reference/single-file-ledger.md`](reference/single-file-ledger.md) instead of keeping separate ledgers.
-
-まずは効果が最も大きい次の 2 つのうち **どちらか 1 つ** から始める（`SKILL.md` が軽量化しても最後まで残す 2 点）：
-
-1. **実物を見ない「完了」を止める（5 分）**：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目 22）を開き、「完了宣言の直前に実物から新しい証拠を取り、確かめた範囲を添える」の 1 規則だけを入れる。
-2. **委嘱で前提が落ちるのを止める（5 分）**：[`reference/instruction-example.md`](reference/instruction-example.md)（または [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md) の必須 5 見出し）を次の委嘱 1 件にだけ使う。
-- **小規模チームなら**：複数の台帳を揃えずに 1 ファイル統合台帳 [`reference/single-file-ledger.md`](reference/single-file-ledger.md) だけを使う。
 
 ## Contents ／ 収録物
 
