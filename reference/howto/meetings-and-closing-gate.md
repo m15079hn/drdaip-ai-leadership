@@ -128,7 +128,7 @@
 **Principle.** A meeting decision is not treated as recorded until it is entered in the ledger, one decision per line.
 
 **In practice.**
-- Each line holds: an id, the decision, who decided it, when, the owner, the deadline, where it is applied (required), the verification evidence, when it was verified, the supersession links (supersedes / superseded by), and a status (`open`, `delegated`, `applied`, `verified`, `superseded`, `text-only`). Header row and one example line: [`reference/decision-ledger.md`](../decision-ledger.md).
+- Each line holds: an id, the agenda id (`—` when not from an agenda item), the decision, who decided it, when, the owner, the deadline, where it is applied (required), the verification evidence, when it was verified, the supersession links (supersedes / superseded by), and a status (`open`, `delegated`, `applied`, `verified`, `superseded`, `text-only`). Header row and one example line: [`reference/decision-ledger.md`](../decision-ledger.md).
 - When a decision has been checked, fill in its evidence on the spot. Do not leave it for later.
 - The ledger feeds the closing gate (item 8): a row with an empty application target or without verification evidence does not close on the ledger — it is not marked `verified` — and its status stays `open`, `delegated`, or `applied` until verification evidence is filled in (a disposal verb `raise` or `wait` recorded in the evidence column under the closing-gate bullet below is not verification evidence). How such a row counts at the closing gate is defined in the closing-gate bullet below. The one exception that closes without real-world verification evidence is a row disposed of as text-only under the application-target bullet below: it closes under that bullet's own rule.
 - Make the yardstick for completion match the definition of closing: a row that counts as passing under the closing-gate treatment below is not counted as incomplete before its deadline or expected occurrence. Once that point passes without what the row was awaiting — verification evidence for a `delegated` or `applied` row, the decision for a `raise` or `wait` row, or whichever of the two corresponds to the earlier point for a `delegated` row disposed of as `wait` — it counts as incomplete.
@@ -147,7 +147,7 @@
 **原則**：会議の決定は、1件1行の台帳へ記入するまで、記録を閉じたものとして扱わない。
 
 **運用**：
-- 各行は、識別子・決定・決めた者・日時・担い手・期限・適用先（必須）・検証の証跡・検証日時・上書きの関係（何を置き換え、何に置き換えられたか）・状態（`open`・`delegated`・`applied`・`verified`・`superseded`・`text-only`）を持つ。見出し行と記入例1行は [`reference/decision-ledger.md`](../decision-ledger.md)。
+- 各行は、識別子・議題ID（議題から出たものでない時は `—`）・決定・決めた者・日時・担い手・期限・適用先（必須）・検証の証跡・検証日時・上書きの関係（何を置き換え、何に置き換えられたか）・状態（`open`・`delegated`・`applied`・`verified`・`superseded`・`text-only`）を持つ。見出し行と記入例1行は [`reference/decision-ledger.md`](../decision-ledger.md)。
 - 照合が済んだ決定は、その場で証跡を埋める。後回しにしない。
 - 台帳は閉会ゲート（8）の材料になる。適用先か検証の証跡が無い行は、台帳上は閉じない（`verified` にしない）。検証の証跡が埋まるまで状態は `open`・`delegated`・`applied` のいずれかに留まる（下の閉会ゲートの箇条で証跡の欄へ書く処分の語 `raise`・`wait` は検証の証跡ではない）。閉会ゲート上の扱いは、下の閉会ゲートの箇条で定める。実物の検証の証跡なしに閉じる唯一の例外は、下の適用先の箇条で文章だけで残すと処分した行であり、その箇条の規則で閉じる。
 - 完了の判定の物差しと、閉じ方の定義を揃える。下の閉会ゲートの扱いで通るものとして数える行は、期限または予定の回より前に未完了と数えない。それを過ぎても待っていたもの（`delegated`・`applied` の行なら検証の証跡、「判断者へ出す／待つ」の行なら決定、`delegated` のまま「待つ」行なら先に過ぎた時点に対応する検証の証跡または決定）が無ければ、未完了と数える。
