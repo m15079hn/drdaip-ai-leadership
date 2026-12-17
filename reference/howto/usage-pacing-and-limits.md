@@ -17,11 +17,11 @@
 
 ## Minimum start (do only this today) ／ 最小形（今日これだけやる）
 
-1. **One move today:** Identify your billing model (resetting fixed allowance vs. pay-as-you-go), and whenever a member hits a rate or usage limit today, read the actual reset time (with time zone) from the source and register one concrete resume reminder instead of leaving it stalled.
+1. **One move today:** Identify your billing model (resetting fixed allowance, pay-as-you-go, or expiring fixed grant), and whenever a member hits a rate or usage limit today, read the actual reset time (with time zone) from the source and register one concrete resume reminder instead of leaving it stalled.
 2. **How to check it worked:** Confirm the reset time matches the live source (including time zone) and the paused task restarts promptly after reset rather than slipping to the next day.
 3. **Skip for now:** Automated pace-ratio watchers, standing per-member refill queues, and shared-pool norm pruning can be added once multi-member usage scales up.
 
-1. **今日入れる1手**：自環境の課金形態（周期リセットの定額枠か従量課金か）を明記し、上限に当たった時は実物からリセット時刻（タイムゾーン付き）を読んで単発の再開予定をその場で登録する。
+1. **今日入れる1手**：自環境の課金形態（周期リセットの定額枠・従量課金・失効つき固定付与の別）を明記し、上限に当たった時は実物からリセット時刻（タイムゾーン付き）を読んで単発の再開予定をその場で登録する。
 2. **確かめる印**：記録したリセット時刻が実物とゾーンごと一致し、枠が戻った後に止まった仕事が翌日送りにならず再開・着地することを確かめる。
 3. **今日まだ要らないもの**：ペース比の自動監視、職員別の常備キュー補充、共有枠の定期刈り込みは稼働規模が増えてからでよい。
 
@@ -32,10 +32,12 @@
 Apply these rules according to your billing model:
 - On a **fixed allowance that resets each period**, aim for steady use that neither runs out early nor expires unused.
 - On **pay-as-you-go or a capped budget**, aim to stay within the budget; budget left unspent is savings, not waste.
+- On a **fixed grant that expires and does not reset** (for example, prepaid credit with an end date), aim to use it on real work by the expiry. Read its pace as the real pace: the share of the grant consumed, divided by the share of the time from grant to expiry that has elapsed.
 
 本単位は利用環境の課金形態に合わせて当てる。
 - **周期ごとにリセットされる定額の枠**：早く尽きることも、使わずに失効することもない安定した使い方を目指す。
 - **従量課金や上限付きの予算**：予算の内側に収めることを目指す。使わずに残った予算は節約であり、無駄ではない。
+- **リセットされず、期限で失効する固定の付与**（例：終了日のある前払いのクレジット）：期限までに、実際の仕事で使い切ることを目指す。ペースは実質ペースで読む。付与のうち消化した割合を、付与から失効までの期間のうち経過した割合で割ったものである。
 
 ### 28. Pace management ／ 使用量のペース管理
 
@@ -44,10 +46,12 @@ Apply these rules according to your billing model:
 **In practice.**
 - In the pacing, allocation, rebalancing, and capacity-request bullets below, read references to a member's usage or allowance as the **bucket** (whether one member draws on several buckets or several members share one bucket), and name both the bucket and the members drawing on it in reports. Bullets on consumption sources, shared-pool duty holders, and per-member concurrency ceilings still refer to the member itself.
 - **Primary bucket tight while another has room:** When the bucket a piece of work would normally use (its primary bucket) is over pace, but another bucket that the same member, or an equally fit member, can use is under pace, do not send the work back. Issue a warning instead, and pair it with a disposition record: which bucket was tight, whether the work moved to the bucket with room or stayed on the primary and why, and who decided. A warning without its disposition record does not count as handled. This is an allocation rule between buckets. It does not change the load gate, where a refusal still means stop (G1, [`reference/gate-minimum.md`](../gate-minimum.md)).
-- **Under pace:** On a fixed allowance that resets each period, give that member the next piece of useful queued work, so that paid capacity does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
+- **Expiring fixed grant (real pace):** For a bucket funded by a fixed grant that expires and does not reset (defined above), use the real pace in place of the periodic pace ratio wherever the ratio is read: the over/under judgment, the allocation rule between buckets, and any gate that sends work back for being over pace. Read by a periodic ratio, the grant is judged against a period it does not have: work is sent back from a bucket that is not running short, or the grant expires unused.
+- **Under pace:** On a fixed allowance that resets each period, or on an expiring fixed grant, give that member the next piece of useful queued work, so that paid capacity or expiring credit does not expire unused. On pay-as-you-go, do not create work just to spend the budget.
 - On a fixed allowance, make allocation the routine check's default action, not a point for discussion. At every routine check, for each member whose period resets soon and whose pace ratio is below your under-pace line, take real queued work, heaviest first, and carry it through to dispatch within that same check. "Judgment withheld" is not a reason to dispatch nothing. Use real work only; never invent work to spend the allowance, and stay inside the safety and concurrency limits below.
 - Give each member a standing queue of real work that fits it, so that allocation always has something to hand out. Detect by machine when a queue is running dry and refill it from the backlog before it empties, not after the member has sat idle. When choosing whom to feed first, take the members projected to end the period below your under-pace line ahead of the rest. Stop discretionary dispatch that would give more work to members already over pace. Work already in their queues may still move to another member under the over-pace rebalance below. Bring the allocation material (each member's pace ratio, queue depth, and projected position at the end of the period) to the regular meeting as an input, so that the meeting looks at the same figures the routine check acts on.
 - **Over pace:** Rebalance before the limit hits, by moving work to another member, adjusting intervals, or narrowing scope.
+- Give the routine check a fixed "member state" column. For each member and each bucket it draws on, show the pace ratio (or the real pace, for an expiring grant), the real remaining amount in that bucket, and the decision taken. When a bucket stays above a set threshold on consecutive checks, or crosses a higher threshold once, decide on the spot — with the real remaining amount stated alongside — whether to shift work to another bucket with room (under the primary-tight rule above), move work to another member, or rest the member (resting the member as a whole only when all buckets it can use are tight or exhausted). Whoever runs the check decides; the principal is not waited for. Members or buckets below the floor go in the same table with their allocation decision. Hold the thresholds and consecutive-check count once, in the checker that judges them (item 19, [`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)).
 - Build the trigger for asking for more capacity into the pace watcher itself. When rebalancing, moving work, and narrowing scope still leave a member projected to run out before its period resets, the watcher raises a request for additional capacity to whoever decides on spending, at the moment the projection appears, with the pace ratio and the projected time of exhaustion. Do not wait until the allowance is gone to report it; by then the work has already stopped.
 - Do not hide early-period slack. Withholding judgment until a large share of the period has passed conceals unused capacity in the first half. Set the threshold for flagging a member as under pace low enough to catch it.
 - Build the pace review into the routine check (or your periodic review cycle if you do not run routine checks). When nothing is over or under, say so explicitly; silence is not a report.
@@ -61,10 +65,12 @@ Apply these rules according to your billing model:
 **運用**：
 - 下のペース判定・配分・均し・追加枠の具申の各箇条で、使用量や枠の単位として出てくる「職員」は**バケット**と読む（1人の職員が複数のバケットを使う場合も、複数の職員が1つのバケットを共有する場合も同じ）。報告ではバケットと、それを使う職員を併記する。なお、消費の出所の切り分け・共有枠の当番の名指し・1人あたりの同時占有の天井に関する箇条では、「職員」はそのまま職員自身を指す。
 - **主バケットが逼迫し、別のバケットに余りがある時**：仕事が通常使うバケット（主バケット）がペースを超えていても、同じ職員か同等に適した職員が使える別のバケットがペースを下回っているなら、差し戻さない。代わりに警告を出し、処分の記録を対にする。記録するのは、どのバケットが逼迫したか、仕事を余りのあるバケットへ移したか主バケットに留めたか（留めたならその理由）、誰が決めたか、である。処分の記録の無い警告は、対処したものに数えない。これはバケットの間の配分の決めであり、負荷のゲートは変えない。ゲートでは、拒否はこれまでどおり停止である（G1、[`reference/gate-minimum.md`](../gate-minimum.md)）。
-- **余っている職員**：周期ごとにリセットされる定額の枠なら、待っている有益な仕事を次に投入し、払った枠を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
+- **失効つきの固定付与（実質ペース）**：リセットされず期限で失効する固定の付与（上で定義）で賄うバケットは、ペース比を読む全ての所で、周期のペース比の代わりに実質ペースを使う。過不足の判定、バケット間の配分の規則、ペース超過を理由に仕事を差し戻すゲートである。周期のペース比で読むと、付与は持っていない周期に照らして判定される。足りなくなっていないバケットから仕事が差し戻されるか、付与が使われないまま失効する。
+- **余っている職員**：周期ごとにリセットされる定額の枠、または期限で失効する固定の付与なら、待っている有益な仕事を次に投入し、払った枠や付与を使わないまま失効させない。従量課金なら、予算を消化するためだけに仕事を作らない。
 - 定額の枠では、配分を定例点検の議論の対象ではなく既定の動作にする。定例点検の各回で、リセットが近く、ペース比が余剰の線を下回る職員がいれば、実在の積み残しから重い順に取り、その回のうちに投入まで済ませる。「判定保留」は、何も投入しない理由にならない。使うのは実在の仕事だけである。枠を使うために仕事を作らず、下に述べる安全の上限と同時実行の上限の内側に留める。
 - 職員ごとに、その職員に合う実在の仕事の常備キューを持たせ、配分の時に渡すものが常にある状態にする。キューが尽きかけたことを機械で検知し、職員が手待ちになってからではなく、空になる前に積み残しから補充する。誰に先に渡すかは、期間の終わりに余剰の線を下回る見込みの職員を先に拾う。すでにペースを超えている職員へ、さらに仕事を渡す裁量の投入は止める。そのキューに既にある仕事は、下の超過側の均しに従い、別の職員へ動かしてよい。配分の材料（職員ごとのペース比・キューの残り・期間の終わりの見込み）は定例の会議へ入力として出し、会議が定例点検と同じ数字を見るようにする。
 - **超過している職員**：上限に達する前に、別の職員への振り分け・間隔の調整・範囲の絞り込みで均す。
+- 定例点検に、固定の「員の状態」欄を置く。職員ごと、かつその職員が使うバケットごとに、ペース比（失効つきの付与では実質ペース）、そのバケットの実質の残量、取った判断を示す。あるバケットで決めた閾値を超えた状態が連続する点検で続くか、より高い閾値を1回超えたら、実質の残量を添えて、余りのある別バケットへ移すか（上の主バケット逼迫の決めによる）、仕事を別の職員へ付け替えるか、休ませるかをその場で決める（職員全体を休ませるのは、使える全てのバケットが逼迫または枯渇した時に限る）。決めるのは点検を回す者であり、責任者を待たない。下限を割った職員やバケットも、配分の判断とともに同じ表で扱う。閾値と連続回数は、判定する検査器の1か所にだけ持つ（19、[`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)）。
 - 追加の枠を求める発動の条件を、ペースの見張り自体に組み込む。振り分け・移し替え・範囲の絞り込みを尽くしても、ある職員の枠が期間のリセット前に尽きる見通しが立ったら、見張りはその時点で、支出を決める者へ追加の枠の要否を上げる。ペース比と、尽きる見込みの時刻を添える。尽きてから報告しない。その時には仕事は既に止まっている。
 - 前半の余りを隠さない。期間の大半が過ぎるまで判定を保留すると、前半の余剰が見えなくなる。余剰候補とする閾値は、それを拾える低さに置く。
 - ペースの評価は定例点検（定例点検が無い場合は定期の見直し）に組み込む。過不足が無い時もその旨を明記する。無言は報告ではない。
@@ -102,6 +108,8 @@ Apply these rules according to your billing model:
 - **Item 28 — Evidence status (escalation trigger):** *Adopted on design grounds at the principal's request; no live firing of the trigger has been recorded yet.*
 - **Item 28 — Evidence status (standing queues and who is fed first):** *No standalone `From practice` incident is cited. The withholding-threshold incident and the shared-pool report do not record this queue. Added on design grounds so that the allocation rule has work to hand out.*
 - **Item 28 — Evidence status (per-bucket pacing, whole-member hold only on full exhaustion, and primary-tight warning with disposition record):** *No standalone `From practice` incident is cited here. Added on design grounds so that one exhausted or tight bucket does not stall unrelated buckets.*
+- **Item 28 — From practice (an expiring grant read by the periodic ratio):** A member funded by a one-time grant with an expiry was read with the ordinary periodic pace ratio, and the allocation gate kept marking it for send-back. Measured as the share consumed against the time to expiry, it was not over pace. The gate now reads such buckets by their real pace.
+- **Item 28 — From practice (figures reported, no one deciding):** Routine checks reported members' pace figures, but had no column for the members' state and no one assigned to act on them; members ran over pace through several checks until the principal noticed. The member-state column and the on-the-spot decision were added in response.
 - **Item 29 — From practice (short window cleared within the same morning):** The daily meeting's written procedure said that if the drafting member's short usage window was exhausted, the meeting would move to the next day's run. The principal rejected this: the meeting is held every day, and when the window is exhausted it waits for the reset and finishes the same morning. A short window clears within the meeting's cycle, so a one-time wake-up after the reset is the right handling.
 
 - **項目28・実例（30%経過まで判定を保留したため前半の余剰を見過ごした例）**：ある職員は、期間の経過18%に対して枠の8.4%しか使っておらず、ペース比は0.47だった。しかし、期間の30%が過ぎるまでは余りを判定しない決めだったため、定例点検は「余剰なし」と報告し、余りは見過ごされた。
@@ -109,6 +117,8 @@ Apply these rules according to your billing model:
 - **項目28・根拠の状態（具申の発動条件）**：*責任者の求めに基づき設計上の理由で採った。発動の実地記録はまだ無い。*
 - **項目28・根拠の状態（常備キューと、先に渡す相手）**：*引用できる単独の実例記録は無い。判定保留の閾値の実例と、共有枠の外部の報告は、このキューを記録していない。配分の時に渡す仕事があるようにするため、設計上の理由で足した。*
 - **項目28・根拠の状態（バケット単位の判定・全バケット枯渇時のみの全体保留・主バケット逼迫時の警告と処分記録）**：*ここには引用できる単独の実例記録は無い。1つのバケットの逼迫や枯渇で別のバケットの仕事まで止めないよう、設計上の理由で足した。*
+- **項目28・実例（失効つきの付与を周期のペース比で読んだ例）**：期限つきの一回限りの付与で動く職員を、通常の周期のペース比で読んだため、配分のゲートが差し戻しの対象に挙げ続けた。消化した割合を失効までの経過で割って測ると、超過ではなかった。以後、こうしたバケットは実質ペースでゲートが読む。
+- **項目28・実例（数字は報告されたが、誰も決めなかった例）**：定例点検は職員のペースの数字を報告していたが、員の状態の欄も、それを受けて動く担い手も無かった。職員は責任者が気付くまで、数回の点検にわたってペースを超えて走った。これを受けて、員の状態欄とその場の判断を足した。
 - **項目29・実例（短い使用枠の枯渇を翌日送りにする手順が退けられた例）**：毎日の会議の手順書には、起案担当の短い使用枠が尽きていたら翌日の回へ回す、と書いてあった。責任者はこれを退けた。会議は毎日開き、枠が尽きている時はリセットを待って、その朝のうちに仕上げる。短い枠は会議の周期の内側で戻るので、リセット直後に単発で起こし直すのが正しい扱いである。
 
 ---
