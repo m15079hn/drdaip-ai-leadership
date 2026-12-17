@@ -130,6 +130,7 @@
 - **Separate summary from evidence:** Keep logs, command outputs, diffs, and full item lists in a referenced file or a clearly separated detail block below the summary. Do not force the principal to read tool-by-tool traces to find the outcome.
 - **Report state transitions, not retries:** Summarize intermediate retries and internal handoffs only when they affect the deadline, cost, or risk; otherwise report the settled state or the exception that needs a decision.
 - **Bundle routine updates:** Combine parallel or recurring status items into a single short table (one line per item: matter, state, next action) instead of sending separate messages. Pair this with item 3 (route per-line progress to its own supervision channel) and item 4 (ask questions in a single table).
+- **Minimum form of an acknowledgement:** A reply that receives something (a request, a correction, a delegation, a handover) states three things: what was received, what changed and where (the location of the record, file, or ledger row that now holds it), and who does what next. A reply carrying only the first ("received," "noted") is a template acknowledgement. Where replies can be scanned by machine, collect template acknowledgements automatically and add them to the failure tally ([`failure-collection-and-review.md`](failure-collection-and-review.md)), rather than relying on someone to notice. A receipt is not evidence that work started: confirm the start from the output or the running process, not from the reply.
 
 **原則**：読まれない報告は、知らせたことにならない。監督の場の分離（項目3、[`role-and-boundary.md`](role-and-boundary.md)）が「どこへ出すか」を守るのに対し、報告の形は1通の中で責任者の注意を守る。どの報告も、何の件か・責任者にとって何が変わったか・次に誰が動くかを先頭に置き、細部や一次ログは要旨の下か参照先へ移す。目的は短くすることではない。中身は落とさず、要旨の下へ移すだけである。
 
@@ -138,6 +139,7 @@
 - **要点と根拠を分ける**：生ログ・コマンド出力・差分・全件一覧は参照ファイルか要点の下の根拠欄へ分け、道具の呼び出し履歴を追わないと結論が分からない形にしない。
 - **途中経過ではなく状態の変化を報せる**：途中の再試行や内部の受け渡しは、期限・費用・危険に影響しない限り並べず、確定した状態か判断の要る例外だけを出す。
 - **定常の報告は1つの表に束ねる**：並行する進捗や定例報告は細切れに送らず、1件1行（件名・状態・次の手）の短い表にまとめる。項目3（系統別の監督の場への振り分け）および項目4（質問は1つの表にまとめる）と組み合わせて使う。
+- **受領の応答の最低形**：何かを受け取る応答（依頼・訂正・委嘱・引き継ぎ）は、3つを書く。何を受けたか、何が変わったかとその所在（それを今持っている記録・ファイル・台帳の行の所在）、次に誰が何をするか、である。1つ目だけの応答（「受けた」「承知した」）は定型の受領とする。応答を機械で読める環境では、定型の受領を機械で拾い、失敗の集計（[`failure-collection-and-review.md`](failure-collection-and-review.md)）へ自動で載せる。誰かが気付くことに頼らない。受け取ったことは、仕事が始まった証拠ではない。開始は、返事ではなく成果か動いているプロセスで確かめる。
 
 ---
 
@@ -155,6 +157,7 @@
 - **Report shape — From practice (a board too wordy to read):** A status board for meetings was refreshed only in part, and the principal, besides ruling that every panel must be current, judged the board too wordy to read. The one-line gist at the top with detail folded beneath it came from that judgment ([`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md), item 19).
 - **Report shape — From practice (ticket-shaped relays):** Relays between channels had settled into a ticket form listing only target, status, and owner, and one receiving channel kept answering with fragments even after being asked to tie them together. The same unit now requires every reply and report to lead with the gist, and judges a fix by whether a reader without context can follow a real reply ([`self-contained-delegation.md`](self-contained-delegation.md), item 24).
 - **Report shape — Evidence status:** *The two incidents above support putting the gist first and moving detail beneath it. The fixed three-line top, reporting state transitions instead of retries, and bundling routine updates into one table have no standalone incident of their own; they were added on design grounds, paired with item 3 (channel separation) and item 22 (scoped reporting).*
+- **Report shape — From practice (a receipt read as a start):** A supervising channel replied that a delegation had been received. No work had actually been dispatched, and the stage waiting on it sat idle for most of a day before anyone checked the output side. Acknowledgements now state where the change sits, and a start is confirmed from the output or process.
 
 - **項目2・実例（予定外の代行起案が手戻りを増やした例）**：起案担当が使えない間に、窓口が送付書を自分で起案した。後で起案担当が照合すると直しが複数入り、窓口が単独で直した本文もさらに直すことになり、写真から日付を読み違えてもいた。責任者は予定に無い代行起案を廃止した。起案担当が落ちている時は復旧を最優先にし、仕事はその結果を待つ。
 - **項目21・実例（失敗を誰が最初に見つけたかが本当の物差し）**：ある1週間に記録した失敗11件のうち、9件は責任者が最初に見つけた。組織が自分の停滞を拾えているかの物差しは、職員の自己申告ではなく、この比率である。
@@ -168,6 +171,7 @@
 - **報告の形・実例（文字が多すぎて読む気が失せる掲示）**：会議用の状態の掲示が一部だけ付け直された。責任者は、全ての面が最新でなければ認めないと決め、別に、文字が多すぎて読む気が失せるとも評した。先頭の要旨1行と、その下へ畳む細部は、この評から来ている（[`resident-knowledge-maintenance.md`](resident-knowledge-maintenance.md)、項目19）。
 - **報告の形・実例（処理票の形の中継）**：場をまたぐ中継が、対象・状態・担当だけの処理票の形に固まっていた。受け手の場の1つは、断片を束ね直すよう求められた後も、受領の断片を返し続けた。同じ単位は、応答と報告の先頭に要旨を置くことを求め、直ったかどうかを、文脈を持たない読み手が実際の応答を追えるかで判定する（[`self-contained-delegation.md`](self-contained-delegation.md)、項目24）。
 - **報告の形・根拠の状態**：*上の2件の実例が支えているのは、要旨を先に置き、細部をその下へ移すことである。冒頭3点の固定、再試行でなく状態の変化を報せること、定常の報告を1つの表に束ねることには、引用できる単独の実例は無い。項目3（監督の場の分離）と項目22（範囲つき報告）を補う設計上の理由で足した。*
+- **報告の形・実例（受領の返事を開始と読んだ例）**：監督の場が、委嘱を「受けた」と返した。実際には投入されておらず、その結果を待つ工程は、誰かが成果の側を確かめるまで、ほぼ1日止まっていた。以後、受領の応答には変わったものの所在を書き、開始は成果かプロセスで確かめる。
 
 ---
 
