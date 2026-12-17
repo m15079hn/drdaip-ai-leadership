@@ -29,7 +29,7 @@ With only a few members, all ledgers and registers may live in one file, with a 
 |---|---|---|---|---|
 | decision | the decision | deadline | `decided_by`, `decided_at`, `applied_to`, `verified_at`, `supersedes`, `superseded_by` | [`decision-ledger.md`](decision-ledger.md) |
 | carryover | what is undecided | the meeting that must settle it | `raised_by`, `why_unsettled`, `closed_by` | item 6 |
-| stop | what was stopped | `resume_condition` | `kind`, `stopped_by`, `stopped_at`, `reason`, `watcher`, `bucket` (bucket name for usage/rate-limit stops; `—` otherwise; recommended: `release`, `on_resume`, `delivers_to`, `closed_note`) | [`stop-shelf.md`](stop-shelf.md), items 14, 28, 29 |
+| stop | what was stopped | `resume_condition` (or `—` when retired with `closed_note`) | `kind`, `stopped_by`, `stopped_at`, `reason`, `watcher`, `bucket` (bucket name for usage/rate-limit stops; `—` otherwise; `closed_note` required when retired without resuming; recommended: `release`, `on_resume`, `delivers_to`, `presented_at` — required when the regular stopped-items report is used) | [`stop-shelf.md`](stop-shelf.md), items 14, 28, 29 |
 | queue | what is waiting | deadline | `tier`, `expires_at` | item 16 |
 | chain | the chain and its stages | start deadline per handoff | `registration`, `success_state`, `supervision_channel`, `profile` | [`chain-registration.md`](chain-registration.md) |
 | mistake | `what_was_wrong` | — | `pointed_out_by`, `pointed_out_at`, `mistake_type`, `rule_now`, `caught_by`, `why_missed`, `wired_into` | [`mistake-ledger.md`](mistake-ledger.md) |
