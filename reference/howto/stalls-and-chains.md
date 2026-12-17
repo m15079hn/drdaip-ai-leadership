@@ -46,6 +46,7 @@
 - Where the watcher runs only while a machine is awake (profile A in [`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md)), also check for stalls at the start of every working session, so that a stall that began during the gap is caught.
 - Split a pickup watcher (one whose only job is to notice that something has landed) into two stages. A light existence check runs from well before the expected landing, at a short interval. Only on the run that detects the landing does the heavy part run: checking the content, delivering the result, and closing the watcher itself, all in that same run. Placing a pickup at a single estimated time risks missing an early or late landing; running the heavy check every time adds load for nothing.
 - A pickup watcher that does not close itself on the run where the landing is confirmed is refused at placement. Short-interval watchers that stay open after their work is done multiply, and that multiplication is itself an overreaction of the defenses (Tolerance in [`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)). Give every such watcher a lifetime as well: when the lifetime runs out without a landing, it reports its state once and closes.
+- Sort every finding a watcher raises into one of two tracks: **fix now** (cause and remedy are known and the fix fits in the current run) or **plan** (an owner and a deadline are recorded). Review both tracks in a fixed slot of every routine check. A finding in neither track, or a plan past its deadline, is reported as open. A finding that is only logged has not been handled.
 
 **原則**：チェーンの工程の間で、次の工程の開始が拾われないまま時間が過ぎる状態を、重大な違反として扱う。各チェーンには次工程の開始を見る見張りを対で置く。
 
@@ -62,6 +63,7 @@
 - 見張りが機械の起きている間しか動かない場所（[`execution-profiles-and-scaling.md`](execution-profiles-and-scaling.md) の A）では、毎回の作業の開始時にも停滞を点検し、休止の間に始まった停滞を拾う。
 - 拾いの見張り（何かが着地したことに気付くのが唯一の役目のもの）は、2段に分ける。軽い存在確認を、着地の見込みよりかなり前から短い周期で回す。着地を検出した回にだけ重い段を走らせ、中身の照合・届け・見張り自身を閉じることを、その同じ回で済ませる。拾いを見込みの一時刻に一発で置くと、早い着地も遅い着地も取り逃がしうる。重い照合を毎回回すと、負荷が増えるだけである。
 - 着地を確かめた回に自分で閉じない拾いの見張りは、置く時点で拒否する。仕事が済んだ後も開いたままの短周期の見張りは増殖し、その増殖自体が防御の過剰反応になる（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md) の「寛容」）。こうした見張りには寿命も持たせる。着地が無いまま寿命が尽きたら、状態を1回報告して閉じる。
+- 見張りが挙げた指摘は、全て2つの区分のどちらかに入れる。**即時対応**（原因と直し方が分かり、その回のうちに直せる）か、**計画**（担当と期限を記録する）である。定例点検の毎回、固定の欄で両方の区分を棚卸しする。どちらの区分にも入っていない指摘と、期限を過ぎた計画は、未処分として報告する。記録されただけの指摘は、扱われていない。
 
 ### 13. A stall is measured against the requester's intent ／ 停滞の判定基準は依頼者の意図
 
@@ -92,12 +94,14 @@
 - **Item 12 — From practice (seam stall went unnoticed until asked):** The material for the next items in a production series was ready one evening, but the drafting stage was never dispatched. It sat in no queue, and nothing tracked it; the drafter's capacity had gone to other work that night. The stall surfaced only when the principal asked why reports had stopped. A watcher on that seam was installed the same night, and the principal asked for the same protection on every chain.
 - **Item 12 — From practice (a watcher closed at a milestone):** A long multi-part job had a watcher that closed when the first part reached its milestone. The remaining stages then stalled for hours with nothing watching them, and the principal noticed before any member did. Closing conditions are now tied to the whole job, and a watcher that closes early must name its successor in the same run.
 - **Item 12 — From practice (saved but never delivered):** A watcher finished its task, saved its result, and recorded itself complete. The result never reached anyone who had asked for it, and the gap surfaced only later; the principal called it a serious incident. Watcher completion is now defined as delivery, and the destination is written in when the watcher is placed.
+- **Item 12 — Evidence status (two tracks for watcher findings):** *No standalone incident is cited for the two tracks. They extend the "recorded but untracked" incident in [`failure-collection-and-review.md`](failure-collection-and-review.md) from failures to watcher findings, on design grounds.*
 - **Item 13 — From practice (ordinary turns produced three-day gap):** The principal wanted a message channel read at least daily. Reading was assigned to a member's ordinary turns, at most once a day, rather than to a scheduled job. On days the turn never came, nothing was read, and when the principal asked, the last read was three days old. Two scheduled runs a day replaced it, each reporting failure as well as success.
 - **Item 13 — Evidence status (completion condition across kinds of work):** *No standalone incident is cited for applying the requester's ask to watchers, delegations, reports, status displays, and scheduled jobs. The three-day gap records a missed daily read, not this yardstick. Added on design grounds.*
 
 - **項目12・実例（継ぎ目の停滞が責任者の問いまで表に出なかった例）**：連続して作る成果物の次の番号の材料が、ある晩に揃っていた。しかし起案の工程は投入されず、どの列にも載らず、追う仕組みも無かった。その夜、起案担当の枠は別の仕事に使われていた。停滞が表に出たのは、責任者が「報告が途絶えたのはなぜか」と尋ねた時である。その夜のうちにこの継ぎ目へ見張りを置いた。責任者は、全てのチェーンに同じ備えを求めた。
 - **項目12・実例（節目で閉じた見張り）**：長い複数段の仕事の見張りが、前半の節目への到達で閉じた。その後の工程は、何にも見られないまま数時間止まり、職員の誰よりも先に責任者が気付いた。以後、閉じる条件は仕事全体に結び付け、早く閉じる見張りは同じ回のうちに後継を名指しする。
 - **項目12・実例（保存したが届かなかった例）**：ある見張りは仕事を終えて結果を保存し、自分を完了と記録した。結果は、それを求めた誰にも届かず、隙間は後になって表に出た。責任者はこれを重大な事故とした。以後、見張りの完了は届けとし、届け先は見張りを置く時に書き込む。
+- **項目12・根拠の状態（見張りの指摘の2区分）**：*2区分に固有の単独の実例は引いていない。[`failure-collection-and-review.md`](failure-collection-and-review.md) の「記録はあるが追跡が無い例」を、失敗から見張りの指摘へ広げたもので、設計上の理由による。*
 - **項目13・実例（通常の手番任せで3日間読まれなかった例）**：責任者は、あるメッセージの経路を最低1日1回読むことを望んでいた。読み取りは定期のジョブにせず、職員の通常の手番で1日1回までとしていた。手番が来ない日は1回も読まれず、責任者が尋ねた時には最終取得が3日前だった。これを1日2回の定期実行に替え、成功した回だけでなく失敗した回も必ず報告させる。
 - **項目13・根拠の状態（仕事の種類をまたぐ完了条件）**：*依頼者の求めを、見張り・委嘱・報告・状態の表示・定期ジョブへ当てることに、引用できる単独の実例は無い。3日間の実例が記録しているのは、毎日の読みが欠けることであり、この物差しではない。設計上の理由で足した。*
 
