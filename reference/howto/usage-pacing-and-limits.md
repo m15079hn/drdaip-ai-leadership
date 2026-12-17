@@ -126,4 +126,4 @@ Apply these rules according to your billing model:
 ## Ready-to-use templates & related pointers (optional) ／ 任意で使える雛形・関連参照
 
 - Stop shelf entry for limit-stopped work: [`reference/stop-shelf.md`](../stop-shelf.md)
-- Handling external API/deployment rate limits: companion skill `congestion-control` (`external-service-limits`)
+- Handling external API/deployment rate limits: companion skill `congestion-control` ([`external-service-limits`](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/external-service-limits.md))
