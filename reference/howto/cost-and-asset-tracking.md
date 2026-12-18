@@ -63,6 +63,8 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 - Fix drift in the same cycle it is found. Left in place, drift becomes the cause of a watcher passing when it should fail, because watchers only check what the ledger tells them exists.
 - New jobs are registered when they are created, and retired jobs are removed when they are retired, as part of the same change.
 
+- For every watcher on a finite resource, record in the asset ledger whether it has a stop action or only a warning. A warning-only watcher on finite funding is drift; fix it in the same cycle (item 28, [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)).
+
 **原則**：運用のスクリプト・ジョブ・台帳を資産台帳に登録し、台帳と実物のずれを検出するスクリプトを定例で回す。
 
 **運用**：
@@ -70,6 +72,8 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 - 出力の届け先は、実物の裏付けがある時だけ記入する。推測で埋めず空のまま残す。
 - ずれは見つかった回に直す。放置すると、見張りが落ちるべき時に通る原因になる。見張りは台帳が在ると言うものしか見ないからである。
 - 新設のジョブは新設と同じ変更で登録し、廃止のジョブは廃止と同じ変更で外す。
+
+- 有限の資源を見る見張りは全て、止める手を持つか、警告だけかを資産台帳に記録する。有限の財源に警告だけの見張りが付いていたら、それはずれであり、見つけた回に直す（28、[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）。
 
 ---
 
