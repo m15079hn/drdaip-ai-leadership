@@ -97,28 +97,66 @@
 
 **In practice.**
 - Take fresh evidence immediately before declaring. Right before writing "done," "fixed," or "passed," run the check that proves it, read its output, and then declare, citing that output. Write down in advance the excuses that tend to replace this step, each with its answer: "it passed earlier" (the state may have changed since); "the tool reported success" (generation is not landing, item 8, [`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)); "the change was too small to break anything" (then the check costs little).
+
+- **Completion evidence has four fields.** A report that something is complete, applied, or "has run" is accepted only if it carries four fields:
+  - where: the file, record, or job;
+  - a fingerprint: a content hash of the result, or the run's identifier;
+  - when it was observed, with time zone;
+  - a read-back: the result read again from that place after writing.
+
+  A report missing any field is returned and not counted. This is the three-column application table of item 8 ([`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)) plus the observation time; use the same columns. Build the check into the tools rather than the reviewer's attention: closing a ledger or backlog item, and filling in a decision's verified time, both require the four fields. A check that only confirms that an output exists or ends with its completion marker is a landing check (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)), not verification of the content, and is recorded as a landing check.
+
 - List the routes tried and the routes not yet tried. If untried routes remain, the conclusion stops at "not within the range checked." Ask the principal only for what structurally only they can do.
+
+- **Asking the principal requires the evidence.** Before a member asks the principal for something it could not obtain (a code, a file, a fact), it runs through the possible routes in a fixed order. The order is written as a script, not left to judgment. For each route, the script outputs what was tried and how it ended: the exit status or the exact error text. Step zero of the order is the principal's own earlier statements, read in their original form, to check whether the answer was already given. The request to the principal cannot be sent without that output attached; build this into the path the request goes through. To size the problem, search past records for earlier requests of the same kind and check, case by case, whether another route existed. The count of avoidable requests is the measure of improvement. This requirement covers requests for something the member could not obtain; it does not block requests for a decision or urgent re-authentication.
+
 - Never close with "unknown" or "can't read it" until every route has been tried, and never fill the gap with a guess.
+
 - Before stating a period or a number of days, compute the date difference and check it.
+
 - Read times from live output together with their time zone, and display the zone. A value converted without reading its source zone or unit is a false report.
+
 - When reporting a count, give the actual count and its source. A count of groups (threads, batches, categories) is not a count of the individual events in them.
+
 - When reporting an automatically fetched value, state where it came from and when it was fetched. If it was not confirmed directly in the primary screen or source record, say so.
+
 - Rebuild any list of open items or states from primary material at the moment you send it. For each entry, check its current source, cite the source and the time checked, and drop entries that turn out to be resolved. A list assembled from memory or from earlier summaries causes staleness, and it counts as a failure even when most entries are right. Where work runs in several channels, an item closed in one channel is exactly the kind that a summary held elsewhere will still show as open.
+
 - Judge a change to how members reply or relay by its result, not by its declaration or a ledger entry. Give one actual reply to a reader with no memory of the context. The change is complete only when that reader, from the reply alone, can say what it is about, what changed for the requester, and who does what next.
+
 - When reporting a failure in delegated work, state, from the ledger, the handoff where it went wrong, who asked, which individual member ran it, and the decisive step (item 11, [`self-contained-delegation.md`](self-contained-delegation.md)). If any of these cannot be read from the record, say which is missing rather than inferring it; the missing field is itself a finding.
 
 **原則**：完了の宣言は、実物を全件確かめた後にだけ行う。一部しか確かめていなければ範囲を明示する。否定の結論（無い・未実施・未確認）には、当たった範囲を同じ文で書く。範囲が足りなければ「範囲内には無い」に留める。
 
 **運用**：
 - 宣言の直前に新しい証拠を取る。「済み」「直した」「合格」と書く直前に、それを証明する確認をその場で実行し、出力を読んでから、その出力を添えて宣言する。この手順の代わりに使われがちな言い訳を、反論つきで先に書いておく。「さっきは通った」（その後に状態が変わりうる）。「道具が成功と返した」（生成は着地ではない、8、[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）。「小さな変更なので壊れるはずがない」（それなら確認の費用も小さい）。
+
+- **完了の証拠は4欄**：「済み」「適用した」「走らせた」の報告は、次の4欄が揃った時だけ受け付ける。
+  - 所在：ファイル・記録・ジョブ
+  - 指紋：成果の内容のハッシュ、または実行の識別子
+  - 観測時刻：タイムゾーンを付ける
+  - 読み戻し：書いた後に、その場所から改めて読んだ成果
+
+  1欄でも欠けた報告は差し戻し、数に入れない。これは項目8（[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）の適用判定の3列表に観測時刻を足したものであり、同じ欄を使う。点検は確かめる者の注意に頼らず、道具に組み込む。台帳や積み残しの項を閉じる遷移と、決定の検証日時の記入には、4欄を必須にする。出力があること、または完了の印で終わっていることだけを確かめた点検は、中身の検証ではない。それは着地の確認（11、[`self-contained-delegation.md`](self-contained-delegation.md)）であり、着地の確認として記録する。
+
 - 試した経路と未試行の経路を並べる。未試行が残れば、結論は「確かめた範囲には無い」で止める。責任者に求めてよいのは、構造上本人にしかできない操作だけである。
+
+- **責任者へ頼むには証拠を添える**：職員が自分で取れなかったもの（コード・ファイル・事実）を責任者へ求める前に、取りうる経路を決まった順で当たる。順は判断に任せず、スクリプトにする。スクリプトは、経路ごとに、試したことと終わり方（終了状態か、エラー文そのもの）を出力する。順の第0段は、責任者自身の過去の発言である。答えが既に出ていないかを、原典の形で確かめる。責任者への依頼は、その出力を添えなければ送れない形にし、依頼が通る経路そのものに組み込む。問題の大きさを測るため、過去の記録から同種の依頼を全て探し、件ごとに、ほかの経路があったかを当てる。避けられた依頼の件数が、改善の物差しになる。これは取れなかったものを求める依頼に限る。判断を求める依頼や、緊急の再認証は塞がない。
+
 - 経路を試し尽くす前に「不明」「読めない」で閉じない。推測で埋めることもしない。
+
 - 期間・日数を出す前に、日付の差を計算して検算する。
+
 - 時刻は実物の出力からタイムゾーンごと読み、表示にもゾーンを付ける。元のゾーンや単位を読まずに換算した値は誤報と同じである。
+
 - 件数を出す時は、実数と出典を添える。群の数（スレッド・束・分類の数）は、その中の個々の件数ではない。
+
 - 自動取得の値は、取得元と取得時刻を添えて書く。一次の画面や原本の記録で直接確かめていなければ、そう書く。
+
 - 未済の一覧や状態の列挙は、出すその時に一次資料から組み直す。各件の現在の正本に当たり、出典と確認の時刻を付け、解消済みと分かった件は出さない。記憶や過去の要約から組んだ列挙は陳腐化の原因であり、大半が正しくても失敗に数える。複数の場で仕事が回る環境では、ある場で閉じた件こそ、別の場が抱えた要約では未済のまま残る。
+
 - 職員の応答や中継の仕方を変えた時は、宣言や台帳への記帳ではなく結果で判定する。実際の応答1件を、文脈の記憶を持たない読み手に渡す。その応答だけから「何の話か・依頼者にとって何が変わったか・次に誰が何をするか」を言えた時に限り、完了とする。
+
 - 委嘱した仕事の失敗を報告する時は、台帳から、どの引き渡しで外れたか、誰が頼んだか、どの個体が走らせたか、決定的な一歩は何かを書く（11、[`self-contained-delegation.md`](self-contained-delegation.md)）。記録から読めないものがあれば、推測で埋めず、どれが欠けているかを書く。欠けた欄そのものが所見である。
 
 ### Protect the reader's attention: report shape ／ 読み手の注意を守る報告の形
