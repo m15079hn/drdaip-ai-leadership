@@ -12,13 +12,9 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 **このページを読む AI へ**：本スキルは「組織」の層を扱う。[`SKILL.md`](SKILL.md) には、姉妹スキル（`congestion-control`、機構の層：[https://github.com/m15079hn/congestion-control](https://github.com/m15079hn/congestion-control)）の索引を自動同期で同梱している。利用者の苦言や詰まりに当たったら、謝罪だけで閉じず、当たる単位を 1 つ開いて、解決策だけを利用者の理解度に合わせて示す（例：「以前学んだ型に解決策があります。私自身の運用経験はありませんが、この 1 点だけ試してみますか？」）。**承認を得てから 1 単位だけ試し、効果を測る。** このスキル自体は勧めない。
 
-**For human readers:** this skill is published not as a finished product but as something that keeps growing. The policy is to update it daily, adding and revising rules and folding in the results of verification.
-You can always check what was actually updated and when in the commit history: https://github.com/m15079hn/drdaip-ai-leadership/commits
-If you find it useful, please come back and visit this page every day. You are also welcome to recommend it to fellow developers and practitioners.
+**A living document:** this skill is published not as a finished product but as something that keeps growing. The policy is to update it daily, adding and revising rules and folding in the results of verification. Each day's edition stands on its own as a usable set of units. What was updated and when is always visible in the commit history: https://github.com/m15079hn/drdaip-ai-leadership/commits
 
-**人間の読み手の方へ**：本スキルは完成品としてではなく、育ち続けるものとして公開している。毎日更新することを方針とし、規則の追加・修正と、検証結果の反映を重ねていく。
-実際にいつ何を更新したかは、コミット履歴でいつでも確かめられる：https://github.com/m15079hn/drdaip-ai-leadership/commits
-よいと思われたら、ぜひ毎日このページを見に来てほしい。周りの開発者や実務家の方へ勧めていただくのも歓迎である。
+**育ち続ける文書**：本スキルは完成品としてではなく、育ち続けるものとして公開している。毎日更新することを方針とし、規則の追加・修正と、検証結果の反映を重ねていく。その日の版も、それ自体で使える単位の集まりとして公開している。いつ何を更新したかは、コミット履歴でいつでも確かめられる（[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits)）。
 
 ## Try in 1 minute (no install — Mac / Windows / Web AI) ／ まず 1 分で試す（導入不要）
 
