@@ -4,6 +4,10 @@ Stalls happen at the seams (item 12, [`howto/stalls-and-chains.md`](howto/stalls
 
 停滞は継ぎ目で起きる（12、[`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)）。見張りの判定基準は依頼者の意図から導く（13、[`howto/stalls-and-chains.md`](howto/stalls-and-chains.md)）。見張りは、止めた写しと進んでいる写しで試してから信じる。下のファイルのパスや場の表記は例であり、利用環境で成果を置く所在の形に置き換えて使う。
 
+Register a chain's failures per run, with one run identifier per execution, not per chain name. A failed run and a later successful run of the same chain are then counted separately, and the failed run's unfinished items can be rerun on their own. (The failures themselves are recorded on the failure list: [`howto/failure-collection-and-review.md`](howto/failure-collection-and-review.md).)
+
+チェーンの失敗は、チェーン名ではなく実行の回ごと（実行ごとに1つの識別子）に記録する。同じチェーンの失敗した回と、後の成功した回が別々に数えられ、失敗した回の未済の項目だけを再実行できる。（失敗そのものは失敗の一覧へ記録する：[`howto/failure-collection-and-review.md`](howto/failure-collection-and-review.md)）
+
 ```yaml
 chain: monthly-client-newsletter
 chain_owner: "Front desk"          # end-to-end owner of the whole chain (item 12)
