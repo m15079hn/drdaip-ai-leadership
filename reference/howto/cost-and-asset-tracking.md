@@ -64,6 +64,7 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 - New jobs are registered when they are created, and retired jobs are removed when they are retired, as part of the same change.
 
 - For every watcher on a finite resource, record in the asset ledger whether it has a stop action or only a warning. A warning-only watcher on finite funding is drift; fix it in the same cycle (item 28, [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)).
+- **Moving an output to its canonical store is complete only in three steps.** (1) Place it in the canonical store. (2) Read it back from the canonical store and record that its size and content hash match the local copy. (3) Then do one of three things: delete the local copy, register the local copy in the ledger with a short, explicit expiry, or leave in its place a pointer (an alias) naming the canonical item. Without step 3 the move is not complete, and step 3 does not run before step 2. A size match reported by a sync client is not step 2. Items in process — being transferred, rescued, or worked on — are excluded from any deletion by a lock or an in-flight record, whatever their age. Before deleting in bulk, verify that every local item to be deleted is present and matches in the canonical store (extra items in the canonical store do not block), and delete only what is listed as matching; a single mismatch or gap stops the deletion and is raised.
 
 **原則**：運用のスクリプト・ジョブ・台帳を資産台帳に登録し、台帳と実物のずれを検出するスクリプトを定例で回す。
 
@@ -74,6 +75,7 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 - 新設のジョブは新設と同じ変更で登録し、廃止のジョブは廃止と同じ変更で外す。
 
 - 有限の資源を見る見張りは全て、止める手を持つか、警告だけかを資産台帳に記録する。有限の財源に警告だけの見張りが付いていたら、それはずれであり、見つけた回に直す（28、[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）。
+- **成果物を正本の置き場へ移すことは、3段を経て初めて完了とする**：(1) 正本の置き場へ置く。(2) 正本の置き場から読み戻し、大きさと内容のハッシュが手元の写しと一致したことを記録する。(3) そのうえで、手元の写しを消すか、短い明示の保存期限を付けて台帳に登録するか、正本を指す参照（alias）を代わりに残すか、のいずれかを行う。(3) が無ければ移しは完了ではなく、(2) の前に (3) を行わない。同期の常駐プロセスが返す大きさの一致は、(2) ではない。処理中の物（転送中・救出中・作業中）は、古さに関わらず、ロックか処理中の記録で削除の対象から外す。まとめて消す前には、消す対象の手元の全件が正本の置き場に揃って一致することを確かめ（正本側だけにある別ファイルは妨げない）、一致と出た物だけを消す。不一致か欠けが1件でもあれば、削除を止めて上げる。
 
 ---
 
@@ -81,9 +83,11 @@ The method uses three core ledgers — decisions (item 25), cost (item 26), and 
 
 - **Item 26 — Measured in practice (measuring one member's dispatch wall-clock time revealed 49–57% organizational overhead):** One environment derived its cost ledger from the gate's own start-and-release log, one line per dispatch to its drafting member. Over a little under five days, the ledger held 884 dispatches totalling 78,951 seconds of wall-clock time. Token counts were recorded for none of them, output size for 25, and exit status for 16, so elapsed time was the only measure available, and only elapsed time was measured. Classifying each dispatch by its task name: health probes and gate tests took 20.8% of the time; meetings, pace checks, reviews, and other organizational work took 28.5%; the work itself took 42.5%; and 8.2% could not be classified from the name. Organizational overhead was therefore between 49% and 57% of measured time, or between 36% and 46% with health probes left out. These figures cover one member's dispatches only. The front desk's own turns, the other members, and human time were not in the ledger and were not measured. Elapsed time is not cost: it includes waiting, and overlapping runs are counted in full. No token or money share is given, because none was recorded.
 - **Item 27 — From practice (ten mismatches caught in one drift check; refreshing a stale snapshot revealed the real cause of two):** One drift check found ten mismatches at once: five recently created scheduled jobs that had never been registered, and five registered assets that no longer existed (their schedules had been deleted while the registry still listed them as enabled). An earlier report had put two of them down to an out-of-date snapshot; the real cause, leftovers in the registry, was found only after the snapshot was refreshed.
+- **Item 27 — From practice (a size match taken as landing; an item lost while being rescued):** A placement job kept judging copies as landed because the sync client reported matching sizes, while the copies had not reached the canonical store. Separately, during a cleanup, an archive that was in the middle of being rescued was deleted. The three steps, the rule that a sync client's size match is not a read-back, and the exclusion of in-process items were adopted in response.
 
 - **項目26・実測（1職員への投入経過時間の実測で運用オーバーヘッド 49〜57% が可視化された例）**：ある環境では、ゲート自身の開始と解放の記録から、起案担当への投入1件ごとに1行のコストの台帳を作った。5日弱の間に、投入は884件、経過時間の合計は78,951秒だった。トークン数が残っていたのは0件、出力の大きさは25件、終了状態は16件であり、使える物差しは経過時間だけだったので、経過時間だけを測った。タスク名で分類すると、死活確認とゲートの試験が20.8%、会議・ペースの点検・見直しなどの組織の運用が28.5%、実務そのものが42.5%で、8.2%は名前から分類できなかった。したがって、運用の手間は測った時間の49〜57%であり、死活確認を除けば36〜46%である。この数字は1つの職員への投入だけを対象にしている。窓口自身の手番、他の職員、人の時間は台帳に無く、測っていない。経過時間はコストではない。待ちを含み、重なった実行もそれぞれ全量を数える。トークンと金額の割合は、記録が無いため示さない。
 - **項目27・実例（1回のずれ点検で10件が判明し、うち2件は写しの取り直しで真因が分かった例）**：ある回のずれの点検で、10件のずれが一度に出た。新設したのに登録されていない定期ジョブが5件、登録はあるが実物の無い資産が5件である（スケジュールは消したのに、台帳では有効のまま残っていた）。うち2件は、それ以前の報告で古い写しのせいとされていた。本当の原因である台帳の残骸は、写しを取り直して初めて分かった。
+- **項目27・実例（大きさの一致を着地とした例、救出中の物を失った例）**：配置の処理が、同期の常駐プロセスの返す大きさの一致を根拠に、写しを着地済みと判定し続けていた。実際には、写しは正本の置き場に届いていなかった。別の件では、掃除の最中に、救出の途中だった圧縮ファイルが消された。3段、同期の常駐プロセスの大きさの一致は読み戻しではないという決め、処理中の物の除外を、これを受けて採った。
 
 ---
 
