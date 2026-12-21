@@ -43,6 +43,7 @@
 - A daily sweep closes waits that are obsolete or expired and records that are no longer needed. Two kinds are never closed by the sweep: items where resuming versus closing changes real-world harm, and items whose basis cannot be verified.
 - Show what is stopped in its own section of a regular report the principal already reads: new stops every time the report goes out, and the full shelf on a fixed longer cycle. Every entry carries either a resume condition or, for a stop that will not resume, the reason for retiring it, together with the time it was last presented. An entry with neither is reported as incomplete.
 - The shelf is complete only when a stop that is not on it can be found. On a schedule, compare the shelf with the real sources of stops (the scheduler's disabled and deleted jobs, held delegations, switched-off mechanisms) and register or report every stop missing from the shelf. Judge the shelf by this comparison, not by its number of entries.
+- **Check your own side before shelving on someone else.** *(Proposed, not yet adopted as a standing rule; treat as an optional trial check.)* Before shelving an item as "awaiting the principal's decision" or "continuing," check in one line whether every piece of work on your own side that comes before that decision is finished: material gathered, drafts prepared, routes tried, and the question written in the form item 4 requires ([`role-and-boundary.md`](role-and-boundary.md)). If anything is unfinished, note on the item that own-side work is unfinished (in a ledger with a fixed status vocabulary, record it as work in progress with that work and its owner, not as a new status value), name that work and its owner, and keep it in the team's active work; the "awaiting decision" label does not cover it. Only the part that truly waits on someone else goes on the shelf.
 
 **原則**：止めた投入・保持した作業・無効化した仕組みには、止めた時点で再開条件と見張りを対にし、再開が実物で確かめられるまで追う。あわせて、廃止・失効した待ちと不要になった記録は、毎日、自分で判定して閉じる。
 
@@ -56,6 +57,7 @@
 - 毎日の掃除で、廃止・失効した待ちと不要な記録を閉じる。ただし、再開か閉鎖かで実害が変わるものと、根拠を確かめられないものは閉じない。
 - 止まっている物は、責任者が既に読んでいる定期の報告の中に、独立の節として示す。新しい停止は報告の毎回、棚の全件は決まった長めの周期で示す。各行は、再開条件か、再開しない停止なら廃止の理由のどちらかを持ち、最後に示した時刻を添える。どちらも無い行は、未完成として報告する。
 - 棚が完全と言えるのは、棚に無い停止を見つけられる時だけである。決まった周期で、棚を停止の実際の出どころ（スケジューラの無効化・削除したジョブ、保持した委嘱、切った仕組み）と突き合わせ、棚に無い停止を全て登録するか報告する。棚の判定は、行の数ではなく、この突き合わせで行う。
+- **他者待ちで棚へ置く前に、自陣を点検する**：*（提案段階：恒常の決めとしては未採用。任意の試しの点検として扱う）* 件を「責任者の判断待ち」や「継続」として棚へ置く前に、その判断より手前にある自陣の作業が全て終わっているかを1行で点検する。材料を集めた、案を用意した、経路を試した、問いを項目4の形で書いた（[`role-and-boundary.md`](role-and-boundary.md)）、の各点である。終わっていない作業があれば、その件に自陣の作業が未完了であることを記し（固定語彙の台帳では、状態の新しい値としてではなく、進行中の作業としてその作業と担い手を記す）、その作業と担い手を名指して、チームの進行中の仕事に残す。「判断待ち」の札には入れない。棚へ置くのは、本当に他者を待つ部分だけである。
 
 ### 16. Distinguish the waiting queue from the stop shelf ／ 待ち列と停止の棚の区別
 
@@ -64,12 +66,14 @@
 **In practice.**
 - Keep the two in separate records, or at least separate record types, with separate fields. The queue carries a tier, a deadline, and an expiry. The shelf carries the fields defined in item 14 above.
 - Make the difference visible at a glance on any status board. When the two are mixed, the principal reads stopped work as "just waiting" and cannot tell what will happen on its own.
+- **One priority queue per scarce delegate.** When a delegate can take only a little work at a time (a member with a small allowance, a single slow worker, an outside service with a tight cap), keep one queue for it, not one per requester. Order that queue by tier (item 15, [`priority-and-gate-contract.md`](priority-and-gate-contract.md)) and, before each dispatch, read the delegate's real remaining capacity (item 28, [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)); dispatch only when the remaining amount covers the job. Requesters that each keep their own list for the same delegate cannot see one another's demand, and whoever sends first keeps the slot. An empty (zero-byte) or error-only return is a failure, not a result: the item goes back into the queue at its own tier, with the failed attempt recorded. When an item has been put back a set number of times, or the delegate answers with a limit or a credential failure, it leaves the queue for the stop shelf with a resume condition (item 29, [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)). The number of put-backs allowed is a self-set valve (item 28, "Who may set limits and end conditions") and is reported as such when it is reached.
 
 **原則**：ゲートが開くか空きが出れば流れる待ち（待ち列）と、理由があって意図的に止めた記録（停止の棚）を、台帳でも表示でも区別する。ゲートが開いて流れるのは待ち列であり、停止の棚の分ではない。停止の棚の分は、止めた時の条件が満たされて初めて再開する。
 
 **運用**：
 - 両者は別の記録か、少なくとも別の種別にし、欄も分ける。待ち列は区分・締め・失効を持つ。停止の棚の欄は 14 の定義による。
 - 稼働の表示では、違いが一目で分かるようにする。混ぜると、責任者は止めたものを「待っているだけ」と読み、何が自然に動くのかを判断できない。
+- **希少な委嘱先には、1つの優先待ち行列を置く**：一度に少ししか受けられない委嘱先（枠の小さい職員、1本ずつしか流せない担い手、上限の厳しい外部サービス）には、依頼元ごとではなく、委嘱先ごとに1つの待ち行列を持つ。順序は区分（15、[`priority-and-gate-contract.md`](priority-and-gate-contract.md)）に従い、出す前に毎回、委嘱先の実質の残量を読み（28、[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）、残量が仕事を賄える時だけ出す。依頼元がそれぞれ同じ委嘱先への一覧を持つと、互いの需要が見えず、先に送った側が枠を取り続ける。空（0バイト）やエラー文だけの戻りは、成果ではなく失敗である。その件は同じ区分のまま待ち行列へ戻し、失敗した試行を記録する。決めた回数だけ戻した件や、委嘱先が上限・認証の失敗を返した件は、待ち行列から外し、再開の条件を付けて停止の棚へ移す（29、[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）。戻してよい回数は自ら置いた弁であり（28、「上限・終了条件を置ける者」）、達した時はその旨を報告する。
 
 ---
 
@@ -77,11 +81,15 @@
 
 - **Item 14 — From practice (unregistered stop left a dashboard frozen overnight):** During load shedding, the job that refreshes the status board was switched off. The stop was not registered and nothing watched for the condition to resume, so after the load had passed, the board stayed frozen until the next morning, when its staleness was noticed. A second board had the same gap. Both jobs were re-enabled by hand.
 - **Item 14 — From practice (stopped items invisible as a set):** Jobs had been stopped or deleted in several places over time, and no one view showed them together; the principal could not tell what was stopped, why, or whether it would come back. The report section, the resume-or-retire field, and the comparison against the real sources of stops were added together.
+- **Item 14 — Evidence status (own-side check before shelving; proposal):** *Proposed by a team member acting as an outside observer of the team's work, who noted that items labeled "awaiting the principal" or "continuing" sometimes still had preparation the team itself owed. No standalone incident has yet been recorded against this check, and whether to adopt it has not been decided.*
 - **Item 16 — From practice (records separated them, but the status board did not):** On the status board, the stop shelf and the waiting queue appeared under labels the principal could not tell apart, and the principal asked which items would start on their own. The distinction existed in the records (the queue flows when the gate opens; shelved work resumes only on its own condition) but not on the display.
+- **Item 16 — From practice (a scarce member, several senders, an empty return):** Work for one drafting member with a limited allowance reached it from several lines of work, and one delegated task came back as a zero-byte file. The team decided to hold work for that member in a single priority queue that reads the remaining allowance before each dispatch, and to treat a zero-byte return as a failure that goes back into the queue. *The queue was adopted as a direction; its first full run has not yet been recorded.*
 
 - **項目14・実例（棚に登録せず切った表示盤更新ジョブが翌朝まで止まった例）**：負荷遮断の際、稼働の表示盤を更新するジョブを切った。止めたことは登録されず、再開の条件を見る見張りも無かった。負荷が去った後も表示盤は止まったままで、翌朝に古さに気付いて初めて分かった。もう1つの表示盤にも同じ漏れがあった。2つのジョブとも手で有効に戻した。
 - **項目14・実例（止まっている物が一覧で見えなかった例）**：時期も場所もばらばらに止めた・消したジョブがあり、まとめて見る面が無かった。責任者は、何が・なぜ止まっていて、戻るのかどうかを判断できなかった。報告の節、再開か廃止かの欄、停止の実際の出どころとの突き合わせを一度に足した。
+- **項目14・根拠の状態（棚へ置く前の自陣の点検。提案）**：*チームの仕事を外から見る立場の職員が提案した。「責任者の判断待ち」「継続」の札の付いた件に、チーム自身が負う準備がまだ残っていることがある、という気づきである。この点検に当てた単独の実例はまだ記録しておらず、採るかどうかも決まっていない。*
 - **項目16・実例（記録では分けていたが表示で区別できなかった例）**：稼働の表示盤では、停止の棚と待ち列が、責任者には区別のつかない表示で並んでいた。責任者は、どれが自然に動くのかを尋ねた。区別（待ち列はゲートが開けば流れ、棚の分はそれぞれの条件で初めて再開する）は記録の側にはあったが、表示には無かった。
+- **項目16・実例（希少な担い手・複数の送り手・空の戻り）**：使用枠の限られた起案担当の職員へ、仕事が複数の系統から届いていた。委嘱した仕事の1件は、0バイトのファイルで戻った。チームは、その職員への仕事を、出す前に毎回残量を読む1つの優先待ち行列で持ち、0バイトの戻りは失敗として待ち行列へ戻す、と決めた。*待ち行列は方向として採ったものであり、全体を通した初回の稼働はまだ記録していない。*
 
 ---
 
