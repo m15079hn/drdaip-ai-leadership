@@ -38,6 +38,7 @@
   - **Required fields:** what was stopped and its kind (a dispatch, a job, or a mechanism), who stopped it and when, why, a resume condition a machine can judge (or, for a stop that will not resume, the reason for retiring it in `closed_note`), and the watcher that checks it (none needed once retired).
   - **Recommended fields:** the release mode (automatic, or manual until a stated time), the steps that confirm the restart actually landed, where the work delivers its output, the time last shown in the regular report (`presented_at`, required when the report section below is used), and a status (`stopped` → `resumed-unconfirmed` → `resumed-confirmed`, or `closed` with `closed_note`).
   - Watchers cannot see stops that are not on the shelf. A filled-in example: [`reference/stop-shelf.md`](../stop-shelf.md).
+- A hold whose reason is "technically impossible before a certain time" records its fixed point and the evidence for it in `reason`, and the fixed point's arrival as its `resume_condition`, under the test defined once in item 5 ([`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)). A hold of that kind that names no fixed point is not registered; the item goes back into active work.
 - Prefer automatic release once the condition holds. Release that only a human can perform leaves things stopped long after recovery.
 - For each gate and each mechanism that can stop work, register four things in advance: who approves passage (the owner of the process it protects, not the member that built it), what a machine checks before any human looks, who may stop it, and who may restore it. Stopping and restoring are separate questions; a stop that only its builder knows how to undo stays stopped.
 - A daily sweep closes waits that are obsolete or expired and records that are no longer needed. Two kinds are never closed by the sweep: items where resuming versus closing changes real-world harm, and items whose basis cannot be verified.
@@ -52,6 +53,7 @@
   - **必須の欄**：何を止めたかとその種別（投入・ジョブ・仕組み）、止めた者と日時、なぜ、機械で判定できる再開条件（再開しない停止では代わりに廃止の理由 `closed_note`）、それを見る見張り（廃止して閉じた後は不要）。
   - **推奨の欄**：解除の方式（自動、または時刻を区切った手動）、再開が実際に着地したことを確かめる手順、仕事の届け先、定期の報告で最後に示した時刻（`presented_at`。下の定期報告の節を使う場合は必須）、状態（停止中→再開・未確認→再開・確認済み、または `closed_note` を付けた閉鎖）。
   - 見張りは、棚に無い停止を見られない。記入例は [`reference/stop-shelf.md`](../stop-shelf.md)。
+- 理由が「技術的に特定の時点より前には無理」である保留は、固定点とその根拠を `reason` に、固定点の到来を `resume_condition` に書く。審査は項目5（[`meetings-and-closing-gate.md`](meetings-and-closing-gate.md)）の1か所で定める。この種の保留で固定点を名指していないものは登録せず、その件を進行中の仕事に戻す。
 - 条件が満たされたら自動で解除する形を優先する。人手でしか解除できない形は、回復の後も止まったままを生む。
 - ゲートと、仕事を止めうる仕組みごとに、次の4点を事前に登録する。通過を承認する者（作った職員ではなく、それが守る工程の責任者）、人が見る前に機械が確かめること、止めてよい者、戻してよい者。止めることと戻すことは別の問いである。作った者しか戻し方を知らない停止は、止まったままになる。
 - 毎日の掃除で、廃止・失効した待ちと不要な記録を閉じる。ただし、再開か閉鎖かで実害が変わるものと、根拠を確かめられないものは閉じない。
