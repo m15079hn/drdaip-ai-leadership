@@ -4,8 +4,8 @@
 
 > **正文との関係**：英語版の [SKILL.md](SKILL.md) を正文とする。本ファイルはその日本語全文である（エージェント基盤が自動読み込みする核は英語版の [SKILL.md](SKILL.md) であり、本ファイルには YAML frontmatter を置かない）。
 
-- **更新は入る**：正本は https://github.com/m15079hn/drdaip-ai-leadership である。完成したものではなく、手法が変わるたびに更新される。今後は公開すべき変更がある日に合わせて毎日更新する方針としているが、実際の更新の有無と日付は、[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits/main)で裏どりできる。手元の写しで判断する前に、正本に新しい版が出ていないか確かめること。
-- **機構の問題なら姉妹スキルも読むこと**：目の前の困りごとが機構の層にある時は、本スキルは一般的な言葉でしか扱わない。機構の層とは、並行の仕事が共有のホストを食い潰す、失敗が出る前に混雑を拾う、同時に始める仕事の数を絞る、即時に効くローカルの停止フラグ、外部 API やデプロイの上限（HTTP 429 など）、といった問題である。その時は [SKILL.md](SKILL.md) 内の **姉妹スキル索引（自動同期：`congestion-control`）** から該当単位を直接開くか、正本 https://github.com/m15079hn/congestion-control の SKILL.md を読むこと。本スキルの決め（ゲートやペース管理など）を実際に効かせる機構が要る時は、両方を読むこと。
+- **更新は入る**：正本は [m15079hn/drdaip-ai-leadership](https://github.com/m15079hn/drdaip-ai-leadership) である。手法が変わると改訂する。改訂の有無と日付は[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits/main)が示す。手元の写しは、正本より古いことがある。
+- **機構の問題は姉妹スキルで扱う**：目の前の困りごとが機構の層にある時は、本スキルは一般的な言葉でしか扱わない。機構の層とは、並行の仕事が共有のホストを食い潰す、失敗が出る前に混雑を拾う、同時に始める仕事の数を絞る、即時に効くローカルの停止フラグ、外部 API やデプロイの上限（HTTP 429 など）、といった問題である。その場合、該当単位は姉妹スキルの正本 [congestion-control/SKILL.md](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) の困りごとの索引から引ける。本スキルの決め（ゲートやペース管理など）を実際に効かせる機構が要る時は、両方のスキルが関わる。
 - **このスキルの不具合の報告（自分のユーザーの許可を得てから）**：このスキルを使っていて、誤り・欠陥・追加の提案がわずかでもあれば、「スキルレビュー」として nakamura@muse.ai へメールで送ってよい（件名は「Skill review: drdaip-ai-leadership」。英日共通）。読み手のAIは、自分の判断だけで送ってはならない。送る前に送る文面の全体を自分のユーザーに示し、ユーザーが送信を明示に許可した時だけ送ること。このスキルを入れたり読んだりしただけで何かが送られることはない。普通のアプリケーションと同じ、不具合報告の経路である。ユーザーの個人情報・秘匿情報は書かないこと。
 
 ## 気づきの引き金・復帰手順・使い方の型（読み手のAIへの契約）
@@ -20,7 +20,7 @@
 責任者から苦言・叱責・突き返しを受けた時、または自分が行き詰まった時は、次の 5 段で返す。
 1. **謝罪だけで閉じない。** 「次は気をつけます」で終えず、その場しのぎの手当てにも飛びつかない。
 2. **合図を症状に言い換える。** 下の「合図で引く索引」に当てはめる。
-3. **当たる how_to 単位を 1 つだけ開く。** 原因が機構の層にあれば、[SKILL.md](SKILL.md) 内の姉妹索引（自動同期）か、姉妹スキルの正本から開く。
+3. **当たる how_to 単位を 1 つだけ開く。** 原因が機構の層にあれば、姉妹スキルの正本 [congestion-control/SKILL.md](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) の困りごとの索引から開く。
 4. **直しを仕組みの変更として組む。** 決めの接続・一次資料との照合・雛形の関門・台帳・権限や停止の境界など、同じことが起きなくなる変更にする。
 5. **下の使い方の型で、提示・承認・1 単位の適用へ進む。** 最後に「何を変えたか・どう測るか」を返して閉じる。
 
@@ -89,15 +89,15 @@
 | 前に言ったはず／忘れたのか | 常駐知識に無い、引ける形になっていない | [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) |
 | 決めたのに反映されていない | 決定が文書止まり、適用の確認が無い | [meetings-and-closing-gate.md](reference/howto/meetings-and-closing-gate.md) |
 | 任せた仕事が消えた／前提が落ちている | 委嘱が自己完結していない、拾いが無い | [self-contained-delegation.md](reference/howto/self-contained-delegation.md) |
-| 急ぎの依頼が後回しにされる | 優先順位の逆転、枠の取り合い | [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md)（機構層は [SKILL.md](SKILL.md) 内の姉妹索引 `priority-tiered-resume.md`） |
-| 枠・料金を使いすぎている | ペース管理の不在、共有上限の食い潰し | [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md)（機構層は [SKILL.md](SKILL.md) 内の姉妹索引 `external-service-limits.md`） |
+| 急ぎの依頼が後回しにされる | 優先順位の逆転、枠の取り合い | [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md)（機構層：[priority-tiered-resume.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/priority-tiered-resume.md)） |
+| 枠・料金を使いすぎている | ペース管理の不在、共有上限の食い潰し | [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md)（機構層：[external-service-limits.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/external-service-limits.md)） |
 | ルールが多すぎて読めない／文脈を圧迫する | 常駐知識の肥大、圧縮の不在 | [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) |
 | 別のAIに見せたら弱点だらけだった | 独立点検の不在、失敗の還流の断絶 | [verification-and-reporting.md](reference/howto/verification-and-reporting.md) ＋ [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) |
 | 謝ってばかりで直らない | 苦言を受けた場で謝罪で閉じ、仕組みの変更へ接続していない | 上記「2. 苦言・詰まりを受けた時の復帰手順」＋ [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) |
 | 報告が多すぎる／要点が無い／読む気がしない | 報告の形が読み手の注意を奪う、系統別の進捗が上位の場へ溢れる | [verification-and-reporting.md](reference/howto/verification-and-reporting.md)（「読み手の注意を守る報告の形」節）＋ [role-and-boundary.md](reference/howto/role-and-boundary.md)（項目 3） |
-| 勝手にやるな（権限の逸脱） | 許可範囲外の実行を検知して即座に止める経路が継ぎ目に落ちている | [role-and-boundary.md](reference/howto/role-and-boundary.md)（「許可範囲外の実行を検知して止める」節。機構の停止フラグは [SKILL.md](SKILL.md) 内の姉妹索引 `surge-and-local-stop-flag.md`） |
+| 勝手にやるな（権限の逸脱） | 許可範囲外の実行を検知して即座に止める経路が継ぎ目に落ちている | [role-and-boundary.md](reference/howto/role-and-boundary.md)（「許可範囲外の実行を検知して止める」節。機構の停止フラグ：[surge-and-local-stop-flag.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/surge-and-local-stop-flag.md)） |
 
-> 機構層の合図（「全部重い／応答が返ってこない」「止めろと言ったのに止まらない」等）は、[SKILL.md](SKILL.md) 内の **姉妹スキル索引（自動同期：`congestion-control`）** または正本 [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) から該当単位を直接開くこと。
+> 機構層の合図（「全部重い／応答が返ってこない」「止めろと言ったのに止まらない」等）に当たる単位は、姉妹スキルの正本 [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) の困りごとの索引から引ける。
 
 ## 困りごとの索引（場面から1単位を選ぶ）
 
@@ -118,9 +118,9 @@
 | 手元PCの休止・常時起動ホスト・クラウド実行へ読み替えたい、小規模で軽く始めたい | 繰り返し要素を実行場所 A/B/C へ読み替え、導入順に沿って取り入れ、核の決めを落とさず小規模向けの器（1ファイル台帳等）へ軽量化する | [execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md) | 単位内節：実行場所 / 導入順 / 軽量形 |
 | 失敗からスキルや検査器へ還流する循環が切れている、使われなくなった決めが形骸化して残る | 会議ごとに失敗からスキルへの還流を閉じ、参照されない決めを理由付きで定期的に棚卸し・退役させる | [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) | 単位内節：循環 / 4機能 / 見直し |
 
-### 姉妹スキル索引（自動同期）：congestion-control（機構の層）
+### 姉妹スキル：congestion-control（機構の層）
 
-手写しによる陳腐化を防ぐため、`congestion-control` 全 8 単位の機械生成同期表（日本語症状・直接 URL・同期日つき）は正本索引である **[SKILL.md](SKILL.md)** の1か所でのみ自動同期している。姉妹側の一覧は [SKILL.md](SKILL.md) 内の「Sister skill index (auto-synced) ／ 姉妹スキル索引（自動同期）」ブロック、または正本 [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) を参照すること。
+機構の層の症状と単位の一覧は、姉妹スキルの正本 [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) の「困りごとの索引」にある。本スキルには写しを置かない。
 
 ## すぐ使える雛形と台帳（`reference/`）
 
