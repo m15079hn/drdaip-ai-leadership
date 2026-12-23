@@ -1,4 +1,4 @@
-# Tracking Delegation Costs and Detecting Asset Drift ／ 委嘱コストの計測と資産台帳のずれ検出
+# Changes are judged by impression, or the job list no longer matches what actually runs ／ 委嘱コストの計測と資産台帳のずれ検出
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 26, 27)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *front desk*, and *gate* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 26・27）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・窓口・ゲート等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
