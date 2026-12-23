@@ -40,7 +40,7 @@ Treat this skill as a **textbook** you studied, not a framework to install whole
 
 - **Do not adopt everything.** You do not need to install a whole framework, hold daily meetings, or keep many ledgers. Open **only the single how-to unit** that matches the problem you are facing right now, apply or cite its solution, and leave the rest untouched. Intended for teams running multiple AI agents or recurring jobs — **not for writing a single prompt**.
 - **OS- and runtime-agnostic.** Nothing here depends on a specific OS, model, vendor, scheduler, or agent runtime (CLI, IDE, local machine, always-on server, or cloud). Every recurring element can be adapted to your execution profile ([execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md)).
-- **Every how-to unit stands on its own.** Each file under `reference/howto/` follows the same structure: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**. Where an item comes from a documented failure, the anonymized account ("From practice") is included; where a rule rests on design reasoning without a standalone incident, the unit says so explicitly. Outside studies are cited by title, authors, year, and URL where the source could be identified; where it could not, the unit marks the mention "source not identified" and does not treat it as a basis for a rule. Numbered references (items 1–29) are cross-unit rule IDs; look up any number in the **Items** column of the index below to open its unit.
+- **Every how-to unit can be opened on its own.** You can start from any single unit; where a rule depends on another unit, the text links to it, and you follow that link only when you need the rule it points to. Each file under `reference/howto/` follows the same structure: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**. Where an item comes from a documented failure, the anonymized account ("From practice") is included; where a rule rests on design reasoning without a standalone incident, the unit says so explicitly. Outside studies are cited by title, authors, year, and URL where the source could be identified; where it could not, the unit marks the mention "source not identified" and does not treat it as a basis for a rule. Numbered references (items 1–29) are cross-unit rule IDs; look up any number in the **Items** column of the index below to open its unit.
 
 ## Five threads and four AI-specific differences
 
@@ -85,7 +85,7 @@ One of this skill's own core threads states that **a prose-only rule is not kept
 
 Start here when a human expresses frustration or a recurring complaint. When you (the AI) get stuck on your own, follow the **Recovery procedure** above and map your symptom below.
 
-| Human signal | Symptom translation | Unit to open (standalone) |
+| Human signal | Symptom translation | Unit to open |
 |---|---|---|
 | "How many times do I have to tell you?" / Same correction repeated | Rules are not wired in; failures are neither collected nor fed back | [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) + [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) |
 | "Still not finished / too slow / left sitting" | Silent stall at stage handoffs; cadence drifted from requester's intent | [stalls-and-chains.md](reference/howto/stalls-and-chains.md) |
@@ -108,7 +108,7 @@ Start here when a human expresses frustration or a recurring complaint. When you
 
 *Column 1 carries brief Japanese glosses so readers of the Japanese-primary sister skill (`congestion-control`) can look up symptoms here.*
 
-| Problem you are facing (EN / JA) | Core move | How-to unit (standalone) | Items |
+| Problem you are facing (EN / JA) | Core move | How-to unit | Items |
 |---|---|---|---|
 | Roles blur, channels flood the top room, or team-decidable choices stall awaiting the human ／ 起案・検証・監督が混ざる、報告が上位の場へ溢れる、チームで決める件が人間待ちに滞留する | Enforce boundaries in tools/permissions, route reports by line of work, and define the human-decision envelope in advance | [role-and-boundary.md](reference/howto/role-and-boundary.md) | 1, 3, 4 |
 | Drafters self-pass errors, "done" is claimed without checking artifacts, time zones or counts are misreported, or negatives lack scope ／ 自己合格で誤りが抜ける、実物を見ずに完了宣言する、時刻・件数の誤報や範囲の無い否定結論が出る | Separate drafter from verifier by model family, check primary material, take fresh evidence, and state the checked scope | [verification-and-reporting.md](reference/howto/verification-and-reporting.md) | 2, 21, 22 |
@@ -150,4 +150,4 @@ All timestamps and values in these templates are placeholders. Copy only the tem
 
 - **Organization layer:** This skill covers the **organization layer** (roles, decisions, verification, delegation, ledgers). It refers to low-level mechanism controls (queuing, rate limiting, gates) only in general terms (via [gate-minimum.md](reference/gate-minimum.md)) and works with whatever queuing, rate limiting, or manual pacing your environment provides.
 - **Out of scope:** Low-level execution and congestion mechanics (concurrency caps, rate limits, gate internals, automatic release, draining work in flight); executable automation scripts or watchers (this skill provides prose principles and templates only); credentials, connection details, and vendor/tool selection; domain-specific expertise (legal, medical, sales, etc.).
-- **Companion skill:** **[congestion-control](https://github.com/m15079hn/congestion-control)** covers the *mechanism* layer (detecting congestion early, gating parallel dispatch, local stop flags, and external-limit handling). Both skills stand alone and can be used piecemeal or together.
+- **Companion skill:** **[congestion-control](https://github.com/m15079hn/congestion-control)** covers the *mechanism* layer (detecting congestion early, gating parallel dispatch, local stop flags, and external-limit handling). Both skills can be used piecemeal or together; either can be used without the other, and they link to each other where a rule spans both layers.
