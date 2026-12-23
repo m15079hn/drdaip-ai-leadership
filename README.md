@@ -12,6 +12,8 @@ Minimum steps (any AI, no install):
 
 The unit behind this rule: [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22)
 
+Two ways to start: the steps above add the rule by hand. [Try in 1 minute](#try-in-1-minute-any-ai-chat-no-install--まず-1-分で試すどの-ai-チャットでも導入不要) below instead has an AI chat find the unit that matches a complaint of your own. Either one is enough to begin.
+
 最小手順（どの AI でも・導入不要）：
 
 1. エージェントへの常設の指示に、1規則だけ足す。「済み」「無い」と報告する直前に一次資料の実物を見て、確かめた物・時刻・範囲を添える。
@@ -19,6 +21,8 @@ The unit behind this rule: [`reference/howto/verification-and-reporting.md`](ref
 3. ほかは後回しでよい。別の系統による点検や台帳は、この1点が定着してからにする。
 
 この規則の元になる単位：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目22）
+
+始め方は2つある。上の手順は、規則を手で1つ足す。下の[まず 1 分で試す](#try-in-1-minute-any-ai-chat-no-install--まず-1-分で試すどの-ai-チャットでも導入不要)は、自分の不満に合う単位を AI チャットに探させる。どちらか1つで始められる。
 
 ## Other symptoms: open one file ／ ほかの症状：開くのは1ファイル
 
@@ -41,7 +45,7 @@ The unit behind this rule: [`reference/howto/verification-and-reporting.md`](ref
 - **Before（導入前）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。失敗を記録したある1週間では、11件のうち9件を責任者が最初に見つけていた。
 - **After（1 単位：[`verification-and-reporting.md`](reference/howto/verification-and-reporting.md)、項目22）**：この種の一覧は、出すその時に正本から組み直し、各行に出典と時刻を付ける。物差しは同じ単位にあるとおり、失敗を最初に見つけるのが責任者かチームか、である（項目21）。
 
-## Try in 1 minute (no install — Mac / Windows / Web AI) ／ まず 1 分で試す（導入不要）
+## Try in 1 minute (any AI chat, no install) ／ まず 1 分で試す（どの AI チャットでも・導入不要）
 
 To keep a local copy for an agent that can read files, run `git clone https://github.com/m15079hn/drdaip-ai-leadership.git` (optional; the steps below need no download).
 
@@ -52,12 +56,16 @@ If your chat cannot open links: (1) open https://raw.githubusercontent.com/m1507
 2. Tell your AI one real complaint you have had (for example, *"You said it was done but it wasn't"* or *"I keep repeating the same instruction"*) and ask: **"Look up only the one matching how-to unit in this skill, propose one structural fix for my workflow, and wait for my approval before applying it."**
 3. No installation, no Linux, and no framework adoption required.
 
+**What a good reply looks like** (for the complaint *"You said it was done but it wasn't"*): the reply names one unit, `reference/howto/verification-and-reporting.md` (item 22); it restates that unit's three-line Minimum start; it proposes one change to your workflow, for example a standing rule that every "done" report names what was checked, when, and over what scope; and it asks for your approval before anything is applied. If the reply lists several units or applies changes without asking, it did not follow the request.
+
 <!-- -->
 
 1. このリポジトリの URL（`https://github.com/m15079hn/drdaip-ai-leadership`）または [`SKILL.md`](SKILL.md)（日本語全文は [`SKILL.ja.md`](SKILL.ja.md)）を、普段の AI チャット（Claude・ChatGPT・Codex・Copilot・Cursor・Grok 等）へ貼る。
 チャットがリンクを開けない時は、(1) [https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.md](https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.md)（日本語は [https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.ja.md](https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/SKILL.ja.md)）をブラウザで開いて本文（長すぎる時は「合図で引く索引」／英語側では `Signal index` の部分）を貼り、(2) その索引から該当する単位ファイル名（複数あれば1つずつ）を特定し、(3) `https://raw.githubusercontent.com/m15079hn/drdaip-ai-leadership/main/reference/howto/<単位ファイル名>` をブラウザで開いて該当単位の本文も貼る。
 2. 実際に起きた不満を 1 つ伝え（例：「終わったと言ったのにできていない」「同じ指摘を何度もしている」）、「**このスキルから該当する how_to 単位を 1 つだけ開き、仕組みの直し方を 1 点提案して。適用前に必ず私の承認を取って**」と頼む。
 3. インストールも、Linux も、全体導入も不要である。
+
+**良い返答の例**（不満が「終わったと言ったのにできていない」の場合）：返答は単位を1つ、`reference/howto/verification-and-reporting.md`（項目22）と名指しする。その単位の3行の最小形を言い直す。仕事の回し方の直しを1点、例えば「『済み』の報告には、確かめた物・時刻・範囲を必ず添える」という常設の規則を提案する。適用の前に承認を求める。単位を幾つも並べたり、尋ねずに変更を加えたりした返答は、頼んだとおりに動いていない。
 
 ## About this pack: The Dr.daiP Method for AI Leadership ／ このパックについて：Dr.daiP 流 AI リーダーシップ
 
@@ -107,7 +115,7 @@ Once several AI agents do real work together, the bottleneck moves from individu
 2. Each file in **`reference/howto/`** is a **problem-solving unit you can start from on its own**, written in four parts: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**.
 3. Each file directly under **`reference/`** is a **ready-to-use template or ledger**, named for what it holds (for example, `decision-ledger.md`), that you can copy selectively without changing your existing workflow.
 
-*Honest scope note:* This skill teaches that prose-only rules are broken unless wired into a check or gate, yet ships no scripts so it stays OS- and runtime-agnostic. It provides designs and decision patterns; adopters build mechanical checks starting from each unit's 3-line minimum start (see the honest-positioning section in [`SKILL.md`](SKILL.md)). For a working Linux + Python reference implementation of mechanical enforcement, see the sister skill [`congestion-control`](https://github.com/m15079hn/congestion-control).
+*Honest scope note:* This skill teaches that prose-only rules are broken unless wired into a check or gate, yet ships no runnable scripts so it stays OS- and runtime-agnostic (the only code is one short example check, printed in [`reference/report-check.md`](reference/report-check.md) for you to copy and adapt). It provides designs and decision patterns; adopters build mechanical checks starting from each unit's 3-line minimum start (see the "Honest note" section in [`SKILL.md`](SKILL.md)). For a working Linux + Python reference implementation of mechanical enforcement, see the sister skill [`congestion-control`](https://github.com/m15079hn/congestion-control).
 
 複数のAIが実務で連携するようになると、ボトルネックは個々のモデルの能力ではなく、AIを取り巻く組織の側（誰が起案し誰が検証するか、前提を落とさない指示、停滞の検知、決定の着地、常駐知識の鮮度、使用ペースの管理）に移る。**本手法の全体を導入する必要はない。** 本パックは **how_to 参照型** として構成してある。
 
@@ -115,12 +123,12 @@ Once several AI agents do real work together, the bottleneck moves from individu
 2. **`reference/howto/`** の各ファイルは、**「直面する課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）」** の4部で書いた **1つから使い始められる解決単位** である。
 3. **`reference/`** 直下の各ファイルは、中身をそのまま名前にした **雛形と台帳**（例：`decision-ledger.md`）であり、既存の構成を壊さず必要なものだけ写して使える。
 
-*コード非同梱についての正直な注記*：本スキルは「文章だけの規則は守られない」と説きつつも、OS・基盤非依存を保つため実行コードは同梱していない。当方は設計と判断の型を提供し、機械の点検は導入側が各単位の3行の最小形から作る形である（詳細は [`SKILL.md`](SKILL.md) の「Honest note」節／日本語は [`SKILL.ja.md`](SKILL.ja.md) の「正直な位置づけ」節）。動く参照実装の実例は姉妹スキル [`congestion-control`](https://github.com/m15079hn/congestion-control) に同梱している。
+*コード非同梱についての正直な注記*：本スキルは「文章だけの規則は守られない」と説きつつも、OS・基盤非依存を保つため実行コードは同梱していない（コードは、写して手直しするための短い点検の例を [`reference/report-check.md`](reference/report-check.md) に1つ載せているだけである）。当方は設計と判断の型を提供し、機械の点検は導入側が各単位の3行の最小形から作る形である（詳細は [`SKILL.md`](SKILL.md) の「Honest note」節／日本語は [`SKILL.ja.md`](SKILL.ja.md) の「正直な位置づけ」節）。動く参照実装の実例は姉妹スキル [`congestion-control`](https://github.com/m15079hn/congestion-control) に同梱している。
 
 ## Contents ／ 収録物
 
 ### Core ／ 核
-- [SKILL.md](SKILL.md) — Authoritative English troubleshooting index (core): partial-use guide, trigger/recovery/usage contract, five threads, four AI-specific differences, honest scope note, terms, signal index, troubleshooting index, link to the sister skill's index, template index, and scope boundaries. ／ 英語正文の困りごとの索引（核）：部分利用の前提、引き金・復帰手順・使い方の型、5つの筋、AI組織固有の4点、正直な位置づけ、用語、合図索引、困りごと索引、姉妹スキルの索引への導線、雛形一覧、位置づけと対象外。
+- [SKILL.md](SKILL.md) — Authoritative English troubleshooting index (core): partial-use guide, trigger/recovery/usage contract, five threads, four AI-specific differences, honest note, terms, signal index, troubleshooting index, link to the sister skill's index, template index, and scope boundaries. ／ 英語正文の困りごとの索引（核）：部分利用の前提、引き金・復帰手順・使い方の型、5つの筋、AI組織固有の4点、正直な位置づけ、用語、合図索引、困りごと索引、姉妹スキルの索引への導線、雛形一覧、位置づけと対象外。
 - [SKILL.ja.md](SKILL.ja.md) — Full Japanese companion edition of `SKILL.md` (the English `SKILL.md` is authoritative; YAML frontmatter is omitted so agent runtimes auto-load only `SKILL.md`). ／ `SKILL.md` の日本語全文版（正文は英語の `SKILL.md`。エージェント基盤が `SKILL.md` のみを自動読み込みするよう YAML frontmatter は非同梱）。
 
 ### Verification record ／ 検証の記録
@@ -129,22 +137,24 @@ Once several AI agents do real work together, the bottleneck moves from individu
 ### How-to units (`reference/howto/`) ／ how_to 単位（全14件）
 Each unit can be opened on its own and follows **Problem → Minimum start (3 lines) → Solution → Why it works (evidence from practice)**, linking to other units where rules depend on them. ／ 各単位は1つから開いて使い始められ、**課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）** の4部で書いてある（決めが他の単位に依る所ではリンクで結ぶ）。
 
-- [role-and-boundary.md](reference/howto/role-and-boundary.md) — Role separation, supervision channels, and human-decision boundaries (items 1, 3, 4). ／ 役割の分離・監督の場・責任者へ回す判断の区分（1・3・4）。
-- [verification-and-reporting.md](reference/howto/verification-and-reporting.md) — Independent verification by model family, primary-material checks, and scoped reporting (items 2, 21, 22). ／ モデル系統別の独立検証・一次資料照合・範囲つき完了/否定報告（2・21・22）。
-- [self-contained-delegation.md](reference/howto/self-contained-delegation.md) — Eleven-item instruction gate, pickup pairing, and content-based landing checks (items 11, 24). ／ 11項目指示関門・委嘱の拾い・中身による着地判定（11・24）。
-- [stalls-and-chains.md](reference/howto/stalls-and-chains.md) — Catching silent stalls between stages against the requester's intent (items 12, 13). ／ 工程間の無言の停滞の検知と依頼者の意図基準（12・13）。
-- [stop-shelf-and-queue.md](reference/howto/stop-shelf-and-queue.md) — Stop shelf with resume conditions, kept separate from the waiting queue (items 14, 16). ／ 再開条件つき停止の棚と待ち列の分離（14・16）。
-- [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md) — Priority tiers and the minimal contract for any concurrency gate (item 15). ／ 優先順位の区分とゲートの最小契約（15）。
-- [meetings-and-closing-gate.md](reference/howto/meetings-and-closing-gate.md) — Deciding in the meeting, closing gate, decision ledger, and not stacking meetings (items 5, 6, 8, 10, 25). ／ その回での決定・閉会ゲート・決定台帳・会議を重ねない規律（5・6・8・10・25）。
-- [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) — Missed-items sweep, full failure collection, and pre-closing review (items 7, 9). ／ 見逃しの拾い・失敗の全件収集・閉会前の検討（7・9）。
-- [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) — Four-stage compression with frozen quiz, pull index, rule+pointer entries, and rewrite approval (items 17–20). ／ 4段圧縮と凍結クイズ・引く設計・決めと参照だけ・書き換え承認（17〜20）。
-- [machinery-regression.md](reference/howto/machinery-regression.md) — Regression suites for gates/watchers/checkers and pre-run principle checks for new routes (item 23). ／ 運用の仕組みの回帰網と新経路の事前照合（23）。
-- [cost-and-asset-tracking.md](reference/howto/cost-and-asset-tracking.md) — Per-delegation cost ledger and asset ledger with drift detection (items 26, 27). ／ 委嘱ごとのコスト台帳と資産台帳・ずれの検出（26・27）。
-- [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) — Pace management by billing model, shared-pool norms, and resuming after rate/usage limits (items 28, 29). ／ 課金形態別ペース管理・共有枠の規範・上限からの再開段取り（28・29）。
-- [execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md) — Adapting recurring elements to local/server/cloud profiles, adoption order, and scaling down. ／ 実行の場所（A/B/C）への読み替え・導入の順序・小規模での軽量形。
-- [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) — Closing the failure-to-skill loop and retiring unconsulted rules. ／ 手法を育てる循環と手法自体の見直し・退役。
+Sizes: the number after each unit is the size of the whole file (1 KB = 1,000 bytes). In every unit, the part from the top down to the end of "Minimum start" is about 3.5–4.8 KB, and that part is enough for a first try. ／ 大きさ：各単位の後ろの数値はファイル全体の大きさである（1KB＝1,000バイト）。どの単位も、先頭から「最小形」の終わりまでは約3.5〜4.8KBで、初めて試すにはそこまでで足りる。
 
-### Ready-to-use templates and ledgers (`reference/`) ／ すぐ使える雛形と台帳（全10件）
+- [role-and-boundary.md](reference/howto/role-and-boundary.md) (48.8 KB) — Role separation, supervision channels, and human-decision boundaries (items 1, 3, 4). ／ 役割の分離・監督の場・責任者へ回す判断の区分（1・3・4）。
+- [verification-and-reporting.md](reference/howto/verification-and-reporting.md) (68.7 KB) — Independent verification by model family, primary-material checks, and scoped reporting (items 2, 21, 22). ／ モデル系統別の独立検証・一次資料照合・範囲つき完了/否定報告（2・21・22）。
+- [self-contained-delegation.md](reference/howto/self-contained-delegation.md) (65.2 KB) — Eleven-item instruction gate, pickup pairing, and content-based landing checks (items 11, 24). ／ 11項目指示関門・委嘱の拾い・中身による着地判定（11・24）。
+- [stalls-and-chains.md](reference/howto/stalls-and-chains.md) (30.7 KB) — Catching silent stalls between stages against the requester's intent (items 12, 13). ／ 工程間の無言の停滞の検知と依頼者の意図基準（12・13）。
+- [stop-shelf-and-queue.md](reference/howto/stop-shelf-and-queue.md) (24.3 KB) — Stop shelf with resume conditions, kept separate from the waiting queue (items 14, 16). ／ 再開条件つき停止の棚と待ち列の分離（14・16）。
+- [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md) (15.9 KB) — Priority tiers and the minimal contract for any concurrency gate (item 15). ／ 優先順位の区分とゲートの最小契約（15）。
+- [meetings-and-closing-gate.md](reference/howto/meetings-and-closing-gate.md) (64.0 KB) — Deciding in the meeting, closing gate, decision ledger, and not stacking meetings (items 5, 6, 8, 10, 25). ／ その回での決定・閉会ゲート・決定台帳・会議を重ねない規律（5・6・8・10・25）。
+- [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) (36.8 KB) — Missed-items sweep, full failure collection, and pre-closing review (items 7, 9). ／ 見逃しの拾い・失敗の全件収集・閉会前の検討（7・9）。
+- [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) (52.3 KB) — Four-stage compression with frozen quiz, pull index, rule+pointer entries, and rewrite approval (items 17–20). ／ 4段圧縮と凍結クイズ・引く設計・決めと参照だけ・書き換え承認（17〜20）。
+- [machinery-regression.md](reference/howto/machinery-regression.md) (16.0 KB) — Regression suites for gates/watchers/checkers and pre-run principle checks for new routes (item 23). ／ 運用の仕組みの回帰網と新経路の事前照合（23）。
+- [cost-and-asset-tracking.md](reference/howto/cost-and-asset-tracking.md) (17.7 KB) — Per-delegation cost ledger and asset ledger with drift detection (items 26, 27). ／ 委嘱ごとのコスト台帳と資産台帳・ずれの検出（26・27）。
+- [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) (53.4 KB) — Pace management by billing model, shared-pool norms, and resuming after rate/usage limits (items 28, 29). ／ 課金形態別ペース管理・共有枠の規範・上限からの再開段取り（28・29）。
+- [execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md) (31.6 KB) — Adapting recurring elements to local/server/cloud profiles, adoption order, and scaling down. ／ 実行の場所（A/B/C）への読み替え・導入の順序・小規模での軽量形。
+- [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) (52.6 KB) — Closing the failure-to-skill loop and retiring unconsulted rules. ／ 手法を育てる循環と手法自体の見直し・退役。
+
+### Ready-to-use templates and ledgers (`reference/`) ／ すぐ使える雛形と台帳（全11件）
 All timestamps and values are placeholders. ／ 時刻と数値は全て差し込み口である。
 
 - [decision-ledger.md](reference/decision-ledger.md) — Decision ledger header row, example line, and fixed status values (items 8, 25). ／ 決定台帳の見出し行・記入例1行・状態の値（8・25）。
@@ -157,6 +167,7 @@ All timestamps and values are placeholders. ／ 時刻と数値は全て差し�
 - [single-file-ledger.md](reference/single-file-ledger.md) — All ledgers in one file for small teams (unit section: Scaling down in `execution-profiles-and-scaling.md`). ／ 小規模向けの1ファイル統合台帳（単位内節：小規模での軽量形）。
 - [compression-quiz.md](reference/compression-quiz.md) — Compression quiz scoring, pass line, and three sample questions (items 17, 18). ／ 圧縮のクイズの採点・合格ライン・問いの例3問（17・18）。
 - [gate-minimum.md](reference/gate-minimum.md) — Minimum requirements assumed of any gate (items 11–16, 22, 23, 26, 28, 29). ／ 本スキルがゲートに求める最小限（11〜16・22・23・26・28・29）。
+- [report-check.md](reference/report-check.md) — Three-line footer for completion reports (what was checked, when, scope) and a short example check to copy and adapt (items 21, 22). ／ 完了報告の末尾3行（確かめた物・時刻・範囲）と、写して手直しするための短い点検の例（21・22）。
 
 ## Lenses behind the rules ／ 規則の背後にある視点
 
@@ -215,12 +226,12 @@ This skill is the *organization* layer: who does what, how decisions are made, a
 
 ## About the author ／ 著者について
 
-Nakamura (Dr.NKMR) is a Japanese occupational physician who runs a small occupational-health practice. In daily production work he supervises a team of AI agents from several vendors — drafting, verification, research, and supervision are divided among them — and these two skills are the operating patterns that came out of that work, written up as reusable how-to references. The design draws on medicine (including immunology), law, and organization theory. When these repositories change, the commit history is the record.
+Nakamura (Dr.NKMR) is a Japanese occupational physician who runs a small occupational-health practice. In daily production work he supervises a team of AI agents from several vendors — drafting, verification, research, and supervision are divided among them — and these two skills are the operating patterns that came out of that work, written up as reusable how-to references. The design draws on medicine (including immunology), law, and organization theory. When these repositories change, the commit history is the record. The author also uses the public name "Dr.daiP" (`@drdaip` on X, linked below) and publishes these repositories under the GitHub account `m15079hn`.
 
 - X: [@drdaip](https://x.com/drdaip)
 - Practice: [success-sangyoi.com](https://success-sangyoi.com/en/)
 
-著者の中村（Dr.NKMR）は日本の産業医で、小さな産業医事務所を営んでいる。日々の実務では、複数のベンダーのAIエージェントに起案・検証・調査・監督を分担させて仕事を回しており、この2つのスキルは、その運用の中から生まれた型を、再利用できる how_to として書き出したものである。設計には医学（免疫学を含む）・法学・組織論の視点を取り入れている。両リポジトリの更新の有無と日付は、コミット履歴がそのまま示す。
+著者の中村（Dr.NKMR）は日本の産業医で、小さな産業医事務所を営んでいる。日々の実務では、複数のベンダーのAIエージェントに起案・検証・調査・監督を分担させて仕事を回しており、この2つのスキルは、その運用の中から生まれた型を、再利用できる how_to として書き出したものである。設計には医学（免疫学を含む）・法学・組織論の視点を取り入れている。両リポジトリの更新の有無と日付は、コミット履歴がそのまま示す。著者は対外の名として「Dr.daiP」（下の X アカウント `@drdaip`）も用いており、両リポジトリは GitHub アカウント `m15079hn` で公開している。
 
 - X：[@drdaip](https://x.com/drdaip)
 - 事務所：[success-sangyoi.com](https://success-sangyoi.com)
