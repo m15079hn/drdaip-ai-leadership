@@ -3,6 +3,9 @@
 > **Standalone how-to unit (`drdaip-ai-leadership`, Execution Profiles, Adoption Order, Scaling Down)** — Apply this unit when adapting recurring rules to your own machine, server, or cloud environment, or when adopting only a lightweight subset for a small team. (Core terms such as *principal*, *member*, *front desk*, and *gate* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、実行の場所による読み替え・導入の順序・小規模での軽量形）** — 手元PC・常時起動ホスト・クラウド実行へ読み替えたい時、あるいは小規模チームで軽い入れ物から始めたい時に単独で参照できる（責任者・職員・窓口・ゲート等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
 
+> **Reading guide:** To try this unit today, reading down to the end of "Minimum start (do only this today)" is enough. "Solution" and "Why it works (Evidence from practice)" are for when you apply a specific item.
+> **読み方**：今日試すだけなら、読むのは「最小形（今日これだけやる）」の終わりまでで足りる。「解決（どうするか）」と「なぜ効くか（実地の裏付け）」は、個々の項目を実際に適用する時に開く。
+
 ---
 
 ## Problem you are facing ／ 直面する課題
