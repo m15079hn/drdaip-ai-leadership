@@ -1,4 +1,4 @@
-# Separating Roles, Channels, and Human Boundaries ／ 役割の分離・監督の場・責任者へ回す判断の区分
+# Agents keep asking the human about choices the team could decide ／ 役割の分離・監督の場・責任者へ回す判断の区分
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 1, 3, 4)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *front desk* = the member facing the principal, which may also verify; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 1・3・4）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、窓口＝責任者に応対する職員（検証を兼ねることがある）。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
