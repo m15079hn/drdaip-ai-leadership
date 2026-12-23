@@ -1,4 +1,4 @@
-# Independent Verification, Primary-Material Checks, and Scoped Reporting ／ 独立検証・一次資料照合・範囲つき報告
+# An agent said "done", but the result is wrong or missing ／ 独立検証・一次資料照合・範囲つき報告
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 2, 21, 22)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *front desk* = human-facing verifier; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 2・21・22）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、窓口＝責任者応対・検証役。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
