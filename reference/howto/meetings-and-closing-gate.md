@@ -1,4 +1,4 @@
-# Meetings, Closing Gate, and Decision Ledger ／ 会議の決定・閉会ゲート・決定台帳
+# Meeting decisions are recorded but never applied ／ 会議の決定・閉会ゲート・決定台帳
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 5, 6, 8, 10, 25)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *meeting*, and *routine check* are defined in [`SKILL.md`](../../SKILL.md).) In this unit, every gathering that decides — regular or ad hoc — is a *meeting*, and the *decider* is whoever holds the decision on a ledger row (for a matter reserved to the principal, the principal).
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 5・6・8・10・25）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・会議・定例点検等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。本単位では、決める場は定例・臨時を問わず「会議」（その回を「決める回」）と呼ぶ。台帳の行の決定を持つ者を「決める者」と呼び、「判断者へ出す」の判断者も同じ者を指す（責任者に留保された事項なら責任者）。
