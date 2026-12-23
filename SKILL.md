@@ -60,7 +60,7 @@ Treat this skill as a **textbook** you studied, not a framework to install whole
 
 ## Honest note: prose-only rules vs. shipping no code
 
-One of this skill's own core threads states that **a prose-only rule is not kept — a rule holds only once it is wired into a gate, checker, watcher, or template** (Thread 2; items 8, 11, 23). Yet this repository ships no executable scripts or automation code. We state that tension plainly rather than hiding it:
+One of this skill's own core threads states that **a prose-only rule is not kept — a rule holds only once it is wired into a gate, checker, watcher, or template** (Thread 2; items 8, 11, 23). Yet this repository ships no executable scripts or automation code; the one exception is a short example check printed inside [`reference/report-check.md`](reference/report-check.md), to copy and adapt. We state that tension plainly rather than hiding it:
 
 - **What this skill provides:** `drdaip-ai-leadership` intentionally provides **designs, decision patterns, and plain-text templates** so that it remains independent of your OS, agent harness, scheduler, and tooling stack. Reading this prose alone does not enforce itself.
 - **Who builds the mechanical checks (and how to start):** **Mechanical checks** — such as dispatch heading linters, content-based landing checks, drift detectors, and stall watchers — **are built by the adopting environment, starting from the 3-line "Minimum start (do only this today)" at the top of each unit** (for example, a small script, CI check, or harness hook wired to your actual files and tools), and expanded only as needed.
@@ -145,9 +145,10 @@ All timestamps and values in these templates are placeholders. Copy only the tem
 | [cost-ledger.md](reference/cost-ledger.md) | Cost ledger header, worked examples (measured & substitute), and empty-field vocabulary | 26, 28 |
 | [asset-ledger.md](reference/asset-ledger.md) | Asset ledger header, worked examples, status vocabulary, and drift-types table | 27 |
 | [single-file-ledger.md](reference/single-file-ledger.md) | Lightweight all-in-one ledger with `type` column for small teams | Unit section: Scaling down |
+| [report-check.md](reference/report-check.md) | Three-line report footer (checked, at, scope) and a short example check to copy and adapt | 21, 22 |
 
 ## Position, out of scope & companion skill
 
 - **Organization layer:** This skill covers the **organization layer** (roles, decisions, verification, delegation, ledgers). It refers to low-level mechanism controls (queuing, rate limiting, gates) only in general terms (via [gate-minimum.md](reference/gate-minimum.md)) and works with whatever queuing, rate limiting, or manual pacing your environment provides.
-- **Out of scope:** Low-level execution and congestion mechanics (concurrency caps, rate limits, gate internals, automatic release, draining work in flight); executable automation scripts or watchers (this skill provides prose principles and templates only); credentials, connection details, and vendor/tool selection; domain-specific expertise (legal, medical, sales, etc.).
+- **Out of scope:** Low-level execution and congestion mechanics (concurrency caps, rate limits, gate internals, automatic release, draining work in flight); executable automation scripts or watchers (this skill provides prose principles, templates, and one short copy-and-adapt example check in reference/report-check.md); credentials, connection details, and vendor/tool selection; domain-specific expertise (legal, medical, sales, etc.).
 - **Companion skill:** **[congestion-control](https://github.com/m15079hn/congestion-control)** covers the *mechanism* layer (detecting congestion early, gating parallel dispatch, local stop flags, and external-limit handling). Both skills can be used piecemeal or together; either can be used without the other, and they link to each other where a rule spans both layers.
