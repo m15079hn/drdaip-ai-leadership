@@ -33,6 +33,8 @@
 
 The environment this method comes from runs on an always-on host: watchers, routine checks, and chains of stages keep running whether or not anyone is at the screen. Yours may not. Installing a skill starts nothing; a skill is text that a running agent reads. Every recurring element of this method (watchers, routine checks, scheduled pickups, one-time wake-ups, chains) runs only where something starts it. Before adopting recurring elements (items 11–16 and 28–29: [`self-contained-delegation.md`](self-contained-delegation.md), [`stalls-and-chains.md`](stalls-and-chains.md), [`stop-shelf-and-queue.md`](stop-shelf-and-queue.md), [`priority-and-gate-contract.md`](priority-and-gate-contract.md), [`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)), decide which profile below each recurring element runs on, and write the profile into that element's registration (for a chain or a watcher, its chain registration: item 12 and [`reference/chain-registration.md`](../chain-registration.md); for delegated work, the record kept under item 11).
 
+A skill's body is text, but what runs when it runs — automatic hooks and external connections — is part of its approval: the approval binds to the hashes of its contents and lapses when they change ([`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md), the loop that grows the method).
+
 | Profile | What keeps running | What to change |
 |---|---|---|
 | **A. Awake local machine:** an agent in a CLI, IDE, or desktop app on the machine you work on | Only while the machine is awake and the agent or its scheduler is running. Sleep, shutdown, or quitting the app stops watchers without a word, and scheduled runs that fall in the gap may not happen. | Treat time asleep as unobserved, not as "nothing happened." At the start of every working session, before any new work, run the fixed checklist from "Scaling down" below and catch up on every recurring element whose time passed during the gap. A stall that began while the machine slept is still a stall (items 12, 13, [`stalls-and-chains.md`](stalls-and-chains.md)). Work the requester wants at a set frequency while the machine is off belongs on profile B or C. |
@@ -43,12 +45,15 @@ Across all profiles:
 - One chain may cross profiles, for example planned on a local machine and run in the cloud. Each crossing is a handoff between stages and needs an owner, a start deadline, and a pickup (item 11, [`self-contained-delegation.md`](self-contained-delegation.md); item 12, [`stalls-and-chains.md`](stalls-and-chains.md)).
 - Depending on the runtime, a delegated agent (a subagent, or a member started in another session) may start without this skill or the principal's resident instructions. Do not rely on inheritance. Put the rules the member needs into the instruction itself (item 24, [`self-contained-delegation.md`](self-contained-delegation.md)).
 - If a profile cannot run an element as often as a rule assumes, record the shortfall in the element's registration and say so in the routine check. Do not report a watcher as running on a profile that cannot run it.
+- Adding a platform is conditional on the common entry and the cross-platform record. This method's gates and ledgers govern only the platforms they actually run on. When the team adds a second execution platform (another agent runtime, another provider's hosted runs, another host), the addition is complete only when the same entry points govern it: the same gate contract and entry points judge its work (taking each platform's own capacity limits where Profile C applies), the same decision ledger and stop shelf record it, and its watchers report into the same supervision channels. A platform that keeps its own gates and its own records is not yet governed, however well it works on its own; record the gap in the registration of each element running on that platform and say so in the routine check, as with any element a profile cannot run as often as a rule assumes. Write this condition down before the second platform arrives. Rules written per platform diverge from the day the second one starts, and the divergence is invisible from inside either platform.
 
 **When the main system itself stops.** Where the main system runs unattended (such as profile B), if the system that runs the front desk and the watchers stops, nothing inside it can tell the principal. Give the first notice to a watcher that runs on a separate system: it fires when the main system has not responded for longer than a set time and tells the principal through a channel that does not depend on the main system. Make this a standing route, not something improvised during an outage; the next outage is its first real test, and until then it is "unverified."
 
 After recovery, do not return to normal on the impression that things look fine. List every piece of work that could have been affected during the outage (runs that were due, deliveries in flight, watchers that should have fired), check each one against the real thing, and return to normal only when none has been missed. Record the cause only as far as it is established; where accounts differ, say so instead of choosing one.
 
 本手法のもとになった環境は常時起動のホストで動いている。見張り・定例点検・工程の連なりは、画面の前に人がいてもいなくても回り続ける。利用者の環境がそうとは限らない。スキルは入れただけでは何も始めない。スキルは、動いているエージェントが読む文章である。繰り返しの要素（見張り・定例点検・定期の拾い・単発の起こし直し・工程の連なり）は、何かがそれを起動する場所でしか回らない。繰り返しの要素（項目 11〜16・28〜29：[`self-contained-delegation.md`](self-contained-delegation.md)・[`stalls-and-chains.md`](stalls-and-chains.md)・[`stop-shelf-and-queue.md`](stop-shelf-and-queue.md)・[`priority-and-gate-contract.md`](priority-and-gate-contract.md)・[`usage-pacing-and-limits.md`](usage-pacing-and-limits.md)）を導入する前に、繰り返しの要素ごとに下のどの実行の場所で回すかを決め、登録（工程の連なりや見張りは 12 と [`reference/chain-registration.md`](../chain-registration.md) のチェーン登録、委嘱の仕事は 11 の記録）に書く。
+
+スキル本文自体はテキストだが、実行時に動く自動実行フックや外部接続は承認の一部である。承認は中身のハッシュへ結び、中身が変われば失効する（[`evolving-and-retiring-rules.md`](evolving-and-retiring-rules.md)、手法を育てる循環）。
 
 | 実行の場所 | 何が回り続けるか | 何を変えるか |
 |---|---|---|
@@ -60,6 +65,7 @@ After recovery, do not return to normal on the impression that things look fine.
 - 1本の工程の連なりが、実行の場所をまたぐことがある（例：手元で計画し、クラウドで実行する）。またぎは工程の受け渡しであり、担い手・開始の期限・拾いを要する（11：[`self-contained-delegation.md`](self-contained-delegation.md)、12：[`stalls-and-chains.md`](stalls-and-chains.md)）。
 - 基盤によっては、委嘱した先（サブエージェントや別のセッションで起こした職員）が、本スキルも責任者の常駐指示も持たずに始まる。引き継がれることを当てにしない。職員に要る決めは、指示の本文に入れる（24、[`self-contained-delegation.md`](self-contained-delegation.md)）。
 - 実行の場所の都合で、決めが前提とする頻度で回せない要素は、その要素の登録に不足として記録し、定例点検でもそう述べる。回せない場所で、見張りが動いていると報告しない。
+- 基盤を足す条件は、共通の入口と基盤を跨ぐ記録である。本手法のゲートと台帳が統治できるのは、それらが実際に走っている基盤だけである。2つ目の実行基盤（別のエージェント実行系、別の提供元のホスト型の実行、別のホスト）を足す時は、同じ入口がそれを統治する状態になって初めて、足したと言える。同じゲート契約と入口がその仕事を判定し（プロファイルCに当たる場合はその基盤の資源上限を当てつつ）、同じ決定台帳と停止の棚がそれを記録し、その見張りが同じ監督の場へ報告する、である。独自のゲートと独自の記録を持つ基盤は、それ単体でどれだけ回っていても、まだ統治されていない。その不足は、その基盤で動く各要素の登録に不足として記録し、定例点検でもそう述べる（決めが前提とする頻度で回せない要素の扱いと同じ）。この条件は、2つ目の基盤が来る前に書いておく。基盤ごとの規則は、2つ目が動き出した日からずれる。そのずれは、どちらの基盤の内側からも見えない。
 
 **主系統そのものが止まった時**：主系統が無人で稼働する構成（例：B）では、窓口と見張りを動かしている系統が止まると、その中の何も責任者へ知らせられない。最初の一報は、別の系統で動く見張りに担わせる。主系統の無応答が決めた時間を超えたら発報し、主系統に依存しない経路で責任者へ伝える形である。これは停止の最中にその場で作るのではなく、恒常の経路として置いておく。次の停止が最初の実地の試験であり、それまでは「未検証」と書く。
 
@@ -111,7 +117,11 @@ You can always pick a single how-to unit on demand. If you later choose to adopt
 
 - **Evidence status:** *No standalone `From practice` incident is recorded specifically for this adaptation unit (it is a design-level guide translating the method's rules across execution environments and team sizes).* Its individual failure mechanisms are backed by the `From practice` evidence in the corresponding operational units (for example, missed cadence on manual turns in item 13, and one member's measured organizational-time share in item 26).
 
+- *Adding a platform — Evidence status (background only; adopted on design grounds):* No standalone From practice incident is cited for this bullet. As background, a vendor-published tally of public documents from 1,576 organizations (Bigeye report / aijourn summary, December 2026) reported none at Stage 3 (consistent automated governance across platforms) and 33 of 477 organizations using two or more agent platforms described as controlling them through a common entry. Because the tally measures public disclosures rather than internal controls, its figures are not used as a basis for the rule; the condition is adopted on design grounds (per-platform rules diverge into a supervision gap as soon as a second platform starts).
+
 - **裏付けの扱い**：*本単位には引用できる単独の実例記録は無い（実行環境と組織規模に合わせて手法を読み替える設計指針である）。* 個々の失敗メカニズムは該当する運用単位の実例・実測（例：項目13の手番任せの欠落、項目26における1職員への投入経過時間中の運用手間実測）に裏付けられている。
+
+- **基盤の追加・根拠の状態（背景のみ。設計上の理由で採用）**：*本箇条に引用できる単独の実例は無い。背景として、1,576組織の公開資料を集計した外部報告（Bigeye 報告／aijourn 要約、2026年12月）は、基盤横断の一貫した自動ガバナンス（Stage 3）への到達を0組織、複数エージェント基盤を使う477組織のうち共通入口での制御記載を33組織としている。公開資料の記載の集計であり内部統制の実測ではないため、数値は決めの根拠とせず、設計上の理由（2つ目の基盤が動き出した時点で基盤ごとの規則は監督の穴になる）で採った。*
 
 ---
 
