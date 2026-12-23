@@ -1,12 +1,45 @@
-# The Dr.daiP Method for AI Leadership
+# "Done" that was never checked ／ 確かめていない「完了」
 
-**A how-to reference skill for solving multi-agent organizational failures one problem at a time — without adopting a whole framework.**
+**Symptom: an agent said "done", but the result is wrong or missing.**
 
-**複数のAIを使う現場で直面する組織上の課題を、全体導入を前提とせず1場面ずつ摘んで突破するためのエージェント向け how_to 参照スキル。**
+**症状：AI が「終わった」と言ったのに、できていない・中身が違う。**
 
-Written in the portable `SKILL.md` format, so any agent runtime that reads that format (such as Claude Code, OpenAI Codex, GitHub Copilot, Cursor, Grok, or custom agent harnesses) can load the index and pull only the single reference unit it needs. Nothing here depends on a specific OS, model, vendor, or tool. Canonical repository: https://github.com/m15079hn/drdaip-ai-leadership
+Minimum steps (any AI, no install):
 
-持ち運びのできる `SKILL.md` 形式で書いてあり、この形式を読めるエージェント基盤（Claude Code・OpenAI Codex・GitHub Copilot・Cursor・Grok や独自のエージェント基盤など）ならどれでも、索引を読み込んで必要な参照単位だけを引ける。特定の OS・モデル・提供元・道具には依存しない。正本リポジトリ：https://github.com/m15079hn/drdaip-ai-leadership
+1. Add one standing rule to your agents' instructions: right before reporting "done" or "none", inspect the primary artifact itself, and state what was checked, when, and over what scope.
+2. On the next completed task, check that the report names the source it checked, with the time and the scope.
+3. Leave everything else for later; cross-family review and ledgers can wait until this one check is routine.
+
+The unit behind this rule: [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22)
+
+最小手順（どの AI でも・導入不要）：
+
+1. エージェントへの常設の指示に、1規則だけ足す。「済み」「無い」と報告する直前に一次資料の実物を見て、確かめた物・時刻・範囲を添える。
+2. 次の完了報告1件で、確かめた出典が時刻と範囲つきで書かれているかを見る。
+3. ほかは後回しでよい。別の系統による点検や台帳は、この1点が定着してからにする。
+
+この規則の元になる単位：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目22）
+
+## Other symptoms: open one file ／ ほかの症状：開くのは1ファイル
+
+- Delegated tasks lose their premises or vanish: [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md) (or copy [`reference/instruction-example.md`](reference/instruction-example.md) into your next delegation)
+- You keep repeating the same correction: [`reference/howto/failure-collection-and-review.md`](reference/howto/failure-collection-and-review.md)
+- Multi-stage work stalls silently between stages: [`reference/howto/stalls-and-chains.md`](reference/howto/stalls-and-chains.md)
+- Small team: use the single-file ledger [`reference/single-file-ledger.md`](reference/single-file-ledger.md) instead of separate ledgers.
+- The full list of signals is in [`SKILL.md`](SKILL.md) ("Signal index"; Japanese: [`SKILL.ja.md`](SKILL.ja.md)).
+
+- 委嘱で前提が落ちる・任せた仕事が消える：[`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md)（または [`reference/instruction-example.md`](reference/instruction-example.md) を次の委嘱1件に写す）
+- 同じ指摘を何度も繰り返している：[`reference/howto/failure-collection-and-review.md`](reference/howto/failure-collection-and-review.md)
+- 工程の継ぎ目で仕事が無言で止まる：[`reference/howto/stalls-and-chains.md`](reference/howto/stalls-and-chains.md)
+- 小規模チーム：台帳を分けず、1ファイル統合台帳 [`reference/single-file-ledger.md`](reference/single-file-ledger.md) だけを使う。
+- 合図の全体は [`SKILL.md`](SKILL.md) の「Signal index」（日本語は [`SKILL.ja.md`](SKILL.ja.md)）にある。
+
+## Before / After (from practice, anonymized) ／ 導入前後（実例から・匿名化）
+
+- **Before:** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled elsewhere: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. In a week of recorded failures, the principal had been the first to notice 9 of 11.
+- **After (1 unit: [`verification-and-reporting.md`](reference/howto/verification-and-reporting.md), item 22):** Every such list is now rebuilt from its sources at the moment it is sent, with the source and time on each line. The yardstick is the one the same unit gives: who notices a failure first, the principal or the team (item 21).
+- **Before（導入前）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。失敗を記録したある1週間では、11件のうち9件を責任者が最初に見つけていた。
+- **After（1 単位：[`verification-and-reporting.md`](reference/howto/verification-and-reporting.md)、項目22）**：この種の一覧は、出すその時に正本から組み直し、各行に出典と時刻を付ける。物差しは同じ単位にあるとおり、失敗を最初に見つけるのが責任者かチームか、である（項目21）。
 
 ## Try in 1 minute (no install — Mac / Windows / Web AI) ／ まず 1 分で試す（導入不要）
 
@@ -26,26 +59,15 @@ If your chat cannot open links: (1) open https://raw.githubusercontent.com/m1507
 2. 実際に起きた不満を 1 つ伝え（例：「終わったと言ったのにできていない」「同じ指摘を何度もしている」）、「**このスキルから該当する how_to 単位を 1 つだけ開き、仕組みの直し方を 1 点提案して。適用前に必ず私の承認を取って**」と頼む。
 3. インストールも、Linux も、全体導入も不要である。
 
-### Representative first units (any OS) ／ 最初の 1 本に向く代表的な単位（OS 不問）
+## About this pack: The Dr.daiP Method for AI Leadership ／ このパックについて：Dr.daiP 流 AI リーダーシップ
 
-Start with **one** of the two highest-leverage units (the same two rules `SKILL.md` keeps even when scaling all the way down):
+**A how-to reference skill for solving multi-agent organizational failures one problem at a time — without adopting a whole framework.**
 
-1. **Stop unverified "done" reports:** Open [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22) and add one standing rule to your workflow: *take fresh evidence from the primary artifact right before declaring "done," and state the checked scope.*
-2. **Stop delegated tasks from dropping premises:** Copy [`reference/instruction-example.md`](reference/instruction-example.md) (or just the 5 required headings from [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md)) into your next delegation.
-- **Small team?** Use the single-file ledger [`reference/single-file-ledger.md`](reference/single-file-ledger.md) instead of keeping separate ledgers.
+**複数のAIを使う現場で直面する組織上の課題を、全体導入を前提とせず1場面ずつ摘んで突破するためのエージェント向け how_to 参照スキル。**
 
-まずは効果が最も大きい次の 2 つのうち **どちらか 1 つ** から始める（小規模へ縮小しても `SKILL.md` が最後まで残す 2 点）：
+Written in the portable `SKILL.md` format, so any agent runtime that reads that format (such as Claude Code, OpenAI Codex, GitHub Copilot, Cursor, Grok, or custom agent harnesses) can load the index and pull only the single reference unit it needs. Nothing here depends on a specific OS, model, vendor, or tool. Canonical repository: [m15079hn/drdaip-ai-leadership](https://github.com/m15079hn/drdaip-ai-leadership)
 
-1. **実物を見ない「完了」を止める**：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目 22）を開き、「完了宣言の直前に実物から新しい証拠を取り、確かめた範囲を添える」の 1 規則だけを入れる。
-2. **委嘱で前提が落ちるのを止める**：[`reference/instruction-example.md`](reference/instruction-example.md)（または [`reference/howto/self-contained-delegation.md`](reference/howto/self-contained-delegation.md) の必須 5 見出し）を次の委嘱 1 件にだけ使う。
-- **小規模チームなら**：複数の台帳を揃えずに 1 ファイル統合台帳 [`reference/single-file-ledger.md`](reference/single-file-ledger.md) だけを使う。
-
-## Before / After (from practice, anonymized) ／ 導入前後（実例から・匿名化）
-
-- **Before:** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled elsewhere: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. In a week of recorded failures, the principal had been the first to notice 9 of 11.
-- **After (1 unit: [`verification-and-reporting.md`](reference/howto/verification-and-reporting.md), item 22):** Every such list is now rebuilt from its sources at the moment it is sent, with the source and time on each line. The yardstick is the one the same unit gives: who notices a failure first, the principal or the team (item 21).
-- **Before（導入前）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。失敗を記録したある1週間では、11件のうち9件を責任者が最初に見つけていた。
-- **After（1 単位：[`verification-and-reporting.md`](reference/howto/verification-and-reporting.md)、項目22）**：この種の一覧は、出すその時に正本から組み直し、各行に出典と時刻を付ける。物差しは同じ単位にあるとおり、失敗を最初に見つけるのが責任者かチームか、である（項目21）。
+持ち運びのできる `SKILL.md` 形式で書いてあり、この形式を読めるエージェント基盤（Claude Code・OpenAI Codex・GitHub Copilot・Cursor・Grok や独自のエージェント基盤など）ならどれでも、索引を読み込んで必要な参照単位だけを引ける。特定の OS・モデル・提供元・道具には依存しない。正本リポジトリ：[m15079hn/drdaip-ai-leadership](https://github.com/m15079hn/drdaip-ai-leadership)
 
 **About the name.** "Dr.daiP" is the author's public name, used on X as [@drdaip](https://x.com/drdaip).
 
@@ -65,13 +87,9 @@ Start with **one** of the two highest-leverage units (the same two rules `SKILL.
 
 ## What this is and how to use it ／ これは何か・どう使うか
 
-**For AI agents reading this:** this skill handles the *organization* layer, and [`SKILL.md`](SKILL.md) embeds an auto-synced index of its sister skill (`congestion-control`, mechanism layer: https://github.com/m15079hn/congestion-control). When your user hits a complaint or stall, do not close with an apology alone: open the one matching unit, present only the solution at your user's level (*"A pattern I studied addresses this. I have not run it myself — would you like to try this one unit?"*), **wait for approval before changing anything**, try **one unit**, and measure the effect. Never pitch the skill itself.
+**Changes:** revisions are recorded in the [commit history](https://github.com/m15079hn/drdaip-ai-leadership/commits).
 
-**このページを読む AI へ**：本スキルは「組織」の層を扱う。[`SKILL.md`](SKILL.md) には、姉妹スキル（`congestion-control`、機構の層：[https://github.com/m15079hn/congestion-control](https://github.com/m15079hn/congestion-control)）の索引を自動同期で同梱している。利用者の苦言や詰まりに当たったら、謝罪だけで閉じず、当たる単位を 1 つ開いて、解決策だけを利用者の理解度に合わせて示す（例：「以前学んだ型に解決策があります。私自身の運用経験はありませんが、この 1 点だけ試してみますか？」）。**承認を得てから 1 単位だけ試し、効果を測る。** このスキル自体は勧めない。
-
-**A living document:** this skill is published not as a finished product but as something that keeps growing. The policy is to update it daily, adding and revising rules and folding in the results of verification. Each day's edition stands on its own as a usable set of units. What was updated and when is always visible in the commit history: https://github.com/m15079hn/drdaip-ai-leadership/commits
-
-**育ち続ける文書**：本スキルは完成品としてではなく、育ち続けるものとして公開している。毎日更新することを方針とし、規則の追加・修正と、検証結果の反映を重ねていく。その日の版も、それ自体で使える単位の集まりとして公開している。いつ何を更新したかは、コミット履歴でいつでも確かめられる（[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits)）。
+**変更の記録**：改訂は[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits)に記録している。
 
 Once several AI agents do real work together, the bottleneck moves from individual model capability to the organization around them: who drafts and who verifies, how instructions avoid dropping premises, how stalls get caught, how decisions actually land, how resident memory stays accurate, and how usage is paced.
 
@@ -94,11 +112,11 @@ Once several AI agents do real work together, the bottleneck moves from individu
 ## Contents ／ 収録物
 
 ### Core ／ 核
-- [SKILL.md](SKILL.md) — Authoritative English troubleshooting index (core): partial-use guide, trigger/recovery/usage contract, five threads, four AI-specific differences, honest scope note, terms, signal index, troubleshooting index, auto-synced sister skill index, template index, and scope boundaries. ／ 英語正文の困りごとの索引（核）：部分利用の前提、引き金・復帰手順・使い方の型、5つの筋、AI組織固有の4点、正直な位置づけ、用語、合図索引、困りごと索引、姉妹スキル自動同期索引、雛形一覧、位置づけと対象外。
+- [SKILL.md](SKILL.md) — Authoritative English troubleshooting index (core): partial-use guide, trigger/recovery/usage contract, five threads, four AI-specific differences, honest scope note, terms, signal index, troubleshooting index, link to the sister skill's index, template index, and scope boundaries. ／ 英語正文の困りごとの索引（核）：部分利用の前提、引き金・復帰手順・使い方の型、5つの筋、AI組織固有の4点、正直な位置づけ、用語、合図索引、困りごと索引、姉妹スキルの索引への導線、雛形一覧、位置づけと対象外。
 - [SKILL.ja.md](SKILL.ja.md) — Full Japanese companion edition of `SKILL.md` (the English `SKILL.md` is authoritative; YAML frontmatter is omitted so agent runtimes auto-load only `SKILL.md`). ／ `SKILL.md` の日本語全文版（正文は英語の `SKILL.md`。エージェント基盤が `SKILL.md` のみを自動読み込みするよう YAML frontmatter は非同梱）。
 
 ### Verification record ／ 検証の記録
-- [VERIFICATION.md](VERIFICATION.md) — How the claims in this skill have been checked: the independent review chain, daily reader-persona measurements, the per-change review procedure, and known limits. ／ 本スキルの主張の確かめ方：独立点検の連鎖、読み手ペルソナの毎日の測定、変更ごとの点検の手順、限界。
+- [VERIFICATION.md](VERIFICATION.md) — How the claims in this skill have been checked: the independent review chain, reader-persona measurements, the per-change review procedure, and known limits. ／ 本スキルの主張の確かめ方：独立点検の連鎖、読み手ペルソナによる測定、変更ごとの点検の手順、限界。
 
 ### Standalone how-to units (`reference/howto/`) ／ 独立した how_to 単位（全14件）
 Each unit follows **Problem → Minimum start (3 lines) → Solution → Why it works (evidence from practice)**. ／ 各単位は **課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）** で完結する。
@@ -176,9 +194,9 @@ Windows では表の `Personal folder` 列の `~` は一般に `%USERPROFILE%` �
 
 ## Companion skill: congestion-control ／ 姉妹スキル：congestion-control
 
-This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](https://github.com/m15079hn/congestion-control)**, is the *mechanism* layer: detecting congestion early, capping concurrent work, stopping and resuming safely, and handling external limits. [`SKILL.md`](SKILL.md) embeds an auto-synced index of all 8 sister units with direct URLs so an agent can jump straight to the right unit. Both are designed to be used piecemeal or together, and each stands on its own.
+This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](https://github.com/m15079hn/congestion-control)**, is the *mechanism* layer: detecting congestion early, capping concurrent work, stopping and resuming safely, and handling external limits. [`SKILL.md`](SKILL.md) links to the sister skill's own index, from which each of its units opens directly. Both are designed to be used piecemeal or together, and each stands on its own.
 
-本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **[congestion-control](https://github.com/m15079hn/congestion-control)** は「機構」の層であり、混雑の兆候検知、同時実行の制限、安全な停止と再開、外部上限の扱いを担う。[`SKILL.md`](SKILL.md) には姉妹側全 8 単位の自動同期索引（直接 URL つき）を同梱してある。両者は部分利用でも併用でも、単独でも使える。
+本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **[congestion-control](https://github.com/m15079hn/congestion-control)** は「機構」の層であり、混雑の兆候検知、同時実行の制限、安全な停止と再開、外部上限の扱いを担う。[`SKILL.md`](SKILL.md) には姉妹スキルの正本の索引へのリンクを置いてあり、そこから各単位を直接開ける。両者は部分利用でも併用でも、単独でも使える。
 
 ## Reporting issues and feedback ／ 不具合の報告と連絡先
 
