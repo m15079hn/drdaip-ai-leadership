@@ -71,7 +71,7 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 **About the name.** "Dr.daiP" is the author's public name, used on X as [@drdaip](https://x.com/drdaip).
 
-**名前の由来**：「Dr.daiP」は作者の対外の名であり、X の [@drdaip](https://x.com/drdaip) として発信している。
+**名前について**：「Dr.daiP」は作者の対外の名であり、X の [@drdaip](https://x.com/drdaip) として発信している。
 
 ## Why it is built this way ／ なぜこの形か
 
@@ -91,21 +91,29 @@ Written in the portable `SKILL.md` format, so any agent runtime that reads that 
 
 **変更の記録**：改訂は[コミット履歴](https://github.com/m15079hn/drdaip-ai-leadership/commits)に記録している。
 
+**Latest version:** the main branch is always the latest. Tagged releases are snapshots and may be older; what changed since a release is visible in the commit history.
+
+**最新版**：常に main ブランチが最新である。タグ付きのリリースはその時点の写しで、main より古いことがある。以後の変更はコミット履歴で確かめられる。
+
+**Language note:** here the English `SKILL.md` is authoritative and `SKILL.ja.md` is the full Japanese edition, split out so that the auto-loaded `SKILL.md` does not carry a full side-by-side translation. The sister skill `congestion-control` runs the other way: a single, mainly Japanese `SKILL.md` with an English summary at the top of each unit.
+
+**言語についての注記**：本スキルは英語の `SKILL.md` を正文とし、日本語の全文を `SKILL.ja.md` に分けている。自動で読み込まれる `SKILL.md` に全文の対訳を抱えさせないためである。姉妹スキル `congestion-control` は向きが逆で、日本語が主体の `SKILL.md` 1つにまとめ、各単位の冒頭に英語の要約を置いている。
+
 Once several AI agents do real work together, the bottleneck moves from individual model capability to the organization around them: who drafts and who verifies, how instructions avoid dropping premises, how stalls get caught, how decisions actually land, how resident memory stays accurate, and how usage is paced.
 
 **You do not need to adopt this whole method.** This pack is structured as a **how-to reference**:
 
 1. **[SKILL.md](SKILL.md)** is the **troubleshooting index** (the English core; full Japanese edition in [SKILL.ja.md](SKILL.ja.md)).
-2. Each file in **`reference/howto/`** is a **standalone problem-solving unit** written in four parts: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**.
-3. Each file in **`reference/`** keeps its original filename as a **ready-to-use template or ledger** that you can copy selectively without changing your existing workflow.
+2. Each file in **`reference/howto/`** is a **problem-solving unit you can start from on its own**, written in four parts: **Problem you are facing → Minimum start (do only this today, 3 lines) → Solution → Why it works (evidence from practice)**.
+3. Each file directly under **`reference/`** is a **ready-to-use template or ledger**, named for what it holds (for example, `decision-ledger.md`), that you can copy selectively without changing your existing workflow.
 
 *Honest scope note:* This skill teaches that prose-only rules are broken unless wired into a check or gate, yet ships no scripts so it stays OS- and runtime-agnostic. It provides designs and decision patterns; adopters build mechanical checks starting from each unit's 3-line minimum start (see the honest-positioning section in [`SKILL.md`](SKILL.md)). For a working Linux + Python reference implementation of mechanical enforcement, see the sister skill [`congestion-control`](https://github.com/m15079hn/congestion-control).
 
 複数のAIが実務で連携するようになると、ボトルネックは個々のモデルの能力ではなく、AIを取り巻く組織の側（誰が起案し誰が検証するか、前提を落とさない指示、停滞の検知、決定の着地、常駐知識の鮮度、使用ペースの管理）に移る。**本手法の全体を導入する必要はない。** 本パックは **how_to 参照型** として構成してある。
 
 1. **[SKILL.md](SKILL.md)** は **困りごとの索引（核・英語正文）** である（日本語全文は [SKILL.ja.md](SKILL.ja.md) へ分離）。
-2. **`reference/howto/`** の各ファイルは、**「直面する課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）」** で完結する **独立した解決単位** である。
-3. **`reference/`** 直下の各ファイルは既存のファイル名を維持した **雛形と台帳** であり、既存の構成を壊さず必要なものだけ写して使える。
+2. **`reference/howto/`** の各ファイルは、**「直面する課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）」** の4部で書いた **1つから使い始められる解決単位** である。
+3. **`reference/`** 直下の各ファイルは、中身をそのまま名前にした **雛形と台帳**（例：`decision-ledger.md`）であり、既存の構成を壊さず必要なものだけ写して使える。
 
 *コード非同梱についての正直な注記*：本スキルは「文章だけの規則は守られない」と説きつつも、OS・基盤非依存を保つため実行コードは同梱していない。当方は設計と判断の型を提供し、機械の点検は導入側が各単位の3行の最小形から作る形である（詳細は [`SKILL.md`](SKILL.md) の「Honest note」節／日本語は [`SKILL.ja.md`](SKILL.ja.md) の「正直な位置づけ」節）。動く参照実装の実例は姉妹スキル [`congestion-control`](https://github.com/m15079hn/congestion-control) に同梱している。
 
@@ -118,8 +126,8 @@ Once several AI agents do real work together, the bottleneck moves from individu
 ### Verification record ／ 検証の記録
 - [VERIFICATION.md](VERIFICATION.md) — How the claims in this skill have been checked: the independent review chain, reader-persona measurements, the per-change review procedure, and known limits. ／ 本スキルの主張の確かめ方：独立点検の連鎖、読み手ペルソナによる測定、変更ごとの点検の手順、限界。
 
-### Standalone how-to units (`reference/howto/`) ／ 独立した how_to 単位（全14件）
-Each unit follows **Problem → Minimum start (3 lines) → Solution → Why it works (evidence from practice)**. ／ 各単位は **課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）** で完結する。
+### How-to units (`reference/howto/`) ／ how_to 単位（全14件）
+Each unit can be opened on its own and follows **Problem → Minimum start (3 lines) → Solution → Why it works (evidence from practice)**, linking to other units where rules depend on them. ／ 各単位は1つから開いて使い始められ、**課題 → 最小形（今日これだけやる・3行） → 解決 → なぜ効くか（実地の裏付け）** の4部で書いてある（決めが他の単位に依る所ではリンクで結ぶ）。
 
 - [role-and-boundary.md](reference/howto/role-and-boundary.md) — Role separation, supervision channels, and human-decision boundaries (items 1, 3, 4). ／ 役割の分離・監督の場・責任者へ回す判断の区分（1・3・4）。
 - [verification-and-reporting.md](reference/howto/verification-and-reporting.md) — Independent verification by model family, primary-material checks, and scoped reporting (items 2, 21, 22). ／ モデル系統別の独立検証・一次資料照合・範囲つき完了/否定報告（2・21・22）。
@@ -194,9 +202,9 @@ Windows では表の `Personal folder` 列の `~` は一般に `%USERPROFILE%` �
 
 ## Companion skill: congestion-control ／ 姉妹スキル：congestion-control
 
-This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](https://github.com/m15079hn/congestion-control)**, is the *mechanism* layer: detecting congestion early, capping concurrent work, stopping and resuming safely, and handling external limits. [`SKILL.md`](SKILL.md) links to the sister skill's own index, from which each of its units opens directly. Both are designed to be used piecemeal or together, and each stands on its own.
+This skill is the *organization* layer: who does what, how decisions are made, and how results are confirmed. Its sister skill, **[congestion-control](https://github.com/m15079hn/congestion-control)**, is the *mechanism* layer: detecting congestion early, capping concurrent work, stopping and resuming safely, and handling external limits. [`SKILL.md`](SKILL.md) links to the sister skill's own index, from which each of its units opens directly. Both are designed to be used piecemeal or together; either can be used without the other, and they link to each other where a rule spans both layers.
 
-本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **[congestion-control](https://github.com/m15079hn/congestion-control)** は「機構」の層であり、混雑の兆候検知、同時実行の制限、安全な停止と再開、外部上限の扱いを担う。[`SKILL.md`](SKILL.md) には姉妹スキルの正本の索引へのリンクを置いてあり、そこから各単位を直接開ける。両者は部分利用でも併用でも、単独でも使える。
+本スキルは「組織」の層であり、誰が何を担い、どう決め、どう確かめるかを扱う。姉妹スキル **[congestion-control](https://github.com/m15079hn/congestion-control)** は「機構」の層であり、混雑の兆候検知、同時実行の制限、安全な停止と再開、外部上限の扱いを担う。[`SKILL.md`](SKILL.md) には姉妹スキルの正本の索引へのリンクを置いてあり、そこから各単位を直接開ける。両者は部分利用でも併用でも使え、どちらか一方だけでも使える。決めが両方の層にまたがる所では、互いにリンクしている。
 
 ## Reporting issues and feedback ／ 不具合の報告と連絡先
 
@@ -219,9 +227,9 @@ Nakamura (Dr.NKMR) is a Japanese occupational physician who runs a small occupat
 
 ## How the work is divided, and what is not published ／ 仕事の分担と、公開していないもの
 
-The AI agents draft, collect, check, and cross-verify. The professional judgments — occupational-health decisions, the final wording of anything issued in the author's name, and every decision that affects a client — are the author's own, and nothing reaches a client without his review. These repositories contain generalized operating patterns only: no client information and no employee health information are published. Apart from the author's own public byline above (name, X account, and practice link), they contain no personal data. Every example is generalized and anonymized, and every file passes a mechanical identifier scan before it goes up.
+The AI agents draft, collect, check, and cross-verify. The professional judgments — occupational-health decisions, the final wording of anything issued in the author's name, and every decision that affects a client — are the author's own, and nothing reaches a client without his review. These repositories contain generalized operating patterns only: no client information and no employee health information are published. Apart from the author's own public byline above (name, X account, and practice link) and the contact email address under "Reporting issues and feedback", they contain no personal data. Every example is generalized and anonymized, and every file passes a mechanical identifier scan before it goes up.
 
-AIエージェントが担うのは、起案・収集・照合・相互の点検までである。産業医としての専門的な判断、著者の名で出す文書の最終文面、顧問先に影響する決定は全て著者自身が行い、著者の確認を通っていないものが顧問先へ出ることはない。また、このリポジトリにあるのは一般化した運用の型だけであり、顧問先の情報と従業員の健康情報は公開していない。上に書いた著者自身の公開用の表記（氏名、X、事務所へのリンク）を除き、個人を特定する情報は載せていない。事例は全て一般化・匿名化したものであり、ファイルは公開前に識別子の機械走査を通している。
+AIエージェントが担うのは、起案・収集・照合・相互の点検までである。産業医としての専門的な判断、著者の名で出す文書の最終文面、顧問先に影響する決定は全て著者自身が行い、著者の確認を通っていないものが顧問先へ出ることはない。また、このリポジトリにあるのは一般化した運用の型だけであり、顧問先の情報と従業員の健康情報は公開していない。上に書いた著者自身の公開用の表記（氏名、X、事務所へのリンク）と、「不具合の報告と連絡先」に載せた連絡用のメールアドレスを除き、個人を特定する情報は載せていない。事例は全て一般化・匿名化したものであり、ファイルは公開前に識別子の機械走査を通している。
 
 ## License ／ ライセンス
 
