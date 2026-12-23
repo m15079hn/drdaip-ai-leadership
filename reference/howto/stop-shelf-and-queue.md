@@ -3,6 +3,9 @@
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 14, 16)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *gate* = mechanism or human dispatch check; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 14・16）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、ゲート＝投入可否の判定機構または人手の確認。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
 
+> **Reading guide:** To try this unit today, reading down to the end of "Minimum start (do only this today)" is enough. "Solution" and "Why it works (Evidence from practice)" are for when you apply a specific item.
+> **読み方**：今日試すだけなら、読むのは「最小形（今日これだけやる）」の終わりまでで足りる。「解決（どうするか）」と「なぜ効くか（実地の裏付け）」は、個々の項目を実際に適用する時に開く。
+
 ---
 
 ## Problem you are facing ／ 直面する課題
