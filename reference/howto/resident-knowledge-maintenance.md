@@ -1,4 +1,4 @@
-# Maintaining and Compressing Resident Knowledge Safely ／ 常駐知識の安全な圧縮・引く設計・書き換え承認
+# Always-loaded instructions are bloated, or agents forget what they were told ／ 常駐知識の安全な圧縮・引く設計・書き換え承認
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 17, 18, 19, 20)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *front desk* = human-facing verifier, *line* = workstream/drafting team; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 17・18・19・20）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、窓口＝責任者応対・検証役、系統＝業務・起案の系統。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
