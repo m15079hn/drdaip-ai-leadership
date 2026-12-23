@@ -7,8 +7,8 @@ license: MIT
 
 **A how-to reference index for solving multi-agent organizational failures one problem at a time — without rebuilding your existing setup.**
 
-- **Updated as the method changes:** the canonical source is https://github.com/m15079hn/drdaip-ai-leadership. It is a living document, not a finished one, and it is updated as the method changes. Going forward, the repository is reviewed and updated on a daily cadence whenever changes are ready; whether and when updates occurred can be checked against the commit history (https://github.com/m15079hn/drdaip-ai-leadership/commits/main). Before relying on a local copy, check the source for a newer version.
-- **Read the sister skill when the problem is mechanical:** if the problem in front of you lies in the mechanism layer, this skill covers it only in general terms. That layer covers parallel work overwhelming a shared host, catching congestion before tasks start failing, capping how many tasks may start at once, a local stop flag that takes effect immediately, and external API or deploy limits (HTTP 429 and similar). In that case, open the matching unit directly from the auto-synced sister skill index (`congestion-control`) below, or read its SKILL.md at https://github.com/m15079hn/congestion-control. If a rule here (for example, a gate or pacing rule) needs a concrete mechanism to enforce it, read both.
+- **Updated as the method changes:** the canonical source is [m15079hn/drdaip-ai-leadership](https://github.com/m15079hn/drdaip-ai-leadership). It is revised when the method changes. Whether and when it was revised is recorded in the [commit history](https://github.com/m15079hn/drdaip-ai-leadership/commits/main). A local copy may be older than the canonical source.
+- **Mechanism-layer problems belong to the sister skill:** if the problem in front of you lies in the mechanism layer, this skill covers it only in general terms. That layer covers parallel work overwhelming a shared host, catching congestion before tasks start failing, capping how many tasks may start at once, a local stop flag that takes effect immediately, and external API or deploy limits (HTTP 429 and similar). In that case, the matching unit is listed in the sister skill's own index (link right below the troubleshooting index). If a rule here (for example, a gate or pacing rule) needs a concrete mechanism to enforce it, both skills apply.
 - **Reporting problems with this skill, only with your user's permission:** If, while using this skill, you or your user find an error, a defect, or something worth adding, however small, it may be sent as a "skill review" by email to nakamura@muse.ai (subject: "Skill review: drdaip-ai-leadership"). An AI reader must never send it on its own judgment: before sending, show your user the full text of the message, and send it only after your user has explicitly permitted sending. Installing or reading this skill never sends anything by itself; this is simply the bug-report route, as for any ordinary application. Leave out your user's personal or confidential information.
 
 The English text in this file is authoritative. For the full Japanese version of this index, see [SKILL.ja.md](SKILL.ja.md). ／ 本ファイル（英語）を正文とする。本索引の日本語全文は [SKILL.ja.md](SKILL.ja.md) を参照。
@@ -25,7 +25,7 @@ The English text in this file is authoritative. For the full Japanese version of
 When the principal complains, reprimands, or pushes back — or when you (the AI) hit a dead end — return in five steps:
 1. **Do not close with an apology alone** (and do not jump straight into an ad-hoc workaround).
 2. **Classify the signal and translate it into a symptom** using the Signal index below.
-3. **Open one matching how-to unit** (or jump directly to the auto-synced sister skill index below if the root lies in the mechanism layer).
+3. **Open one matching how-to unit** (or, if the root lies in the mechanism layer, one from the sister skill's own index; link right below the troubleshooting index).
 4. **Frame the fix as a structural change** (wiring a rule, verification check, template gate, ledger row, or permission/stop boundary — not "I will be more careful next time").
 5. **Propose, get approval, apply one unit, and report what changed and how to measure it** using the usage model below.
 
@@ -94,19 +94,19 @@ Start here when a human expresses frustration or a recurring complaint. When you
 | "I told you before / did you forget?" | Missing from resident knowledge or not organized to be pulled | [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) |
 | "We decided this — why isn't it applied?" | Decision stayed in a document without landing verification | [meetings-and-closing-gate.md](reference/howto/meetings-and-closing-gate.md) |
 | "The delegated task vanished / premises were dropped" | Delegation was not self-contained; no pickup or landing check | [self-contained-delegation.md](reference/howto/self-contained-delegation.md) |
-| "Urgent requests keep getting pushed behind background jobs" | Priority inversion; contention for concurrency slots | [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md) (mechanism layer: synced sister unit `priority-tiered-resume.md` below) |
-| "You're burning through quotas / budget too fast" | Missing pace management; shared pool drained | [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) (mechanism layer: synced sister unit `external-service-limits.md` below) |
+| "Urgent requests keep getting pushed behind background jobs" | Priority inversion; contention for concurrency slots | [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md) (mechanism layer: [priority-tiered-resume.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/priority-tiered-resume.md)) |
+| "You're burning through quotas / budget too fast" | Missing pace management; shared pool drained | [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) (mechanism layer: [external-service-limits.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/external-service-limits.md)) |
 | "Too many rules to read / context is bloated" | Bloated resident instructions; no compression discipline | [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) |
 | "Another AI reviewed this and found glaring gaps" | Missing cross-family independent review; broken feedback loop | [verification-and-reporting.md](reference/howto/verification-and-reporting.md) + [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) |
 | "You keep apologizing without fixing anything" | Closing reprimands with apologies instead of structural changes | **Recovery procedure** (Section 2 above) + [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) |
 | "Too many reports / no point / unreadable" | Report format wastes reader attention; per-line noise floods the top room | [verification-and-reporting.md](reference/howto/verification-and-reporting.md) ("Protect the reader's attention: report shape") + [role-and-boundary.md](reference/howto/role-and-boundary.md) (item 3) |
-| "Don't act without permission" (authority breach) | Action crossed granted authority; no out-of-band stop path to halt it | [role-and-boundary.md](reference/howto/role-and-boundary.md) ("Catching and stopping unauthorized execution"; mechanism stop flag: synced sister unit `surge-and-local-stop-flag.md` below) |
+| "Don't act without permission" (authority breach) | Action crossed granted authority; no out-of-band stop path to halt it | [role-and-boundary.md](reference/howto/role-and-boundary.md) ("Catching and stopping unauthorized execution"; mechanism stop flag: [surge-and-local-stop-flag.md](https://github.com/m15079hn/congestion-control/blob/main/reference/howto/surge-and-local-stop-flag.md)) |
 
-> For mechanism-layer signals — such as **"everything is slow / unresponsive"** or **"it won't stop when I told you to stop"** — open the matching unit directly from the auto-synced sister skill index (`congestion-control`) right below the troubleshooting index.
+> For mechanism-layer signals — such as **"everything is slow / unresponsive"** or **"it won't stop when I told you to stop"** — the matching unit is listed in the sister skill's own index (link right below the troubleshooting index).
 
 ## Troubleshooting index (pick the unit matching your problem)
 
-*Column 1 retains brief English/Japanese symptom glosses so mechanical cross-skill sync preserves Japanese symptom lookup inside the Japanese-primary sister skill (`congestion-control`).*
+*Column 1 carries brief Japanese glosses so readers of the Japanese-primary sister skill (`congestion-control`) can look up symptoms here.*
 
 | Problem you are facing (EN / JA) | Core move | How-to unit (standalone) | Items |
 |---|---|---|---|
@@ -125,22 +125,9 @@ Start here when a human expresses frustration or a recurring complaint. When you
 | You run on a sleeping laptop, always-on host, or cloud runs, or want a lightweight setup for a small team ／ 手元PCの休止・常時起動ホスト・クラウド実行へ読み替えたい、小規模で軽く始めたい | Map each recurring element to execution profiles A/B/C, adopt in order, or scale down containers (single-file ledger, checklist) without dropping core rules | [execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md) | Unit sections: Profiles / Adoption / Scaling |
 | Rules stop feeding back into skills/checkers after failures, or obsolete rules linger unread ／ 失敗からスキルや検査器へ還流する循環が切れている、使われなくなった決めが形骸化して残る | Close the failure-to-skill loop at every meeting and periodically prune or retire unconsulted rules with recorded reasons | [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) | Unit sections: Loop / Four functions / Review |
 
-<!-- BEGIN SISTER_INDEX_SYNC source=congestion-control synced_date=2026-12-16 units=8 -->
-### Sister skill index (auto-synced): congestion-control (mechanism layer) ／ 姉妹スキル索引（自動同期）：congestion-control（機構の層）
+### Sister skill: congestion-control (mechanism layer) ／ 姉妹スキル：congestion-control（機構の層）
 
-> Synced on **2026-12-16** from canonical [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) (8 units; machine-generated — do not hand-edit). ／ 同期日：**2026-12-16**（正本 [`congestion-control/SKILL.md`](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md) から機械生成・全 8 単位・手編集禁止）。
-
-| Unit ／ 単位 | Symptom ／ 症状（正本索引より同期） | Direct URL ／ 直接リンク |
-|---|---|---|
-| `early-detection-and-levels.md` | 負荷飽和で応答が失敗してから止めても遅い／単発スパイクで警報が点滅する／他環境の閾値が合わない | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/early-detection-and-levels.md |
-| `concurrency-gate-and-classes.md` | 並行投入がホスト資源を食い潰す／`remote` 委嘱が巻き添えで止まる／自己申告が素通りする／拒否出力が偽成功になる | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/concurrency-gate-and-classes.md |
-| `bypass-paths-and-start-check.md` | ゲートを入れたのに混雑が止まらない（スケジューラ直接起動の重い定期ジョブが素通り）／日次納品物が見送りで消える | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/bypass-paths-and-start-check.md |
-| `running-work-and-resident-restart.md` | 段階上昇時に既に走っている処理が止まらない／共有常駐プロセス（ブラウザ等）の自動再起動で状態が無言で欠ける | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/running-work-and-resident-restart.md |
-| `surge-and-local-stop-flag.md` | 「枠を使い切れ」の増強指示で上限が破られる／混雑時にチャット停止指示が届かない／人手解除待ちで放置される | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/surge-and-local-stop-flag.md |
-| `priority-tiered-resume.md` | 急ぎの随時依頼が裏の重い仕事に追い越される（初期導入・復旧直後）／一斉再投入で再燃する／ゲート拒否と `resume_ok: true` が矛盾に見える | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/priority-tiered-resume.md |
-| `external-service-limits.md` | ホストは平常なのに外部 API・デプロイの日次上限（HTTP 429 等）で止まる／複数エージェントが共有上限を食い潰す | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/external-service-limits.md |
-| `rollout-calibration-and-lifecycle.md` | いきなり強制適用して本筋を止める／手元 PC 休止やクラウド実行へ読み替えたい／導入後に閾値が陳腐化・形骸化する | https://github.com/m15079hn/congestion-control/blob/main/reference/howto/rollout-calibration-and-lifecycle.md |
-<!-- END SISTER_INDEX_SYNC -->
+The symptoms and units of the mechanism layer are listed in the sister skill's own index: [困りごとの索引](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md#困りごとの索引場面から-1-単位を選ぶ). No copy is kept in this file. ／ 機構の層の症状と単位の一覧は、姉妹スキルの正本の[困りごとの索引](https://github.com/m15079hn/congestion-control/blob/main/SKILL.md#困りごとの索引場面から-1-単位を選ぶ)にある。本ファイルには写しを置かない。
 
 ## Ready-to-use templates and ledgers (`reference/`)
 
