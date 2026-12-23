@@ -1,4 +1,4 @@
-# Priority Tiers and Minimal Gate Contract ／ 優先順位の区分とゲートの最小契約
+# Background work overtakes urgent requests when capacity is short ／ 優先順位の区分とゲートの最小契約
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, item 15)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime; works with any queue, rate limiter, concurrency gate, or human dispatch judgment. (Terms: *principal* = human owner, *member* = AI staff; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 15）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わず、キュー・レート制御・ゲート・人の投入判断のいずれとも組み合わせて使える（用語：責任者＝仕事の持ち主である人間、職員＝役割を持つAI。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
