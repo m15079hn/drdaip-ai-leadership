@@ -1,4 +1,4 @@
-# Failure Collection, Missed-Items Sweep, and Pre-Closing Review ／ 失敗の全件収集・見逃しの拾い・閉会前の検討
+# The same failure keeps coming back, and the same correction keeps being repeated ／ 失敗の全件収集・見逃しの拾い・閉会前の検討
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 7, 9)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *meeting*, and *supervision channel* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 7・9）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・会議・監督の場等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
