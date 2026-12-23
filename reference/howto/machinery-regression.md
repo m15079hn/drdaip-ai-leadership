@@ -1,4 +1,4 @@
-# Protecting Operating Machinery with Regression Tests ／ 運用の仕組みの変更を回帰で守る
+# Changing a gate or watcher broke an older rule ／ 運用の仕組みの変更を回帰で守る
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, item 23)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *gate*, and *meeting* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 23）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・ゲート・会議等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
