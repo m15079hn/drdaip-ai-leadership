@@ -1,4 +1,4 @@
-# Pacing Usage by Billing Model and Resuming After Limits ／ 課金形態別ペース管理と上限からの再開段取り
+# Quotas run out early, or a paid allowance expires unused ／ 課金形態別ペース管理と上限からの再開段取り
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 28, 29)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Terms: *principal* = human owner, *member* = AI staff, *routine check* = short recurring review of pace/stalls/allocation; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 28・29）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（用語：責任者＝人間、職員＝AI、定例点検＝使用ペース・停滞・配分を短い周期で見る点検。全用語は [`SKILL.md`](../../SKILL.md) を参照）。
