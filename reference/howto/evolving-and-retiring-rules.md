@@ -1,4 +1,4 @@
-# Growing the Skill from Failures and Retiring Stale Rules ／ 手法を育てる循環と手法自体の見直し・退役
+# Rules pile up unread, or failures never turn into fixes ／ 手法を育てる循環と手法自体の見直し・退役
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, The Loop That Grows the Method & Reviewing the Method Itself)** — Apply this unit when rules stop feeding back into skills and checkers, when authoring new skills, or when pruning obsolete rules that linger unread. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *meeting*, and *resident knowledge* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、手法を育てる循環・手法自体の見直し）** — 失敗からスキル・検査器への還流が切れている時、新しいスキルを書く時、形骸化した決めを退役させたい時に単独で適用できる。OS・実行環境を問わない（責任者・職員・会議・常駐知識等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
