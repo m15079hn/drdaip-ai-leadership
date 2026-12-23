@@ -1,4 +1,4 @@
-# Adapting to Execution Profiles and Scaling Down ／ 実行の場所への読み替え・段階導入・小規模軽量形
+# Agents run on a laptop that sleeps, or the team is too small for a full setup ／ 実行の場所への読み替え・段階導入・小規模軽量形
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, Execution Profiles, Adoption Order, Scaling Down)** — Apply this unit when adapting recurring rules to your own machine, server, or cloud environment, or when adopting only a lightweight subset for a small team. (Core terms such as *principal*, *member*, *front desk*, and *gate* are defined in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、実行の場所による読み替え・導入の順序・小規模での軽量形）** — 手元PC・常時起動ホスト・クラウド実行へ読み替えたい時、あるいは小規模チームで軽い入れ物から始めたい時に単独で参照できる（責任者・職員・窓口・ゲート等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
