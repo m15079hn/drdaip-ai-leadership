@@ -1,4 +1,4 @@
-# Catching Silent Stalls in Multi-Stage Chains ／ 工程間の無言の停滞の検知と依頼者の意図基準
+# Multi-stage work stalls silently between stages ／ 工程間の無言の停滞の検知と依頼者の意図基準
 
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 12, 13)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime (see profile adaptation note below for machines that only run while awake). (Terms: *principal* = human owner, *member* = AI staff, *chain* = multi-stage sequence; full glossary in [`SKILL.md`](../../SKILL.md).)
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 12・13）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（機械の起きている間しか動かない環境での扱いは本文内に含む。責任者・職員・チェーン等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。
