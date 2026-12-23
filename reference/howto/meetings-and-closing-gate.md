@@ -3,6 +3,9 @@
 > **Standalone how-to unit (`drdaip-ai-leadership`, items 5, 6, 8, 10, 25)** — Apply this unit on its own without adopting the rest of the method. Applies regardless of OS or agent runtime. (Core terms such as *principal*, *member*, *meeting*, and *routine check* are defined in [`SKILL.md`](../../SKILL.md).) In this unit, every gathering that decides — regular or ad hoc — is a *meeting*, and the *decider* is whoever holds the decision on a ledger row (for a matter reserved to the principal, the principal).
 > **独立した how_to 単位（`drdaip-ai-leadership`、項目 5・6・8・10・25）** — 他の単位や全体の仕組みを導入せず、この単位だけで適用できる。OS・実行環境を問わない（責任者・職員・会議・定例点検等の基本用語は [`SKILL.md`](../../SKILL.md) を参照）。本単位では、決める場は定例・臨時を問わず「会議」（その回を「決める回」）と呼ぶ。台帳の行の決定を持つ者を「決める者」と呼び、「判断者へ出す」の判断者も同じ者を指す（責任者に留保された事項なら責任者）。
 
+> **Reading guide:** To try this unit today, reading down to the end of "Minimum start (do only this today)" is enough. "Solution" and "Why it works (Evidence from practice)" are for when you apply a specific item.
+> **読み方**：今日試すだけなら、読むのは「最小形（今日これだけやる）」の終わりまでで足りる。「解決（どうするか）」と「なぜ効くか（実地の裏付け）」は、個々の項目を実際に適用する時に開く。
+
 ---
 
 ## Problem you are facing ／ 直面する課題
