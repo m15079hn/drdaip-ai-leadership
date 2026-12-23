@@ -1,6 +1,6 @@
 # Verification record ／ 検証の記録
 
-This file records how the claims in this skill have been checked, what those checks can and cannot show, and where findings go. It plays the role that `BACKTEST.md`, `FIELD_REPORT.md`, and `REVIEW.md` play in the sister skill [congestion-control](https://github.com/m15079hn/congestion-control). This skill ships no code, so there is no replay backtest here; what can be checked is whether the text holds up when readers with no prior context read it.
+This file records how the claims in this skill have been checked, what those checks can and cannot show, and where findings go. It plays the role that `BACKTEST.md`, `FIELD_REPORT.md`, and `REVIEW.md` play in the sister skill [congestion-control](https://github.com/m15079hn/congestion-control). This skill ships no runnable code (apart from one short example to copy, in `reference/report-check.md`), so there is no replay backtest here; what can be checked is whether the text holds up when readers with no prior context read it.
 
 Dates are not written in this file. When changes to the published files (including updates to this record) were committed is shown by each repository's commit history; dates of individual review rounds and persona measurements are not listed here.
 
@@ -9,6 +9,8 @@ Figures in this file (file counts, sizes, and counts of findings) are as of the 
 ## 1. Independent review chain until "zero critical concerns"
 
 **What was done.** Before and after the first full publication of the two sister skills, reviewers with no memory of the project read only the published (or to-be-published) files and listed concerns. A critical concern was fixed, then only the affected files were re-reviewed, and this was repeated until the result was zero critical concerns. The counts below cover **both repositories together** (51 files at that point), not this skill alone.
+
+*Basis of this section:* the review rounds, counts, and the publisher's checks below are summarized from the author's working records, which are not published. No one outside the project has checked those records, so the figures cannot be verified independently from this repository.
 
 | Step | Scope | Result |
 |---|---|---|
@@ -39,6 +41,8 @@ Figures in this file (file counts, sizes, and counts of findings) are as of the 
 
 The model engine and the repository rotate from day to day. The reaction and its change from the previous measurement are recorded every time. A visibly colder first-contact reaction is treated as a defect of the entrance.
 
+*Basis of the results below:* the author's working records of each measurement, which are not published (see "Where the results are kept" below). No one outside the project has checked those records.
+
 **Results so far for this repository** (two measurements, summarized as observed at the time of each measurement; the reviewers' own words are paraphrased):
 - **First measurement.** First contact: "a field record from running several AIs continuously and getting burned, not armchair theory." After scrutiny: valuable as a failure-pattern dictionary and design specification, but overloaded and starting to contradict itself as a lightweight how-to. *Direction: slightly lower.* Held up: zero broken links, zero missing or duplicated item numbers, matching English/Japanese bullet counts (100%), separation of demonstrated and undemonstrated claims, consistency with the sister skill. Broke: external research cited without bibliographic details (against the skill's own sourcing rule), rules added without retiring or merging old ones, provisions without examples or templates, and a gap between "easy to pick from" and the weight of a single unit.
 - **Second measurement.** First contact: wary (an unfamiliar personal account and name, and general concerns about safety, exaggeration, and licensing in AI skills). After scrutiny: *"adoptable with conditions"*. Safety (MIT license, no code, no prompt injection) was judged fully clear, and the candor of the failure records was rated highly. Dropping the whole folder into a skills directory was not recommended; partial adoption, using one language, and rewriting into one's own implementation were. *Direction: higher overall, lower for "drop it in as is".* Held up: zero broken links and no gaps in items 1–29. Broke:
@@ -54,7 +58,7 @@ The model engine and the repository rotate from day to day. The reaction and its
 
 **Login-free cold reads.** In addition, a public AI chat service that answers without login is given only the repository URL, to catch surface reactions (first impressions, rendering, weight of the entrance) that deep reviews tend to miss.
 
-**Usefulness tests at major revisions.** At major revisions, models from other engines solve fictional scenarios with and without the skill, and the answers are scored side by side with A/B hidden, together with blunt judgments of which units are unnecessary or indispensable. Results are kept and summarized as they come, including negative ones: in one scenario across the two skills, the answer with the skill scored lower than the one without.
+**Usefulness tests at major revisions.** At major revisions, models from other engines solve fictional scenarios with and without the skill, and the answers are scored side by side with A/B hidden, together with blunt judgments of which units are unnecessary or indispensable. Results are kept and summarized as they come, including negative ones: in one scenario across the two skills, the answer with the skill scored lower than the one without. These results, too, are summarized from the author's unpublished working records and have not been checked by anyone outside the project.
 
 ## 3. How independent reviews are run for every change
 
@@ -73,12 +77,13 @@ An identifier scan and an allow-list of publishable files run before every uploa
 - None of the above proves that adopting this skill prevents failures in your environment. The evidence in each unit's "Why it works" section comes from one team's operation; where a unit has no field example, it says so.
 - Reviews and persona measurements are performed by AI models, not human reviewers. Their judgments vary from run to run, and single comparisons are not treated as conclusive.
 - The findings listed above reflect what was observed at the time of each measurement. Whether a given finding has since been fixed or remains open can be checked in the commit history and the current files; this file claims neither that every finding has been fixed nor that every finding still remains unfixed.
+- Sections 1 and 2, including the usefulness tests, summarize the author's working records, which are not published. No one outside the project has checked those records; the statements there rest on the author's account.
 
 ---
 
 ## 日本語
 
-このファイルは、本スキルの主張がどう確かめられてきたか、その確かめで何が言えて何が言えないか、指摘がどこへ流れるかを記録する。姉妹スキル [congestion-control](https://github.com/m15079hn/congestion-control) の `BACKTEST.md`・`FIELD_REPORT.md`・`REVIEW.md` に当たる文書である。本スキルはコードを同梱しないため、再生によるバックテストは無い。確かめられるのは、文脈を持たない読み手が読んだ時に文面が持ちこたえるかどうかである。
+このファイルは、本スキルの主張がどう確かめられてきたか、その確かめで何が言えて何が言えないか、指摘がどこへ流れるかを記録する。姉妹スキル [congestion-control](https://github.com/m15079hn/congestion-control) の `BACKTEST.md`・`FIELD_REPORT.md`・`REVIEW.md` に当たる文書である。本スキルは実行するコードを同梱しない（写して使う短い例が `reference/report-check.md` に1つあるだけである）ため、再生によるバックテストは無い。確かめられるのは、文脈を持たない読み手が読んだ時に文面が持ちこたえるかどうかである。
 
 このファイルには日付を書かない。公開ファイルの変更（この記録の更新を含む）がいつ反映されたかは各リポジトリのコミット履歴が示し、個々の点検回・測定回の実施日付はここには載せない。
 
@@ -87,6 +92,8 @@ An identifier scan and an allow-list of publishable files run before every uploa
 ### 1. 「重大な懸念0件」までの独立点検の連鎖
 
 **行ったこと**：姉妹2件の最初の全面公開の前後に、経緯の記憶を持たない点検者が、公開物（または公開予定物）だけを読んで懸念を挙げた。重大な懸念が出れば直し、対象のファイルだけを再点検する。これを重大0件まで繰り返した。下の件数は **2つのリポジトリを合わせたもの**（その時点で51ファイル）であり、本スキル単独の数ではない。
+
+*この節の根拠*：下の点検の回・件数・公開側の照合は、公開していない著者の作業記録から要約したものである。記録そのものを外部の者が確かめたことはなく、このリポジトリだけでは数値を独自に確かめられない。
 
 | 手順 | 範囲 | 結果 |
 |---|---|---|
@@ -117,6 +124,8 @@ An identifier scan and an allow-list of publishable files run before every uploa
 
 エンジンとリポジトリは日替わりで回す。反応と前回からの変化を毎回記録し、初回接触の反応が目に見えて冷めた日は、入口の欠陥として扱う。
 
+*下の結果の根拠*：各測定の著者の作業記録であり、公開していない（下の「結果の置き場」を参照）。記録そのものを外部の者が確かめたことはない。
+
 **本リポジトリのこれまでの結果**（2回分の要約。いずれも各測定時点の所見であり、評価者の言葉は言い換えてある）：
 - **1回目**：初回接触は「机上の空論ではなく、複数のAIを常時運用して痛い目に遭いながら編んだ現場の記録」。精査後は「失敗パターンの辞典・設計仕様書としては価値が高いが、軽量な how-to としては過積載で、自己矛盾が始まっている」。*向き：やや下がった。* 耐えたもの：リンク切れ0件、項目番号の欠番・重複0件、英日の箇条数の一致100%、実例と未実証の切り分け、姉妹スキルとの仕様の整合。崩れたもの：外部研究の引用に書誌が無い（自らの出典の原則と矛盾）、決めを足す一方で退役・統合が無い、実例・雛形の無い条項、「軽く摘める」と1単位の重さの差。
 - **2回目**：初回接触は警戒寄り（見慣れない個人アカウントと名前、AIスキル一般の安全・誇張・ライセンスへの懸念）。精査後は *「条件付きで導入可」*。安全性（MIT、コード無し、プロンプトインジェクション無し）は完全に問題なしとされ、失敗の記録の率直さが高く評価された。「フォルダをそのまま置く」使い方は勧められず、部分採用・片言語化・自前の実装への落とし込みが勧められた。*向き：全体は上がり、「そのまま置く」形の評価は下がった。* 耐えたもの：リンク切れ0件、項目1〜29の欠番なし。崩れたもの：
@@ -132,7 +141,7 @@ An identifier scan and an allow-list of publishable files run before every uploa
 
 **ログインなしの素読み**：あわせて、ログインなしで応答する公開のAIチャットサービスにリポジトリの URL だけを渡し、深い精査では拾いにくい表面の反応（第一印象、表示、入口の重さ）を拾う。
 
-**大きな改版ごとの有用性の実測**：大きな改版の節目では、別エンジンのモデルに架空の場面をスキル有り・無しの2通りで解かせ、A/B を伏せて解を横に並べて採点する。あわせて、要らない単位・無ければ困る単位の辛口の判定を取る。結果は良くない場合も含めてそのまま扱う。2つのスキルを通じて、スキル有りの解の方が点の低かった場面が1つあった。
+**大きな改版ごとの有用性の実測**：大きな改版の節目では、別エンジンのモデルに架空の場面をスキル有り・無しの2通りで解かせ、A/B を伏せて解を横に並べて採点する。あわせて、要らない単位・無ければ困る単位の辛口の判定を取る。結果は良くない場合も含めてそのまま扱う。2つのスキルを通じて、スキル有りの解の方が点の低かった場面が1つあった。この結果も、公開していない著者の作業記録からの要約であり、外部の者による確認は受けていない。
 
 ### 3. 変更ごとの独立点検の回し方
 
@@ -150,3 +159,4 @@ An identifier scan and an allow-list of publishable files run before every uploa
 - 以上のいずれも、本スキルを導入すれば利用者の環境で失敗が防げることを証明しない。各単位の「なぜ効くか」の裏付けは1つのチームの運用から来ており、実例の無い単位はその旨を書いている。
 - 点検とペルソナ測定はAIのモデルが行うもので、人間のレビュアーではない。判断は実行ごとにばらつくため、1回の比較を結論として扱わない。
 - 上に挙げた各指摘は各測定時点の所見である。個々の指摘がその後に直ったか未解消のままかは、コミット履歴と現在のファイルで確かめられる。このファイルは、全ての指摘が直ったとも、全てが未修正のまま残っているとも主張しない。
+- 第1節・第2節（有用性の実測を含む）は、公開していない著者の作業記録の要約である。記録そのものを外部の者が確かめたことはなく、そこでの記述は著者の申告に拠る。
