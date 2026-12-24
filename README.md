@@ -10,7 +10,7 @@ Minimum steps (any AI, no install):
 2. On the next completed task, check that the report names the source it checked, with the time and the scope.
 3. Leave everything else for later; cross-family review and ledgers can wait until this one check is routine.
 
-The unit behind this rule: [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22)
+The unit behind this rule: [`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md) (item 22: the method numbers its rules 1–29 across all units, and this rule is the section headed "22." in that unit)
 
 Two ways to start: the steps above add the rule by hand. [Try in 1 minute](#try-in-1-minute-any-ai-chat-no-install--まず-1-分で試すどの-ai-チャットでも導入不要) below instead has an AI chat find the unit that matches a complaint of your own. Either one is enough to begin.
 
@@ -20,7 +20,7 @@ Two ways to start: the steps above add the rule by hand. [Try in 1 minute](#try-
 2. 次の完了報告1件で、確かめた出典が時刻と範囲つきで書かれているかを見る。
 3. ほかは後回しでよい。別の系統による点検や台帳は、この1点が定着してからにする。
 
-この規則の元になる単位：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目22）
+この規則の元になる単位：[`reference/howto/verification-and-reporting.md`](reference/howto/verification-and-reporting.md)（項目22。項目は全単位を通した1〜29の決めの番号で、この規則はその単位の「22.」の見出しの節である）
 
 始め方は2つある。上の手順は、規則を手で1つ足す。下の[まず 1 分で試す](#try-in-1-minute-any-ai-chat-no-install--まず-1-分で試すどの-ai-チャットでも導入不要)は、自分の不満に合う単位を AI チャットに探させる。どちらか1つで始められる。
 
