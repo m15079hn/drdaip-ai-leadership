@@ -40,9 +40,9 @@ Two ways to start: the steps above add the rule by hand. [Try in 1 minute](#try-
 
 ## Before / After (from practice, anonymized) ／ 導入前後（実例から・匿名化）
 
-- **Before:** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled elsewhere: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. In a week of recorded failures, the principal had been the first to notice 9 of 11.
+- **Before:** Asked for a short reminder of the principal's open tasks, the front desk listed items from memory and earlier summaries without checking each source. Several had already been settled elsewhere: a reply had been sent, a matter had been closed by an earlier decision, a meeting date had been fixed. The principal noted that the same warning had already been given in many channels. In a week of recorded failures, the principal, not the team, had been the first to notice most of them.
 - **After (1 unit: [`verification-and-reporting.md`](reference/howto/verification-and-reporting.md), item 22):** Every such list is now rebuilt from its sources at the moment it is sent, with the source and time on each line. The yardstick is the one the same unit gives: who notices a failure first, the principal or the team (item 21).
-- **Before（導入前）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。失敗を記録したある1週間では、11件のうち9件を責任者が最初に見つけていた。
+- **Before（導入前）**：責任者の未済のタスクを短く知らせるよう求められた窓口が、各件の正本に当たらず、記憶と過去の要約から並べた。そのうち複数は、別の場で既に片付いていた。返信は送信済み、件は以前の決定で決着済み、打合せの日時は確定済みだった。責任者は、同じ注意を多くの場で繰り返してきたと指摘した。失敗を記録したある1週間では、その大半を、チームではなく責任者が最初に見つけていた。
 - **After（1 単位：[`verification-and-reporting.md`](reference/howto/verification-and-reporting.md)、項目22）**：この種の一覧は、出すその時に正本から組み直し、各行に出典と時刻を付ける。物差しは同じ単位にあるとおり、失敗を最初に見つけるのが責任者かチームか、である（項目21）。
 
 ## Try in 1 minute (any AI chat, no install) ／ まず 1 分で試す（どの AI チャットでも・導入不要）
