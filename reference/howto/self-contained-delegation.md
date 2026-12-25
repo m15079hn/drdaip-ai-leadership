@@ -63,6 +63,13 @@
 - Where the receiver can open the material itself, give its location rather than pasting the contents. The receiver should read what it can reach, and report back on anything it could not reach and by which route it tried.
 - A relay or handoff between channels or members continues one conversation; it is not a ticket. Do not reduce it to target, status, and owner. Carry three things: the story so far (what has happened and what was said), the purpose (what the requester wants to get out of it), and what to say next to the person on the other side. Put the gist at the top of every reply and report. A receiver handed only a ticket answers the ticket, not the person.
 - On the receiving side: when an instruction or question is ambiguous, or cannot be answered without pinning down a definition, do not proceed on a guessed reading. First reconstruct what you can from the material and the requester's purpose; then ask back only about what is still uncertain, namely what the words are meant to cover, and start once the definition is settled. This is not a license to return every question: anything the records already answer is not asked (item 4, [`role-and-boundary.md`](role-and-boundary.md)).
+
+- **Answering a request: two tables at the start, every element matched at the end.** When the receiver drafts an answer to someone's request (a reply, a deliverable, a filing), it builds two tables before drafting:
+  - a map of requests to output: every message or thread in which something was asked, against the part of the output that answers it;
+  - a list of the request's elements in the requester's own words, one per line: each question, each item to supply, each condition or date proposed.
+
+  The draft is complete only when every element in the second table is matched to a place in the output, or is marked as not answered with the reason stated in the output itself. An element is never dropped silently, and never moved only to an internal note. Build the pre-delivery check so that it refuses, by machine, a draft whose tables are missing or still hold an unmatched element; a check that relies on the drafter noticing gets skipped. This is the receiving-side counterpart of the count check above: that one counts the items given against the items processed, this one counts what the requester asked against what the answer gives.
+
 - A filled-in example of all eleven items under the five headings: [`reference/instruction-example.md`](../instruction-example.md).
 
 **原則**：記憶を持たない職員への指示は、指示文だけで完結させる。雛形は次の11項目のチェックリストとする。
@@ -94,6 +101,13 @@
 - 受け手が自分で開ける材料は、中身を貼らず所在で渡す。受け手は届く範囲を自分で読み、届かなかったものは所在と試した経路を添えて返す。
 - 場や職員をまたぐ中継・引き渡しは、1つの会話の続きであって処理票ではない。対象・状態・担当だけの形にしない。次の3つを必ず載せる。これまでの流れ（何が起き、何が言われたか）、目的（依頼者が何を得たいか）、次に相手へ言うこと、である。応答と報告は、要旨を先頭に置く。処理票だけを渡された受け手は、人ではなく処理票に応答する。
 - 受け手の側では、指示や問いが曖昧な時、または定義を押さえなければ答えられない時は、推測した読みで進めない。まず材料と依頼者の目的から組み直せる分を組み直す。そのうえで、なお確かでない所（その言葉が指す範囲）だけを聞き返し、定義が定まってから着手する。全ての問いを返してよいという意味ではない。記録で分かることは聞かない（4、[`role-and-boundary.md`](role-and-boundary.md)）。
+
+- **依頼に答える起案は、入口で2表を作り、出口で全要素を照らす**：受け手が誰かの依頼への回答（返信、成果物、提出物）を起案する時は、起案の前に2つの表を作る。
+  - 依頼と成果物の対応表：何かを求められたメッセージやスレッドの全てと、それに答える成果物の箇所
+  - 依頼の要素の逐語一覧：依頼者自身の言葉のまま、1行に1つ。問いの1つずつ、出すべき物の1つずつ、示された条件や日時の1つずつ
+
+  案が完成するのは、2つ目の表の全要素が成果物の箇所と対応した時、または答えられない旨とその理由を成果物の本文に書いた時だけである。要素を黙って落とさない。内部の注記へ移すだけで済ませることもしない。提出前の点検は、表が無い案や、対応の無い要素が残る案を、機械で拒む形にする。起案者が気付くことに頼る点検は飛ばされる。これは上の件数の自己照合の、受け手の側の対である。あちらは渡された件数と処理した件数を数え、こちらは依頼者が求めたものと回答が出したものを数える。
+
 - 11項目を5つの見出しの下へ全て埋めた記入例は [`reference/instruction-example.md`](../instruction-example.md)。
 
 ### 11. Pair every delegation with a pickup ／ 委嘱には完了を拾う仕組みを対に置く
