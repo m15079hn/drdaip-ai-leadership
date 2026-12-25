@@ -41,12 +41,16 @@
 - Each point is checked against the primary material before it goes on the agenda.
 - Look hardest at the principal's corrections and reprimands. They are the strongest evidence of what is actually failing, and a self-review that leaves them out does not measure what matters.
 
+- **When the material is assembled from records, extract it by machine and reconcile the counts.** Where review material is built from conversation diffs or other records, extract the entries by machine, not by reading and copying. Then reconcile: the number of entries in the source for the period (messages, records, runs) against the number carried into the material, with each excluded entry listed with its reason. A mismatch is recorded as a failure of the preparation, and the material is rebuilt before the meeting uses it. A person looking through the material may add findings but does not replace the count: a gap nobody sees is exactly what a visual check misses.
+
 **原則**：会議の準備では、前回以降のやり取りと運用の記録を漏れなく見直す。記録を機械で取れる環境では会話履歴の差分を全て、そうでない環境では稼働中の全ての場の記録一式を材料にする。指名した職員が、議題化・記録・反映されるべきだったのに漏れていた点を、独立の節として挙げる。
 
 **運用**：
 - この節は省かない。該当が無い回も「見逃しなし」と明記する。
 - 挙がった点は、一次資料で照合してから議題にする。
 - 責任者の訂正と叱責を最も念入りに拾う。何が実際に失敗しているかの最も強い証拠であり、これを材料に入れない自己点検は肝心なものを測らない。
+
+- **材料を記録から組む時は、機械で抜き出し、件数を突き合わせる**：検討の材料を会話の差分などの記録から組む時は、読み写しではなく機械で項目を抜き出す。そのうえで、その期間の元の記録の件数（メッセージ・記録・実行の回）と、材料へ運んだ件数を突き合わせ、外した項目は1件ずつ理由を付けて並べる。件数が合わなければ、準備の失敗として記録し、会議が使う前に材料を組み直す。人が材料を見渡して所見を足すのはよいが、件数の照合の代わりにはならない。誰の目にも入らない欠けこそ、目視が取りこぼすものである。
 
 ### Collect every failure, every time ／ 失敗の全件を毎回集める
 
