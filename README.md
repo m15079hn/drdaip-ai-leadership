@@ -140,17 +140,17 @@ Each unit can be opened on its own and follows **Problem → Minimum start (3 li
 Sizes: the number after each unit is the size of the whole file (1 KB = 1,000 bytes). In every unit, the part from the top down to the end of "Minimum start" is about 3.5–4.8 KB, and that part is enough for a first try. ／ 大きさ：各単位の後ろの数値はファイル全体の大きさである（1KB＝1,000バイト）。どの単位も、先頭から「最小形」の終わりまでは約3.5〜4.8KBで、初めて試すにはそこまでで足りる。
 
 - [role-and-boundary.md](reference/howto/role-and-boundary.md) (52.6 KB) — Role separation, supervision channels, and human-decision boundaries (items 1, 3, 4). ／ 役割の分離・監督の場・責任者へ回す判断の区分（1・3・4）。
-- [verification-and-reporting.md](reference/howto/verification-and-reporting.md) (68.7 KB) — Independent verification by model family, primary-material checks, and scoped reporting (items 2, 21, 22). ／ モデル系統別の独立検証・一次資料照合・範囲つき完了/否定報告（2・21・22）。
-- [self-contained-delegation.md](reference/howto/self-contained-delegation.md) (70.5 KB) — Eleven-item instruction gate, pickup pairing, and content-based landing checks (items 11, 24). ／ 11項目指示関門・委嘱の拾い・中身による着地判定（11・24）。
+- [verification-and-reporting.md](reference/howto/verification-and-reporting.md) (75.1 KB) — Independent verification by model family, primary-material checks, and scoped reporting (items 2, 21, 22). ／ モデル系統別の独立検証・一次資料照合・範囲つき完了/否定報告（2・21・22）。
+- [self-contained-delegation.md](reference/howto/self-contained-delegation.md) (73.0 KB) — Eleven-item instruction gate, pickup pairing, and content-based landing checks (items 11, 24). ／ 11項目指示関門・委嘱の拾い・中身による着地判定（11・24）。
 - [stalls-and-chains.md](reference/howto/stalls-and-chains.md) (30.7 KB) — Catching silent stalls between stages against the requester's intent (items 12, 13). ／ 工程間の無言の停滞の検知と依頼者の意図基準（12・13）。
 - [stop-shelf-and-queue.md](reference/howto/stop-shelf-and-queue.md) (24.3 KB) — Stop shelf with resume conditions, kept separate from the waiting queue (items 14, 16). ／ 再開条件つき停止の棚と待ち列の分離（14・16）。
 - [priority-and-gate-contract.md](reference/howto/priority-and-gate-contract.md) (15.9 KB) — Priority tiers and the minimal contract for any concurrency gate (item 15). ／ 優先順位の区分とゲートの最小契約（15）。
 - [meetings-and-closing-gate.md](reference/howto/meetings-and-closing-gate.md) (67.8 KB) — Deciding in the meeting, closing gate, decision ledger, and not stacking meetings (items 5, 6, 8, 10, 25). ／ その回での決定・閉会ゲート・決定台帳・会議を重ねない規律（5・6・8・10・25）。
-- [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) (36.8 KB) — Missed-items sweep, full failure collection, and pre-closing review (items 7, 9). ／ 見逃しの拾い・失敗の全件収集・閉会前の検討（7・9）。
+- [failure-collection-and-review.md](reference/howto/failure-collection-and-review.md) (38.2 KB) — Missed-items sweep, full failure collection, and pre-closing review (items 7, 9). ／ 見逃しの拾い・失敗の全件収集・閉会前の検討（7・9）。
 - [resident-knowledge-maintenance.md](reference/howto/resident-knowledge-maintenance.md) (52.3 KB) — Four-stage compression with frozen quiz, pull index, rule+pointer entries, and rewrite approval (items 17–20). ／ 4段圧縮と凍結クイズ・引く設計・決めと参照だけ・書き換え承認（17〜20）。
 - [machinery-regression.md](reference/howto/machinery-regression.md) (16.0 KB) — Regression suites for gates/watchers/checkers and pre-run principle checks for new routes (item 23). ／ 運用の仕組みの回帰網と新経路の事前照合（23）。
 - [cost-and-asset-tracking.md](reference/howto/cost-and-asset-tracking.md) (17.7 KB) — Per-delegation cost ledger and asset ledger with drift detection (items 26, 27). ／ 委嘱ごとのコスト台帳と資産台帳・ずれの検出（26・27）。
-- [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) (56.7 KB) — Pace management by billing model, shared-pool norms, and resuming after rate/usage limits (items 28, 29). ／ 課金形態別ペース管理・共有枠の規範・上限からの再開段取り（28・29）。
+- [usage-pacing-and-limits.md](reference/howto/usage-pacing-and-limits.md) (56.9 KB) — Pace management by billing model, shared-pool norms, and resuming after rate/usage limits (items 28, 29). ／ 課金形態別ペース管理・共有枠の規範・上限からの再開段取り（28・29）。
 - [execution-profiles-and-scaling.md](reference/howto/execution-profiles-and-scaling.md) (31.6 KB) — Adapting recurring elements to local/server/cloud profiles, adoption order, and scaling down. ／ 実行の場所（A/B/C）への読み替え・導入の順序・小規模での軽量形。
 - [evolving-and-retiring-rules.md](reference/howto/evolving-and-retiring-rules.md) (55.8 KB) — Closing the failure-to-skill loop and retiring unconsulted rules. ／ 手法を育てる循環と手法自体の見直し・退役。
 
